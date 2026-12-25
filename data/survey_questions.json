@@ -1,0 +1,2028 @@
+[
+  {
+    "id": "Q01",
+    "track": "CORE",
+    "section": "Consent & Screening",
+    "order": 1,
+    "ml_column": "consent_open_research",
+    "data_type": "boolean",
+    "question_en": "Do you consent to your anonymous answers (no name or email published) being used to design an open-source animal welfare fundraising tool for the PetFinder.my AI Fur Good hackathon?",
+    "question_bm_hint": "Adakah anda bersetuju jawapan tanpa nama anda digunakan untuk penyelidikan terbuka kebajikan haiwan PetFinder.my?",
+    "helper_text": "We do NOT sell your data. Optional contact email (last step) is never shared publicly.",
+    "input_type": "checkbox",
+    "options": [
+      "I am 18+ (or have guardian permission) and consent to anonymous research use"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P47"
+    ],
+    "bias_mitigation": "Ethical transparency & voluntary withdrawal code modeled on Munir et al. (2023) UMREC protocol.",
+    "rubric_alignment": "Rules Compliance / Data Ethics",
+    "analysis_purpose": "Mandatory ethical consent gate for CC BY 4.0 research & Kaggle dataset eligibility.",
+    "show_if": null
+  },
+  {
+    "id": "Q02",
+    "track": "CORE",
+    "section": "Consent & Screening",
+    "order": 2,
+    "ml_column": "audience_track",
+    "data_type": "categorical",
+    "question_en": "Which best describes your primary role with pets or animal welfare? (This tailors the next questions to you.)",
+    "question_bm_hint": "Yang manakah paling tepat menggambarkan peranan utama anda?",
+    "helper_text": "Choose the role you identify with most closely.",
+    "input_type": "radio",
+    "options": [
+      "PET_OWNER|Pet Owner / Pet Parent (I currently care for pets at home)",
+      "ANIMAL_LOVER|Animal Lover / Potential Donor (I don't own pets right now or want to focus on helping strays)",
+      "RESCUER_SHELTER|Animal Shelter, Sanctuary, TNR Feeder, or Independent Rescuer",
+      "SPONSOR_PARTNER|Corporate Sponsor, Pet Brand, Vet Clinic, or Content Creator"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P11",
+      "P39"
+    ],
+    "bias_mitigation": "Role-based branching minimizes fatigue & satisficing (Krosnick, 1999) so respondents only see relevant items.",
+    "rubric_alignment": "Functionality & UX (20%) / Impact & Viability (30%)",
+    "analysis_purpose": "Routes respondent to Track A, B, C, or D; key segmentation label.",
+    "show_if": null
+  },
+  {
+    "id": "Q03",
+    "track": "CORE",
+    "section": "Demographics & Context",
+    "order": 3,
+    "ml_column": "country_region",
+    "data_type": "categorical",
+    "question_en": "Where are you currently based?",
+    "question_bm_hint": "Di manakah lokasi anda sekarang?",
+    "helper_text": "Helps us analyze local proximity giving (<25 km effect) and Malaysian payment preferences.",
+    "input_type": "select",
+    "options": [
+      "Malaysia - Klang Valley (KL / Selangor / Putrajaya)",
+      "Malaysia - Penang",
+      "Malaysia - Johor",
+      "Malaysia - Perak / Melaka / Negeri Sembilan",
+      "Malaysia - East Coast (Pahang / Terengganu / Kelantan)",
+      "Malaysia - Northern (Kedah / Perlis)",
+      "Malaysia - Sabah / Sarawak",
+      "Singapore",
+      "India",
+      "Indonesia / Thailand / Philippines / SEA",
+      "Other International"
+    ],
+    "required": true,
+    "citations": [
+      "P30",
+      "P32",
+      "P42"
+    ],
+    "bias_mitigation": "Neutral region list avoids forcing exact postcode/PII while measuring local vs distant giving.",
+    "rubric_alignment": "Data Science & Modeling (30%) / Impact & Viability (30%)",
+    "analysis_purpose": "Geographic segmentation for local shelter matching (<25 km proximity predictor).",
+    "show_if": null
+  },
+  {
+    "id": "Q04",
+    "track": "CORE",
+    "section": "Demographics & Context",
+    "order": 4,
+    "ml_column": "age_group",
+    "data_type": "ordinal",
+    "question_en": "What is your age group?",
+    "question_bm_hint": "Apakah kumpulan umur anda?",
+    "helper_text": "Used only for anonymous demographic weighting.",
+    "input_type": "radio",
+    "options": [
+      "18-24",
+      "25-34",
+      "35-44",
+      "45-54",
+      "55+"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P28",
+      "P37"
+    ],
+    "bias_mitigation": "Standard non-intrusive brackets matching Malaysia crowdfunding & WTP studies.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Age predictor for digital payment & animal-welfare WTP (Pearce et al., 2023).",
+    "show_if": null
+  },
+  {
+    "id": "Q05",
+    "track": "CORE",
+    "section": "Demographics & Context",
+    "order": 5,
+    "ml_column": "gender",
+    "data_type": "categorical",
+    "question_en": "How do you describe your gender?",
+    "question_bm_hint": "Apakah jantina anda?",
+    "helper_text": "Optional. Research shows gender influences pet welfare WTP.",
+    "input_type": "radio",
+    "options": [
+      "Female",
+      "Male",
+      "Non-binary / Other",
+      "Prefer not to say"
+    ],
+    "required": false,
+    "citations": [
+      "P11",
+      "P28",
+      "P37"
+    ],
+    "bias_mitigation": "Includes inclusive option & opt-out to avoid non-response bias.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Demographic covariate (Pearce et al. 2023: women +$0.18–$0.35/lb welfare WTP).",
+    "show_if": null
+  },
+  {
+    "id": "Q06",
+    "track": "CORE",
+    "section": "Demographics & Context",
+    "order": 6,
+    "ml_column": "household_income_rm",
+    "data_type": "ordinal",
+    "question_en": "Approximate monthly household income (in Malaysian Ringgit, with rough USD guide)?",
+    "question_bm_hint": "Anggaran pendapatan bulanan isi rumah?",
+    "helper_text": "Optional — helps ensure prices stay affordable for everyday Malaysians.",
+    "input_type": "select",
+    "options": [
+      "Prefer not to say",
+      "Below RM 2,500 (~$560)",
+      "RM 2,500 - RM 4,850 (~$560-$1,080 | B40)",
+      "RM 4,851 - RM 10,960 (~$1,080-$2,450 | M40)",
+      "RM 10,961 - RM 20,000 (~$2,450-$4,470)",
+      "Above RM 20,000 (~$4,470+)"
+    ],
+    "required": false,
+    "citations": [
+      "P11",
+      "P28"
+    ],
+    "bias_mitigation": "Optional with 'Prefer not to say'; aligned to Malaysia B40/M40/T20 bands.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Tests whether income predicts giving/WTP (Pearce et al. found income uncorrelated).",
+    "show_if": null
+  },
+  {
+    "id": "Q07",
+    "track": "CORE",
+    "section": "Giving & Platform Baseline",
+    "order": 7,
+    "ml_column": "has_children_in_household",
+    "data_type": "boolean",
+    "question_en": "Are there children (under 18) currently living in your household?",
+    "question_bm_hint": "Adakah kanak-kanak (bawah 18 tahun) tinggal bersama anda?",
+    "helper_text": "Helps us understand household budget priorities.",
+    "input_type": "radio",
+    "options": [
+      "Yes",
+      "No",
+      "Prefer not to say"
+    ],
+    "required": false,
+    "citations": [
+      "P28"
+    ],
+    "bias_mitigation": "Neutral factual framing.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Pearce et al. (2023) found children lowered pet-welfare WTP by $0.35–$0.42/lb.",
+    "show_if": null
+  },
+  {
+    "id": "Q08",
+    "track": "CORE",
+    "section": "Giving & Platform Baseline",
+    "order": 8,
+    "ml_column": "past_12m_animal_donations_rm",
+    "data_type": "ordinal",
+    "question_en": "Thinking strictly about the PAST 12 MONTHS (not what you hope to give), roughly how much did you personally donate to animal causes in total?",
+    "question_bm_hint": "Dalam 12 BULAN LEPAS sahaja, berapakah anggaran jumlah derma sebenar anda kepada haiwan?",
+    "helper_text": "Zero is completely okay and very helpful — honest answers make the tool better!",
+    "input_type": "radio",
+    "options": [
+      "RM 0 (I did not donate cash in the past 12 months)",
+      "RM 1 - RM 50 (~$0.20-$11)",
+      "RM 51 - RM 200 (~$11-$45)",
+      "RM 201 - RM 500 (~$45-$112)",
+      "Above RM 500 (~$112+)"
+    ],
+    "required": true,
+    "citations": [
+      "P43",
+      "P44"
+    ],
+    "bias_mitigation": "Anti-SDB & revealed-preference anchor: normalizes RM0 and anchors on past actual behavior (Lee & Sargeant, 2011).",
+    "rubric_alignment": "Impact & Viability (30%) / Data Science (30%)",
+    "analysis_purpose": "Calibrates stated WTP against actual past giving; reduces 65% SDB over-reporting.",
+    "show_if": null
+  },
+  {
+    "id": "Q09",
+    "track": "CORE",
+    "section": "Giving & Platform Baseline",
+    "order": 9,
+    "ml_column": "petfinder_familiarity",
+    "data_type": "categorical",
+    "question_en": "Have you heard of or used PetFinder.my before?",
+    "question_bm_hint": "Pernahkah anda mendengar atau menggunakan PetFinder.my?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Never heard of it",
+      "Heard of it, never visited",
+      "Visited occasionally to browse pets",
+      "Adopted, listed, or fostered a pet via PetFinder.my"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P37"
+    ],
+    "bias_mitigation": "Separates brand-familiar vs cold-traffic audiences.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Controls for platform awareness when estimating conversion & trust.",
+    "show_if": null
+  },
+  {
+    "id": "Q10",
+    "track": "CORE",
+    "section": "Giving & Platform Baseline",
+    "order": 10,
+    "ml_column": "preferred_payment_rails",
+    "data_type": "checkbox",
+    "question_en": "Which digital payment methods do you actually trust and use for small RM5–RM30 online payments or donations? (Select all that apply)",
+    "question_bm_hint": "Kaedah pembayaran digital manakah yang anda percayai & gunakan untuk bayaran kecil RM5–RM30?",
+    "helper_text": "Helps us design ultra-low-fee checkout options.",
+    "input_type": "checkbox",
+    "options": [
+      "DuitNow QR",
+      "Touch 'n Go eWallet",
+      "FPX Online Banking (Maybank2u, CIMB Clicks, etc.)",
+      "Debit / Credit Card",
+      "GrabPay / ShopeePay / Boost",
+      "Apple Pay / Google Pay / PayPal (International)",
+      "I hesitate to pay online for donations"
+    ],
+    "required": true,
+    "citations": [
+      "P39",
+      "P42"
+    ],
+    "bias_mitigation": "Grounded in BNM AR2025 (~3M DuitNow QR touchpoints) to test real rail friction.",
+    "rubric_alignment": "Functionality & UX (20%) / Operating Cost (10%)",
+    "analysis_purpose": "Determines payment gateway fee assumptions (e.g., DuitNow QR vs card fees).",
+    "show_if": null
+  },
+  {
+    "id": "A01",
+    "track": "PET_OWNER",
+    "section": "Pet Household Profile",
+    "order": 1,
+    "ml_column": "po_pet_types",
+    "data_type": "checkbox",
+    "question_en": "Which pets currently live with you? (Select all that apply)",
+    "question_bm_hint": "Apakah haiwan peliharaan yang tinggal bersama anda?",
+    "helper_text": "",
+    "input_type": "checkbox",
+    "options": [
+      "Cat(s)",
+      "Dog(s)",
+      "Rabbit / Guinea Pig / Hamster",
+      "Bird / Fish / Reptile",
+      "Other"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P28"
+    ],
+    "bias_mitigation": "Multi-select; mirrors Munir et al. (2023) Malaysian ownership skew (67.6% cats, 8.2% dogs).",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Species-level feature tailoring & WTP segmentation (Pearce et al. cat vs dog delta).",
+    "show_if": null
+  },
+  {
+    "id": "A02",
+    "track": "PET_OWNER",
+    "section": "Pet Household Profile",
+    "order": 2,
+    "ml_column": "po_pet_count",
+    "data_type": "ordinal",
+    "question_en": "How many pets do you care for right now?",
+    "question_bm_hint": "Berapakah bilangan haiwan peliharaan anda sekarang?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "1 pet",
+      "2 pets",
+      "3-4 pets",
+      "5 or more pets"
+    ],
+    "required": true,
+    "citations": [
+      "P11"
+    ],
+    "bias_mitigation": "Simple bounded count reduces recall error.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Household care intensity covariate for premium health tracker demand.",
+    "show_if": null
+  },
+  {
+    "id": "A03",
+    "track": "PET_OWNER",
+    "section": "Pet Household Profile",
+    "order": 3,
+    "ml_column": "po_monthly_spend_rm",
+    "data_type": "ordinal",
+    "question_en": "Roughly how much do you spend per month on your pets (food, litter, grooming, vet savings)?",
+    "question_bm_hint": "Berapakah anggaran perbelanjaan bulanan anda untuk haiwan peliharaan?",
+    "helper_text": "Gives us a realistic budget anchor before asking about digital tool pricing.",
+    "input_type": "radio",
+    "options": [
+      "Under RM 100/mo",
+      "RM 100 - RM 250/mo",
+      "RM 251 - RM 500/mo",
+      "RM 501 - RM 1,000/mo",
+      "Over RM 1,000/mo"
+    ],
+    "required": true,
+    "citations": [
+      "P28",
+      "P44"
+    ],
+    "bias_mitigation": "Anchors digital feature WTP against actual recurring pet expenditure.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Wallet-share ratio = calibrated digital WTP / monthly pet spend.",
+    "show_if": null
+  },
+  {
+    "id": "A04",
+    "track": "PET_OWNER",
+    "section": "Pet Household Profile",
+    "order": 4,
+    "ml_column": "po_past_challenges",
+    "data_type": "checkbox",
+    "question_en": "Have you ever experienced any of these stressful situations with a current or previous pet?",
+    "question_bm_hint": "Pernahkah anda mengalami situasi mencabar berikut dengan haiwan peliharaan?",
+    "helper_text": "Based on real Malaysian pet-loss statistics (Munir et al., 2023).",
+    "input_type": "checkbox",
+    "options": [
+      "Unexpected illness / high vet bill",
+      "Pet went missing / lost outside",
+      "Vehicle accident or high-rise fall",
+      "Missed vaccinations, deworming, or clinic records",
+      "Behavior / litter / training struggle",
+      "Finding a trustworthy boarder/pet-sitter",
+      "None of these"
+    ],
+    "required": true,
+    "citations": [
+      "P11"
+    ],
+    "bias_mitigation": "Factual recall of real past events (33.5% disease, 26.3% lost, 20.3% accidents in Malaysia).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Validates problem-solution fit for health tracker & QR lost-pet tools.",
+    "show_if": null
+  },
+  {
+    "id": "A05",
+    "track": "PET_OWNER",
+    "section": "Pain-Point Severity",
+    "order": 5,
+    "ml_column": "po_pain_health_records",
+    "data_type": "likert_1_5",
+    "question_en": "How stressful or inconvenient is it to track your pet's vaccines, deworming, weight, and past vet bills?",
+    "question_bm_hint": "Sejauh manakah sukar untuk menjejak vaksin, ubat cacing & bil klinik haiwan anda?",
+    "helper_text": "1 = Not a problem, 5 = Critical pain point",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Not a problem",
+      "2 - Minor",
+      "3 - Moderate",
+      "4 - Serious",
+      "5 - Critical"
+    ],
+    "required": true,
+    "citations": [
+      "P11"
+    ],
+    "bias_mitigation": "Separates real pain from 'nice-to-have' curiosity.",
+    "rubric_alignment": "Premium Feature Award / Impact (30%)",
+    "analysis_purpose": "Demand score for AI Pet Health & Vaccine Tracker.",
+    "show_if": null
+  },
+  {
+    "id": "A06",
+    "track": "PET_OWNER",
+    "section": "Pain-Point Severity",
+    "order": 6,
+    "ml_column": "po_pain_lost_pet",
+    "data_type": "likert_1_5",
+    "question_en": "How worried are you about your pet escaping, getting lost, or needing emergency help if found by a stranger?",
+    "question_bm_hint": "Sejauh manakah anda risau jika haiwan anda hilang atau sesat?",
+    "helper_text": "1 = Not worried, 5 = Very worried",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Not a problem",
+      "2 - Minor",
+      "3 - Moderate",
+      "4 - Serious",
+      "5 - Critical"
+    ],
+    "required": true,
+    "citations": [
+      "P11"
+    ],
+    "bias_mitigation": "Maps to #2 real pet-loss cause in Malaysia (26.3% lost & unfound).",
+    "rubric_alignment": "Premium Feature Award / Impact (30%)",
+    "analysis_purpose": "Demand score for Lost-Pet Smart QR Tag & Alert Network.",
+    "show_if": null
+  },
+  {
+    "id": "A07",
+    "track": "PET_OWNER",
+    "section": "Pain-Point Severity",
+    "order": 7,
+    "ml_column": "po_pain_photo_sharing",
+    "data_type": "likert_1_5",
+    "question_en": "How interested are you in turning phone snapshots of your pet into studio-quality portraits or fun shareable cards (where proceeds help rescues)?",
+    "question_bm_hint": "Sejauh manakah anda berminat menukar gambar haiwan menjadi potret studio/kad menarik (sambil menderma)?",
+    "helper_text": "1 = Not interested, 5 = Very excited",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Would avoid",
+      "2 - Low interest",
+      "3 - Neutral",
+      "4 - Interested",
+      "5 - Very excited"
+    ],
+    "required": true,
+    "citations": [
+      "P04",
+      "P14"
+    ],
+    "bias_mitigation": "Parallels Gneezy et al. (2010) souvenir-photo PWYW field experiment.",
+    "rubric_alignment": "Premium Feature Award / Operating Cost (10%)",
+    "analysis_purpose": "Demand score for AI Pet Photo Studio (PWYW + charity model).",
+    "show_if": null
+  },
+  {
+    "id": "A08",
+    "track": "PET_OWNER",
+    "section": "Premium Feature Ranking",
+    "order": 8,
+    "ml_column": "po_top_feature_choice",
+    "data_type": "categorical",
+    "question_en": "If you could unlock ONLY ONE digital feature right now (knowing part of every ringgit feeds a named local shelter animal), which would you actually pay for first?",
+    "question_bm_hint": "Jika anda hanya boleh memilih SATU ciri digital berbayar sekarang, yang manakah pilihan utama anda?",
+    "helper_text": "Forced single choice reduces 'I want everything' survey inflation.",
+    "input_type": "radio",
+    "options": [
+      "AI Health, Vaccine & Vet-Cost Tracker (records, reminders, symptom triage checklist)",
+      "AI Pet Photo Studio (studio portraits, dark-fur brightening, holiday cards — PWYW)",
+      "Smart Lost-Pet QR Profile & Instant Local Alert Flyer Generator",
+      "Daily Pet Care Streak App (log feeding/walks; corporate sponsors donate meals to strays)",
+      "None — I would not pay for any digital pet feature"
+    ],
+    "required": true,
+    "citations": [
+      "P04",
+      "P11",
+      "P14",
+      "P45"
+    ],
+    "bias_mitigation": "Forced trade-off combats acquiescence & satisficing (Krosnick, 1999).",
+    "rubric_alignment": "Premium Feature Award / Impact & Viability (30%)",
+    "analysis_purpose": "Primary product prioritization target; anchors the Van Westendorp pricing items below.",
+    "show_if": null
+  },
+  {
+    "id": "A09",
+    "track": "PET_OWNER",
+    "section": "Premium Feature Ranking",
+    "order": 9,
+    "ml_column": "po_free_vs_paid_current_apps",
+    "data_type": "categorical",
+    "question_en": "How many pet-related apps, trackers, or digital subscriptions do you currently pay for?",
+    "question_bm_hint": "Berapakah langganan/aplikasi haiwan peliharaan yang anda bayar sekarang?",
+    "helper_text": "Honest past spending predicts future conversion far better than hypothetical praise.",
+    "input_type": "radio",
+    "options": [
+      "0 (only free apps/notes)",
+      "1 paid app/membership",
+      "2 or more paid apps/memberships"
+    ],
+    "required": true,
+    "citations": [
+      "P43",
+      "P44"
+    ],
+    "bias_mitigation": "Behavioral baseline prevents overestimating paid SaaS adoption.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Calibrates paid conversion rate assumptions in the unit economics model.",
+    "show_if": null
+  },
+  {
+    "id": "A10",
+    "track": "PET_OWNER",
+    "section": "Price Sensitivity (Van Westendorp)",
+    "order": 10,
+    "ml_column": "vw_too_cheap_rm",
+    "data_type": "numeric_rm",
+    "question_en": "For your TOP chosen feature above (monthly price in RM): At what price would it feel SO CHEAP that you'd doubt its quality or trustworthiness? (Enter 0 if you'd only use it free)",
+    "question_bm_hint": "Pada harga bulanan (RM) berapakah ia rasa TERLALU MURAH sehingga anda meragui kualitinya?",
+    "helper_text": "Cheap-talk reminder: think about your actual monthly budget, not an imaginary ideal world.",
+    "input_type": "number_rm",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44",
+      "P48"
+    ],
+    "bias_mitigation": "Van Westendorp PSM Q1 + cheap-talk reminder (Loomis, 2011).",
+    "rubric_alignment": "Impact & Viability (30%) / Operating Cost (10%)",
+    "analysis_purpose": "Lower quality-trust bound for Price Sensitivity Meter.",
+    "show_if": null
+  },
+  {
+    "id": "A11",
+    "track": "PET_OWNER",
+    "section": "Price Sensitivity (Van Westendorp)",
+    "order": 11,
+    "ml_column": "vw_bargain_rm",
+    "data_type": "numeric_rm",
+    "question_en": "At what monthly price (RM) would your top chosen feature feel like a GREAT BARGAIN / great value for money?",
+    "question_bm_hint": "Pada harga bulanan (RM) berapakah ia rasa SANGAT BERBALOI?",
+    "helper_text": "Must be ≥ your 'Too Cheap' price.",
+    "input_type": "number_rm",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44",
+      "P48"
+    ],
+    "bias_mitigation": "Van Westendorp PSM Q2; enforces monotonic check.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Bargain curve for Optimal Price Point (OPP) intersection.",
+    "show_if": null
+  },
+  {
+    "id": "A12",
+    "track": "PET_OWNER",
+    "section": "Price Sensitivity (Van Westendorp)",
+    "order": 12,
+    "ml_column": "vw_expensive_rm",
+    "data_type": "numeric_rm",
+    "question_en": "At what monthly price (RM) would it start to feel GETTING EXPENSIVE, though you might still consider it?",
+    "question_bm_hint": "Pada harga bulanan (RM) berapakah ia mula rasa AGAK MAHAL tetapi masih dipertimbangkan?",
+    "helper_text": "Must be ≥ your 'Bargain' price.",
+    "input_type": "number_rm",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44",
+      "P48"
+    ],
+    "bias_mitigation": "Van Westendorp PSM Q3; enforces monotonic check.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Expensive curve for Indifference Price Point (IPP).",
+    "show_if": null
+  },
+  {
+    "id": "A13",
+    "track": "PET_OWNER",
+    "section": "Price Sensitivity (Van Westendorp)",
+    "order": 13,
+    "ml_column": "vw_too_expensive_rm",
+    "data_type": "numeric_rm",
+    "question_en": "At what monthly price (RM) would it be TOO EXPENSIVE — you would definitely NOT buy it?",
+    "question_bm_hint": "Pada harga bulanan (RM) berapakah ia TERLALU MAHAL dan anda pasti tidak akan membelinya?",
+    "helper_text": "Must be ≥ your 'Getting Expensive' price.",
+    "input_type": "number_rm",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44",
+      "P48"
+    ],
+    "bias_mitigation": "Van Westendorp PSM Q4; derives upper ceiling (PME).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Upper rejection bound for pricing optimization.",
+    "show_if": null
+  },
+  {
+    "id": "A14",
+    "track": "PET_OWNER",
+    "section": "Price Calibration & Pricing Model",
+    "order": 14,
+    "ml_column": "po_wtp_certainty_1_10",
+    "data_type": "numeric_1_10",
+    "question_en": "How CERTAIN are you that you would actually pay your 'Great Bargain' price from your own pocket within the next 30 days?",
+    "question_bm_hint": "Sejauh manakah anda PASTI anda benar-benar akan membayar harga tersebut dalam 30 hari?",
+    "helper_text": "1 = Very uncertain (probably wouldn't pay), 10 = 100% certain (would pay right now)",
+    "input_type": "slider_1_10",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44"
+    ],
+    "bias_mitigation": "Certainty Calibration Approach reduces hypothetical bias (+18% to +34% overstatement on low-cost plans).",
+    "rubric_alignment": "Data Science & Modeling (30%) / Impact & Viability (30%)",
+    "analysis_purpose": "Filters/reweights stated WTP to only high-certainty (≥7/10 or ≥8/10) realistic buyers.",
+    "show_if": null
+  },
+  {
+    "id": "A15",
+    "track": "PET_OWNER",
+    "section": "Pricing Model Vignette",
+    "order": 15,
+    "ml_column": "po_pricing_model_vignette",
+    "data_type": "categorical",
+    "question_en": "Imagine unlocking your top pet feature today. Which payment model makes you MOST likely to actually use AND fund shelter animals?",
+    "question_bm_hint": "Model bayaran manakah yang paling membuatkan anda mahu menggunakan ciri ini & membantu haiwan terbiar?",
+    "helper_text": "Tests Gneezy et al. (2010) Shared Social Responsibility directly against fixed SaaS.",
+    "input_type": "choice_vignette",
+    "options": [
+      "MODEL_FIXED|Fixed RM 15/mo subscription (~$3.35) — 30% goes to verified local rescues",
+      "MODEL_PWYW|Pay-What-You-Want (RM 5 to RM 30 one-off/monthly) — 60% goes directly to a named local shelter pet",
+      "MODEL_SPONSOR|Free for me — corporate pet brands pay RM 0.50 per weekly verified care log I complete",
+      "MODEL_NONE|None of these appeal to me"
+    ],
+    "required": true,
+    "citations": [
+      "P04",
+      "P05",
+      "P39"
+    ],
+    "bias_mitigation": "Discrete-choice vignette forces trade-off between fixed, PWYW+charity, and sponsor-funded models.",
+    "rubric_alignment": "Impact & Viability (30%) / Premium Feature Award",
+    "analysis_purpose": "Head-to-head empirical test of SaaS vs Shared Social Responsibility (SSR).",
+    "show_if": null
+  },
+  {
+    "id": "A16",
+    "track": "PET_OWNER",
+    "section": "Privacy & Adoption Loop",
+    "order": 16,
+    "ml_column": "po_privacy_comfort",
+    "data_type": "checkbox",
+    "question_en": "Which data would you feel comfortable sharing with an animal-welfare app (never sold to third parties)?",
+    "question_bm_hint": "Data manakah yang anda selesa kongsikan (tidak dijual kepada pihak ketiga)?",
+    "helper_text": "Helps us design privacy-first Malaysia PDPA-friendly ML.",
+    "input_type": "checkbox",
+    "options": [
+      "Photos of my pet (for health tracking or portrait studio)",
+      "My city / state (to match nearby shelters within 25 km)",
+      "Pet's age, breed & vaccine schedule",
+      "Anonymous daily care streak counts (for sponsor unlock)",
+      "None — I prefer 100% on-device / local storage"
+    ],
+    "required": true,
+    "citations": [
+      "P30",
+      "P37"
+    ],
+    "bias_mitigation": "Tests comfort with local-only browser ONNX vs cloud storage.",
+    "rubric_alignment": "Functionality & UX (20%) / Budget Deployment Award",
+    "analysis_purpose": "Validates privacy-preserving client-side ML architecture.",
+    "show_if": null
+  },
+  {
+    "id": "B01",
+    "track": "ANIMAL_LOVER",
+    "section": "Donation Friction Diagnosis",
+    "order": 1,
+    "ml_column": "dn_skip_reasons",
+    "data_type": "checkbox",
+    "question_en": "Think of the last time you saw a 'Donate Now' button or social media rescue post and SCROLLED PAST without giving. Why? (Select all that apply)",
+    "question_bm_hint": "Fikirkan kali terakhir anda ternampak butang 'Derma Sekarang' tetapi tidak menderma. Kenapa?",
+    "helper_text": "There are zero wrong answers — this helps us fix broken fundraising.",
+    "input_type": "checkbox",
+    "options": [
+      "Fear of fake rescues / scams or money being pocketed",
+      "Unclear how much actually reaches the animal vs admin/fees",
+      "Graphic/sad injury photos made me feel overwhelmed or emotionally drained",
+      "Checkout took too long / needed bank-number copy-paste or login",
+      "I felt RM 5 or RM 10 is too small to make a real difference",
+      "Tight budget right now — I want to help without spending cash",
+      "I meant to donate later and simply forgot"
+    ],
+    "required": true,
+    "citations": [
+      "P05",
+      "P06",
+      "P10",
+      "P37"
+    ],
+    "bias_mitigation": "Non-judgmental past-behavior prompt normalizes skipping (reduces SDB).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Ranks exact donor friction blockers to solve in UX & ML.",
+    "show_if": null
+  },
+  {
+    "id": "B02",
+    "track": "ANIMAL_LOVER",
+    "section": "Donation Friction Diagnosis",
+    "order": 2,
+    "ml_column": "dn_last_channel",
+    "data_type": "categorical",
+    "question_en": "If you gave to animal causes before, where did your MOST RECENT donation happen?",
+    "question_bm_hint": "Di manakah saluran derma haiwan TERAKHIR anda (jika ada)?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Facebook / Instagram / TikTok personal bank-transfer post",
+      "Verified crowdfunding platform (e.g., Kitafund, Sokong, GoFundMe)",
+      "Direct to shelter website / DuitNow QR",
+      "Direct payment to a vet clinic for a rescue's bill",
+      "Physical donation box / pet store event",
+      "I have not donated to animals yet"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37",
+      "P39",
+      "P42"
+    ],
+    "bias_mitigation": "Captures real Malaysian giving channels (social transfers vs structured platforms).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Benchmarks current competitor channels & trust migration opportunity.",
+    "show_if": null
+  },
+  {
+    "id": "B03",
+    "track": "ANIMAL_LOVER",
+    "section": "Trust & Verification (S-O-R)",
+    "order": 3,
+    "ml_column": "dn_trust_vet_invoice",
+    "data_type": "likert_1_5",
+    "question_en": "Rate how much MORE likely you are to donate if money is paid DIRECTLY to a verified vet clinic or pet-food supplier against an itemized invoice.",
+    "question_bm_hint": "Sejauh manakah anda LEBIH yakin menderma jika wang dibayar TERUS ke klinik haiwan berdasarkan invois?",
+    "helper_text": "1 = No difference / Disagree, 5 = Much more likely / Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37",
+      "P40"
+    ],
+    "bias_mitigation": "Tests direct-disbursement antidote to scam/embezzlement fears (Whitfort et al., 2026).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Validates direct-to-vet escrow/voucher payment architecture.",
+    "show_if": null
+  },
+  {
+    "id": "B04",
+    "track": "ANIMAL_LOVER",
+    "section": "Trust & Verification (S-O-R)",
+    "order": 4,
+    "ml_column": "dn_trust_surplus_rule",
+    "data_type": "likert_1_5",
+    "question_en": "Rate how important it is to see the EXACT amount raised, clinic bill, and what happens to any surplus funds after a rescue case closes.",
+    "question_bm_hint": "Sejauh manakah pentingnya ketelusan baki lebihan dana selepas kes rawatan ditutup?",
+    "helper_text": "1 = Not important, 5 = Critically important",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37"
+    ],
+    "bias_mitigation": "Directly addresses Whitfort et al. (2026) quote: 'Case costs $20k, raises $100k — where does $80k go?'",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Informs live transparency ledger & surplus-rollover rules.",
+    "show_if": null
+  },
+  {
+    "id": "B05",
+    "track": "ANIMAL_LOVER",
+    "section": "Trust & Verification (S-O-R)",
+    "order": 5,
+    "ml_column": "dn_trust_24h_thank_you",
+    "data_type": "likert_1_5",
+    "question_en": "Receiving a warm thank-you note within 24 hours AND a photo update 1–2 weeks later would make me donate again.",
+    "question_bm_hint": "Menerima ucapan terima kasih dalam 24 jam & gambar perkembangan membuatkan saya menderma semula.",
+    "helper_text": "1 = Strongly disagree, 5 = Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P30",
+      "P37"
+    ],
+    "bias_mitigation": "Tests Althoff & Leskovec (2015) retention drivers (<24h thank-you + impact photo letter).",
+    "rubric_alignment": "Data Science & Modeling (30%) / Impact (30%)",
+    "analysis_purpose": "Quantifies perceived value of automated AI thank-you/update reminders.",
+    "show_if": null
+  },
+  {
+    "id": "B06",
+    "track": "ANIMAL_LOVER",
+    "section": "Trust & Verification (S-O-R)",
+    "order": 6,
+    "ml_column": "dn_trust_zero_overhead",
+    "data_type": "likert_1_5",
+    "question_en": "Knowing corporate sponsors cover 100% of app, AI, and payment fees (so 100% of MY donation goes to animals) significantly increases my willingness to give.",
+    "question_bm_hint": "Mengetahui penaja menanggung 100% kos operasi/AI meningkatkan keinginan saya untuk menderma.",
+    "helper_text": "1 = Strongly disagree, 5 = Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P05"
+    ],
+    "bias_mitigation": "Tests Gneezy, Keenan & Gneezy (2014) overhead-aversion solution (N=40,000).",
+    "rubric_alignment": "Operating Cost & Margin (10%) / Impact (30%)",
+    "analysis_purpose": "Validates sponsor-funded overhead positioning.",
+    "show_if": null
+  },
+  {
+    "id": "B07",
+    "track": "ANIMAL_LOVER",
+    "section": "Framing & Emotion",
+    "order": 7,
+    "ml_column": "dn_framing_tragedy_vs_hope",
+    "data_type": "categorical",
+    "question_en": "Which type of animal story genuinely motivates you to keep supporting rescues MONTH AFTER MONTH (not just once)?",
+    "question_bm_hint": "Jenis kisah haiwan manakah yang benar-benar mendorong anda menyokong SETIAP BULAN?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Hopeful, warm everyday updates (names, personalities, recovery milestones, 'happy tails')",
+      "Urgent emergency medical cases (injury/illness photos + immediate target)",
+      "Clear data & efficiency metrics (e.g., '34 cats neutered this month = ~170 future strays prevented')",
+      "A mix: hopeful monthly stories + rare verified emergencies"
+    ],
+    "required": true,
+    "citations": [
+      "P06",
+      "P07",
+      "P10",
+      "P20"
+    ],
+    "bias_mitigation": "Tests sustainable 'hope & efficacy' vs 'selling tragedy' burnout.",
+    "rubric_alignment": "Impact & Viability (30%) / Community Engagement Award",
+    "analysis_purpose": "Determines AI copywriter tone & image safety guidelines.",
+    "show_if": null
+  },
+  {
+    "id": "B08",
+    "track": "ANIMAL_LOVER",
+    "section": "Discrete Choice Vignette B1",
+    "order": 8,
+    "ml_column": "dn_vignette_ive_unit",
+    "data_type": "categorical",
+    "question_en": "Vignette 1 — You have RM 15 (~$3.35) to give today. Which ONE card would you actually click to fund?",
+    "question_bm_hint": "Senario 1 — Anda mempunyai RM 15 untuk didermakan hari ini. Kad manakah pilihan anda?",
+    "helper_text": "Tests Identifiable Victim Effect (Lee & Feeley, 2016) + Unit Asking (Moche et al., 2024) + Local <25 km effect.",
+    "input_type": "choice_vignette",
+    "options": [
+      "OPT_STAT|General Fund: Help support 400+ rescued dogs and cats across Malaysian shelters this month.",
+      "OPT_NAMED_LOCAL|Named Local Unit: Cover 3 days of warm meals (RM 5/day) for 'Kopi', an 8-year-old black kampung dog waiting 140 days in a shelter near you.",
+      "OPT_UNIT_BUNDLE|Prevention Unit: Pay 15% of a RM 100 sterilization voucher (150 future strays prevented) with itemized clinic receipt.",
+      "OPT_SKIP|I would probably skip all three"
+    ],
+    "required": true,
+    "citations": [
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P30",
+      "P32"
+    ],
+    "bias_mitigation": "Behavioral choice vignette avoids vague Likert inflation.",
+    "rubric_alignment": "Data Science & Modeling (30%) / Impact (30%)",
+    "analysis_purpose": "Estimates preference weights for statistical vs identifiable-local vs prevention-unit asks.",
+    "show_if": null
+  },
+  {
+    "id": "B09",
+    "track": "ANIMAL_LOVER",
+    "section": "Discrete Choice Vignette B2",
+    "order": 9,
+    "ml_column": "dn_vignette_match_closer",
+    "data_type": "categorical",
+    "question_en": "Vignette 2 — You have RM 20 (~$4.45) to give. Which ONE trigger motivates you MOST to complete checkout right now?",
+    "question_bm_hint": "Senario 2 — Anda ada RM 20. Pencetus manakah yang paling mendorong anda teruskan pembayaran sekarang?",
+    "helper_text": "Tests 1:1 matching (Karlan & List, 2007) vs Closer U-shape (Althoff & Leskovec, 2015).",
+    "input_type": "choice_vignette",
+    "options": [
+      "TRIG_STANDARD|Standard RM 20 gift to a verified shelter's monthly food bill",
+      "TRIG_MATCH_1X|1:1 Matched! A local pet brand doubles your RM 20 into RM 40 today",
+      "TRIG_CLOSER|Finish the Goal! Mochi's RM 120 sterilization is at RM 100 — your RM 20 completes it 100%!",
+      "TRIG_RECURRING|Split into RM 5/week micro-sponsor with automatic photo updates",
+      "TRIG_SKIP|None of these would push me to checkout right now"
+    ],
+    "required": true,
+    "citations": [
+      "P03",
+      "P30",
+      "P31"
+    ],
+    "bias_mitigation": "Tests top empirical fundraising accelerators head-to-head.",
+    "rubric_alignment": "Data Science & Modeling (30%) / Community Engagement Award",
+    "analysis_purpose": "Feeds uplift-policy targeting: which donor segments respond to Match vs Closer nudges?",
+    "show_if": null
+  },
+  {
+    "id": "B10",
+    "track": "ANIMAL_LOVER",
+    "section": "Gamification & Habit Design",
+    "order": 10,
+    "ml_column": "dn_gamification_mechanics",
+    "data_type": "checkbox",
+    "question_en": "If you could help rescued animals through FREE 1-minute daily actions (funded by verified sponsors), which would you actually enjoy doing 3+ times a week?",
+    "question_bm_hint": "Jika anda boleh membantu melalui tindakan harian PERCUMA 1 minit (dibiayai penaja), yang manakah anda suka?",
+    "helper_text": "Select all you would realistically repeat after the first week.",
+    "input_type": "checkbox",
+    "options": [
+      "Daily pet care/rescue trivia quiz (each right answer unlocks RM 0.20 of food)",
+      "Logging my walk / steps / kindness check-in to unlock shelter meals",
+      "Virtual 'Sponsor Board' / pet care card tracking one long-wait animal's journey",
+      "Team / university / office fundraising challenge (shared group goal)",
+      "Watching verified short rescue livestreams / creator co-streams",
+      "None — I prefer simple direct giving without games"
+    ],
+    "required": true,
+    "citations": [
+      "P24",
+      "P25",
+      "P27",
+      "P29",
+      "P39"
+    ],
+    "bias_mitigation": "Separates genuinely repeatable habit actions from one-week novelty.",
+    "rubric_alignment": "Community Engagement Award / Impact (30%)",
+    "analysis_purpose": "Selects top Community Engagement mechanics & prevents building unwanted games.",
+    "show_if": null
+  },
+  {
+    "id": "B11",
+    "track": "ANIMAL_LOVER",
+    "section": "Gamification Crowding-Out Risk",
+    "order": 11,
+    "ml_column": "dn_gamif_crowding_out",
+    "data_type": "likert_1_5",
+    "question_en": "Adding points, streaks, or leaderboards to animal charity feels fun and motivating — NOT cheesy, distracting, or manipulative.",
+    "question_bm_hint": "Menambah mata, lencana atau carta pendahulu untuk kebajikan haiwan terasa menyeronokkan — BUKAN janggal.",
+    "helper_text": "1 = Strongly disagree (feels cheesy/manipulative), 5 = Strongly agree (fun & motivating)",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P24",
+      "P26"
+    ],
+    "bias_mitigation": "Explicitly tests Gneezy, Meier & Rey-Biel (2011) intrinsic-motivation crowding-out risk.",
+    "rubric_alignment": "Community Engagement Award / UX (20%)",
+    "analysis_purpose": "Checks whether gamification should be optional/subtle vs central.",
+    "show_if": null
+  },
+  {
+    "id": "B12",
+    "track": "ANIMAL_LOVER",
+    "section": "Double-Bounded Micro-Donation WTP",
+    "order": 12,
+    "ml_column": "dn_wtp_unit_rm",
+    "data_type": "categorical",
+    "question_en": "Suppose you see a verified, non-graphic campaign for a local long-stay shelter animal with 100% of fees covered by sponsors. Which recurring/unit amount feels MOST realistic for you?",
+    "question_bm_hint": "Dengan kos transaksi 100% ditanggung penaja, berapakah jumlah paling realistik untuk anda?",
+    "helper_text": "Remember your real monthly budget — RM 0 is an honest answer!",
+    "input_type": "radio",
+    "options": [
+      "RM 0/mo (I prefer free sponsor-unlocked actions or sharing only)",
+      "RM 5 one-time (~$1.10 = 1 day of food)",
+      "RM 10/mo (~$2.25)",
+      "RM 20/mo (~$4.45)",
+      "RM 30-50/mo (~$6.70-$11.20)",
+      "RM 50+/mo (~$11.20+)"
+    ],
+    "required": true,
+    "citations": [
+      "P09",
+      "P43",
+      "P44"
+    ],
+    "bias_mitigation": "Low anchor (RM0, RM5) eliminates upward anchoring bias & SDB pressure.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Conservative micro-donation ARPU distribution for revenue modeling.",
+    "show_if": null
+  },
+  {
+    "id": "B13",
+    "track": "ANIMAL_LOVER",
+    "section": "Double-Bounded Micro-Donation WTP",
+    "order": 13,
+    "ml_column": "dn_wtp_certainty_1_10",
+    "data_type": "numeric_1_10",
+    "question_en": "How CERTAIN are you that you would actually make that contribution if this verified platform launched next month?",
+    "question_bm_hint": "Sejauh manakah anda PASTI anda benar-benar akan menderma jumlah tersebut bulan depan?",
+    "helper_text": "1 = Very unlikely, 10 = Almost certain",
+    "input_type": "slider_1_10",
+    "options": [],
+    "required": true,
+    "citations": [
+      "P44"
+    ],
+    "bias_mitigation": "Certainty calibration (Loomis, 2011) discounts hypothetical giving down to realistic conversion.",
+    "rubric_alignment": "Data Science & Modeling (30%) / Impact (30%)",
+    "analysis_purpose": "Multiplies stated pledge by empirical certainty threshold in Kaggle notebook.",
+    "show_if": null
+  },
+  {
+    "id": "B14",
+    "track": "ANIMAL_LOVER",
+    "section": "Social Sharing & Virality",
+    "order": 14,
+    "ml_column": "dn_share_trigger",
+    "data_type": "categorical",
+    "question_en": "What would make you genuinely SHARE a rescue pet's fundraising page on WhatsApp, Instagram Stories, or TikTok?",
+    "question_bm_hint": "Apakah yang akan membuatkan anda BENAR-BENAR berkongsi halaman haiwan ke WhatsApp/IG/TikTok?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "A cute, clean 'I helped Kopi get 3 meals!' share card (warm-glow pride)",
+      "Knowing my share link tracks how many meals my friends unlocked (group impact)",
+      "A heartfelt 15-second video clip or 'before & after' recovery update",
+      "Verified urgent alert for an animal in my own city/neighborhood",
+      "I rarely or never share charity posts publicly"
+    ],
+    "required": true,
+    "citations": [
+      "P01",
+      "P02",
+      "P25",
+      "P30"
+    ],
+    "bias_mitigation": "Includes honest 'never share' option; tests reputation & psychological benefit mechanisms.",
+    "rubric_alignment": "Community Engagement Award",
+    "analysis_purpose": "Estimates organic viral K-factor & share-card design.",
+    "show_if": null
+  },
+  {
+    "id": "B15",
+    "track": "ANIMAL_LOVER",
+    "section": "Cultural & Species Inclusivity",
+    "order": 15,
+    "ml_column": "dn_species_preference",
+    "data_type": "categorical",
+    "question_en": "When choosing an animal cause to support, which species or framing do you feel most comfortable supporting?",
+    "question_bm_hint": "Apabila menyokong kebajikan haiwan, haiwan manakah yang paling selesa untuk anda bantu?",
+    "helper_text": "Helps ensure respectful, inclusive options across Malaysia's diverse communities.",
+    "input_type": "radio",
+    "options": [
+      "Cats primarily",
+      "Dogs primarily",
+      "Both cats and dogs equally",
+      "All animals (including rabbits, birds, wildlife, farm rescues)",
+      "Let me filter by species/cause (e.g., feed/vet-bill/TNR) easily"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P37",
+      "P39"
+    ],
+    "bias_mitigation": "Respects Malaysian cultural & religious diversity (Munir et al., 2023; Sirisawat et al., 2022).",
+    "rubric_alignment": "Functionality & UX (20%) / Impact (30%)",
+    "analysis_purpose": "Determines opt-in feed filters so donors never feel forced into uncomfortable appeals.",
+    "show_if": null
+  },
+  {
+    "id": "B16",
+    "track": "ANIMAL_LOVER",
+    "section": "Locality & Proximity",
+    "order": 16,
+    "ml_column": "dn_local_vs_urgent",
+    "data_type": "likert_1_5",
+    "question_en": "I prefer supporting a shelter or rescuer in my OWN city/state so I can feel connected (or even visit) over an anonymous distant shelter.",
+    "question_bm_hint": "Saya lebih suka menyokong pusat perlindungan di NEGERI/BANDAR saya sendiri berbanding yang jauh.",
+    "helper_text": "1 = Strongly disagree, 5 = Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P30",
+      "P32"
+    ],
+    "bias_mitigation": "Validates Althoff & Leskovec (2015) local <25km retention peak & Shekhtman (2023).",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Tests geo-ranking weight in the PetFinder.my donor-to-pet recommender.",
+    "show_if": null
+  },
+  {
+    "id": "C01",
+    "track": "RESCUER_SHELTER",
+    "section": "Organization Profile",
+    "order": 1,
+    "ml_column": "rs_org_type",
+    "data_type": "categorical",
+    "question_en": "Which best describes your rescue operation?",
+    "question_bm_hint": "Yang manakah paling tepat menggambarkan operasi menyelamat anda?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Registered NGO / Society WITH tax-exempt charity status",
+      "Registered NGO / Society WITHOUT tax-exempt status",
+      "Independent individual rescuer (self-funded / informal)",
+      "Community TNR feeder / trapper",
+      "Temporary fosterer (works with shelters or rescues)"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P39"
+    ],
+    "bias_mitigation": "Captures the charity-license paradox found in Whitfort et al. (2026).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Segments verification tiers (Tier 1 Tax-Exempt NGO vs Tier 2 Vet-Verified Individual).",
+    "show_if": null
+  },
+  {
+    "id": "C02",
+    "track": "RESCUER_SHELTER",
+    "section": "Organization Profile",
+    "order": 2,
+    "ml_column": "rs_animal_load",
+    "data_type": "ordinal",
+    "question_en": "How many rescued animals are currently under your direct care (shelter + foster)?",
+    "question_bm_hint": "Berapakah jumlah haiwan yang sedang di bawah jagaan langsung anda?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "1-10 animals",
+      "11-30 animals",
+      "31-100 animals",
+      "101-300 animals",
+      "Over 300 animals"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P12"
+    ],
+    "bias_mitigation": "Bounds help segment micro-rescuers vs major sanctuaries.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Calculates per-animal variable cost & scale tier.",
+    "show_if": null
+  },
+  {
+    "id": "C03",
+    "track": "RESCUER_SHELTER",
+    "section": "Organization Profile",
+    "order": 3,
+    "ml_column": "rs_long_wait_share",
+    "data_type": "ordinal",
+    "question_en": "Roughly what share of your animals have been waiting MORE THAN 90 DAYS for adoption (e.g., senior, black/dark coat, kampung mixed-breed, shy, or chronic medical)?",
+    "question_bm_hint": "Kira-kira berapa peratus haiwan anda telah menunggu LEBIH 90 HARI untuk diangkat?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Under 10%",
+      "10% - 25%",
+      "26% - 50%",
+      "51% - 75%",
+      "Over 75%"
+    ],
+    "required": true,
+    "citations": [
+      "P13",
+      "P14",
+      "P15",
+      "P18"
+    ],
+    "bias_mitigation": "Grounds the long-wait sponsorship thesis in actual shelter inventory.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Validates size of the 'long-wait sponsorship' addressable problem.",
+    "show_if": null
+  },
+  {
+    "id": "C04",
+    "track": "RESCUER_SHELTER",
+    "section": "Financial Reality & Cost Gap",
+    "order": 4,
+    "ml_column": "rs_monthly_expense_rm",
+    "data_type": "ordinal",
+    "question_en": "Approximate TOTAL monthly cost (RM) to feed, house, and treat the animals in your care?",
+    "question_bm_hint": "Anggaran jumlah kos bulanan (RM) untuk makanan, tempat tinggal & rawatan haiwan?",
+    "helper_text": "Anonymous — used only to benchmark realistic fundraising targets.",
+    "input_type": "radio",
+    "options": [
+      "Under RM 1,000/mo",
+      "RM 1,000 - RM 3,000/mo",
+      "RM 3,001 - RM 10,000/mo",
+      "RM 10,001 - RM 30,000/mo",
+      "Over RM 30,000/mo"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P12"
+    ],
+    "bias_mitigation": "Separates fixed vs variable animal costs per Lord et al. (2014).",
+    "rubric_alignment": "Impact & Viability (30%) / Operating Cost (10%)",
+    "analysis_purpose": "Anchors required monthly RM raised per shelter for product sustainability.",
+    "show_if": null
+  },
+  {
+    "id": "C05",
+    "track": "RESCUER_SHELTER",
+    "section": "Financial Reality & Cost Gap",
+    "order": 5,
+    "ml_column": "rs_top_cost_category",
+    "data_type": "categorical",
+    "question_en": "Which single expense line hurts your cash flow the MOST every month?",
+    "question_bm_hint": "Kategori kos manakah yang PALING membebankan setiap bulan?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Food, litter & daily supplies",
+      "Emergency vet bills, surgery & hospitalization",
+      "Routine sterilization (TNR), vaccines & deworming",
+      "Rent, utilities & facility upkeep",
+      "Transport, boarding & volunteer logistics"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P12",
+      "P20"
+    ],
+    "bias_mitigation": "Maps recurring vs crisis funding gaps.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Shapes default unit-ask bundles (e.g., Food Pack vs Sterilization Voucher vs Clinic Bill).",
+    "show_if": null
+  },
+  {
+    "id": "C06",
+    "track": "RESCUER_SHELTER",
+    "section": "Financial Reality & Cost Gap",
+    "order": 6,
+    "ml_column": "rs_funding_gap_pct",
+    "data_type": "ordinal",
+    "question_en": "In a typical month, what % of your operating costs is NOT covered by reliable/recurring donations (forcing personal out-of-pocket spending or emergency pleas)?",
+    "question_bm_hint": "Berapa % kos bulanan anda TIDAK ditampung oleh derma tetap?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "0% - 20% shortfall",
+      "21% - 40% shortfall",
+      "41% - 60% shortfall",
+      "61% - 80% shortfall",
+      "Over 80% shortfall / mostly out of pocket"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P11"
+    ],
+    "bias_mitigation": "Quantifies the exact recurring-funding crisis mentioned in the PetFinder.my brief.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Establishes baseline fundraising demand per rescuer.",
+    "show_if": null
+  },
+  {
+    "id": "C07",
+    "track": "RESCUER_SHELTER",
+    "section": "Current Channels & Pain Points",
+    "order": 7,
+    "ml_column": "rs_current_channels",
+    "data_type": "checkbox",
+    "question_en": "Where do you currently raise funds online? (Select all that apply)",
+    "question_bm_hint": "Di manakah anda mengumpul dana secara dalam talian sekarang?",
+    "helper_text": "",
+    "input_type": "checkbox",
+    "options": [
+      "Facebook",
+      "Instagram",
+      "TikTok",
+      "WhatsApp Groups",
+      "PetFinder.my",
+      "Kitafund / Sokong / SimplyGiving",
+      "Personal Website / DuitNow QR",
+      "Offline Events / Supply Drives"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37",
+      "P39"
+    ],
+    "bias_mitigation": "Identifies integration targets (e.g., share-ready vertical cards for WhatsApp/IG).",
+    "rubric_alignment": "Functionality & UX (20%)",
+    "analysis_purpose": "Determines highest-ROI export/share formats.",
+    "show_if": null
+  },
+  {
+    "id": "C08",
+    "track": "RESCUER_SHELTER",
+    "section": "Current Channels & Pain Points",
+    "order": 8,
+    "ml_column": "rs_biggest_pain_points",
+    "data_type": "checkbox",
+    "question_en": "What are your BIGGEST frustrations with online fundraising right now? (Select up to 3)",
+    "question_bm_hint": "Apakah kekecewaan TERBESAR anda dalam kutipan dana dalam talian? (Pilih sehingga 3)",
+    "helper_text": "",
+    "input_type": "checkbox",
+    "options": [
+      "Donor fatigue / plain 'Donate Now' posts get ignored",
+      "No time or energy to write stories, edit photos & post updates",
+      "Fake rescue scams make donors distrust legitimate rescuers like us",
+      "Unstable cash flow (money only spikes during emergencies / 'selling tragedy')",
+      "Hard to keep track of receipts & update donors promptly",
+      "High platform / payment fees or slow payouts",
+      "Algorithm reach dropping on Facebook / Instagram"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P21",
+      "P30",
+      "P39"
+    ],
+    "bias_mitigation": "Checks exact pain points from PetFinder.my brief + Whitfort et al. (2026).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Validates shelter-side value proposition.",
+    "show_if": null
+  },
+  {
+    "id": "C09",
+    "track": "RESCUER_SHELTER",
+    "section": "Time Budget & Burnout Guardrail",
+    "order": 9,
+    "ml_column": "rs_weekly_time_budget",
+    "data_type": "ordinal",
+    "question_en": "Realistically, how many minutes PER WEEK can you or your team spare to manage a digital fundraising tool?",
+    "question_bm_hint": "Secara realistik, berapa minit SEMINGGU anda boleh luangkan untuk alat kutipan dana digital?",
+    "helper_text": "Be brutally honest — our tool MUST fit your real workload caring for animals.",
+    "input_type": "radio",
+    "options": [
+      "Less than 10 minutes/week",
+      "10 - 20 minutes/week",
+      "21 - 45 minutes/week",
+      "46 - 90 minutes/week",
+      "More than 90 minutes/week (we have a dedicated volunteer/admin)"
+    ],
+    "required": true,
+    "citations": [
+      "P21",
+      "P45"
+    ],
+    "bias_mitigation": "Prevents building bloated SaaS workflows that cause rescuer burnout (LaFollette et al., 2020).",
+    "rubric_alignment": "Functionality & UX (20%) / Impact (30%)",
+    "analysis_purpose": "Sets hard UX latency/click budget for rescuer onboarding & weekly updates.",
+    "show_if": null
+  },
+  {
+    "id": "C10",
+    "track": "RESCUER_SHELTER",
+    "section": "Verification Feasibility",
+    "order": 10,
+    "ml_column": "rs_verify_vet_invoice",
+    "data_type": "categorical",
+    "question_en": "Would you be able to upload a quick photo of a vet clinic invoice or food-supplier receipt for major campaigns?",
+    "question_bm_hint": "Bolehkah anda muat naik gambar invois klinik haiwan atau resit pembekal makanan?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Yes — easy for us to do",
+      "Yes, but only for big vet bills (>RM 300)",
+      "Difficult due to privacy / clinic delays",
+      "No — informal/cash suppliers don't give itemized invoices"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37"
+    ],
+    "bias_mitigation": "Tests operational feasibility of invoice verification (no ivory-tower rules!).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Defines realistic verification workflows that don't shut out legitimate small rescuers.",
+    "show_if": null
+  },
+  {
+    "id": "C11",
+    "track": "RESCUER_SHELTER",
+    "section": "Verification Feasibility",
+    "order": 11,
+    "ml_column": "rs_verify_direct_payout",
+    "data_type": "categorical",
+    "question_en": "How open are you to sponsors/donors paying your vet clinic or pet-food supplier DIRECTLY (or issuing digital food vouchers) instead of transferring cash to a bank account?",
+    "question_bm_hint": "Adakah anda terbuka kepada bayaran TERUS ke klinik haiwan atau baucar makanan digital?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Very open — saves us admin & builds instant trust",
+      "Open for big bills, still need cash for rent/utilities/petty needs",
+      "Prefer direct bank transfer (faster/easier with rural clinics)",
+      "Not feasible for our setup"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37"
+    ],
+    "bias_mitigation": "Tests hybrid payout design (direct-to-vet for medical trust + small verified cash pool for rent).",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Prevents excluding shelters that genuinely need rent/utility support.",
+    "show_if": null
+  },
+  {
+    "id": "C12",
+    "track": "RESCUER_SHELTER",
+    "section": "Verification Feasibility",
+    "order": 12,
+    "ml_column": "rs_weekly_photo_feasibility",
+    "data_type": "categorical",
+    "question_en": "Could a volunteer snap 1 quick phone photo per week (no editing) of a sponsored animal so donors automatically receive their impact update?",
+    "question_bm_hint": "Bolehkah sukarelawan ambil 1 gambar ringkas seminggu haiwan tajaan untuk laporan penderma?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Yes — easily doable on WhatsApp/mobile",
+      "Maybe twice a month",
+      "Only if someone asks / hard during peak rescue weeks",
+      "No — too many animals / no camera helper"
+    ],
+    "required": true,
+    "citations": [
+      "P19",
+      "P30"
+    ],
+    "bias_mitigation": "Directly tests feasibility of Althoff & Leskovec (2015) photo impact loop.",
+    "rubric_alignment": "Functionality & UX (20%)",
+    "analysis_purpose": "Sets realistic update cadence (weekly vs biweekly vs batch shelter snapshot).",
+    "show_if": null
+  },
+  {
+    "id": "C13",
+    "track": "RESCUER_SHELTER",
+    "section": "AI Automation Priorities",
+    "order": 13,
+    "ml_column": "rs_ai_tool_priorities",
+    "data_type": "checkbox",
+    "question_en": "Which LOW-COST AI helpers would save you the MOST time? (Select your top 2)",
+    "question_bm_hint": "Alat AI kos rendah manakah yang paling menjimatkan masa anda? (Pilih 2 terbaik)",
+    "helper_text": "",
+    "input_type": "checkbox",
+    "options": [
+      "Auto-drafting warm, non-tragic English + BM pet stories & WhatsApp share cards",
+      "Predicting which pets face a >90-day wait so they get featured for sponsorships early",
+      "Auto-brightening dark-coat animal photos so faces look clearer & friendlier",
+      "Automated <24h personalized donor thank-you notes & impact update reminders",
+      "Auto-reading receipt/invoice photos into a simple monthly transparency chart",
+      "Detecting duplicate photos/impersonation scams pretending to be our shelter"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P13",
+      "P14",
+      "P16",
+      "P30"
+    ],
+    "bias_mitigation": "Every option maps to a verified paper & low-cost classical/lightweight ML model.",
+    "rubric_alignment": "Data Science & Modeling (30%) / Operating Cost (10%)",
+    "analysis_purpose": "Ranks AI roadmap directly by real rescuer demand.",
+    "show_if": null
+  },
+  {
+    "id": "C14",
+    "track": "RESCUER_SHELTER",
+    "section": "Fee & ROI Threshold",
+    "order": 14,
+    "ml_column": "rs_acceptable_fee_pct",
+    "data_type": "categorical",
+    "question_en": "What platform + payment processing fee is acceptable if the system brings you genuinely NEW donors?",
+    "question_bm_hint": "Berapakah caj platform + pembayaran yang boleh diterima jika membawa penderma BAHARU?",
+    "helper_text": "Benchmark: traditional crowdfunding platforms charge 3%–12% (Sirisawat et al., 2022).",
+    "input_type": "radio",
+    "options": [
+      "0% only (must be fully sponsor-subsidized or optional donor tip)",
+      "Up to 2% (basic payment gateway cost only)",
+      "2% - 5% total",
+      "5% - 8% total if payouts are guaranteed & fast",
+      "Over 8% is acceptable only if it raises large net sums"
+    ],
+    "required": true,
+    "citations": [
+      "P05",
+      "P39"
+    ],
+    "bias_mitigation": "Anchors realistic take-rate / subsidy assumptions in unit economics.",
+    "rubric_alignment": "Operating Cost & Margin (10%) / Impact (30%)",
+    "analysis_purpose": "Determines maximum sustainable platform fee before shelter churn.",
+    "show_if": null
+  },
+  {
+    "id": "C15",
+    "track": "RESCUER_SHELTER",
+    "section": "Fee & ROI Threshold",
+    "order": 15,
+    "ml_column": "rs_min_monthly_rm_worthwhile",
+    "data_type": "ordinal",
+    "question_en": "What is the MINIMUM extra money raised per month (RM) that would make onboarding onto a new platform genuinely worth your effort?",
+    "question_bm_hint": "Apakah jumlah tambahan MINIMUM sebulan (RM) supaya usaha menyertai platform ini berbaloi?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "RM 100 - RM 300/mo",
+      "RM 301 - RM 800/mo",
+      "RM 801 - RM 2,000/mo",
+      "RM 2,001 - RM 5,000/mo",
+      "Over RM 5,000/mo"
+    ],
+    "required": true,
+    "citations": [
+      "P12",
+      "P39"
+    ],
+    "bias_mitigation": "Sets concrete success KPI threshold for pilot shelters.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Defines minimum viable monthly fundraising lift per active shelter.",
+    "show_if": null
+  },
+  {
+    "id": "C16",
+    "track": "RESCUER_SHELTER",
+    "section": "Transparency & Trust Comfort",
+    "order": 16,
+    "ml_column": "rs_public_badge_willingness",
+    "data_type": "likert_1_5",
+    "question_en": "Having a simple 'Verified Rescue' badge + monthly receipt summary publicly visible on PetFinder.my would help us raise MORE money than social media posts alone.",
+    "question_bm_hint": "Lencana 'Penyelamat Disahkan' + ringkasan resit bulanan awam membantu kami mengumpul lebih dana.",
+    "helper_text": "1 = Strongly disagree, 5 = Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P37",
+      "P40"
+    ],
+    "bias_mitigation": "Measures shelter buy-in to transparency governance.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Validates trust-badge adoption among supply-side rescues.",
+    "show_if": null
+  },
+  {
+    "id": "D01",
+    "track": "SPONSOR_PARTNER",
+    "section": "Sponsor Profile",
+    "order": 1,
+    "ml_column": "sp_org_type",
+    "data_type": "categorical",
+    "question_en": "Which best describes your organization or role?",
+    "question_bm_hint": "Yang manakah paling tepat menggambarkan organisasi atau peranan anda?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Pet Food / Pet Supply / Retail Brand",
+      "Veterinary Clinic / Animal Hospital",
+      "Corporate CSR / ESG Team (non-pet company)",
+      "SME / Local Business",
+      "Content Creator / Pet Influencer / Community Organizer"
+    ],
+    "required": true,
+    "citations": [
+      "P03",
+      "P05",
+      "P39"
+    ],
+    "bias_mitigation": "Captures diverse B2B/creator funders required by the rubric ('realistic reasons for sponsors to pay').",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Segments sponsor pitch decks & KPI dashboards.",
+    "show_if": null
+  },
+  {
+    "id": "D02",
+    "track": "SPONSOR_PARTNER",
+    "section": "Sponsor Profile",
+    "order": 2,
+    "ml_column": "sp_org_size",
+    "data_type": "categorical",
+    "question_en": "Approximate size of your organization / audience?",
+    "question_bm_hint": "Anggaran saiz organisasi / khalayak anda?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Solo / Micro (1-10 staff or <10k followers)",
+      "Small (11-50 staff or 10k-50k followers)",
+      "Medium (51-250 staff or 50k-250k followers)",
+      "Large / Enterprise (250+ staff or 250k+ followers)"
+    ],
+    "required": true,
+    "citations": [
+      "P39"
+    ],
+    "bias_mitigation": "Matches sponsorship pool capacity to realistic ticket sizes.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Calibrates average sponsor budget tier.",
+    "show_if": null
+  },
+  {
+    "id": "D03",
+    "track": "SPONSOR_PARTNER",
+    "section": "Sponsorship Model Fit",
+    "order": 3,
+    "ml_column": "sp_preferred_model",
+    "data_type": "categorical",
+    "question_en": "Which sponsorship mechanism would be EASIEST to get budget approval for?",
+    "question_bm_hint": "Model penajaan manakah yang PALING MUDAH mendapat kelulusan bajet?",
+    "helper_text": "Tests Gneezy et al. (2014) overhead-sponsoring vs Karlan & List (2007) 1:1 matching vs pay-per-action.",
+    "input_type": "radio",
+    "options": [
+      "1:1 Donor Matching Pool (double every public RM 1 donated up to a cap)",
+      "Pay-per-Verified-Action (e.g., unlock RM 0.25-RM 1.00 per real human care streak/quiz)",
+      "Cover 100% Platform/AI Overhead ('Powered by [Brand] — 100% of public gifts go to animals')",
+      "In-Kind Vouchers (discounted food bags, vaccines, or free sterilization slots)",
+      "Creator Co-Stream / Campaign Sponsorship"
+    ],
+    "required": true,
+    "citations": [
+      "P03",
+      "P05",
+      "P22",
+      "P39"
+    ],
+    "bias_mitigation": "Directly tests B2B willingness to fund the exact mechanisms identified in Science & AER papers.",
+    "rubric_alignment": "Impact & Viability (30%) / Operating Cost (10%)",
+    "analysis_purpose": "Chooses primary B2B monetization hook.",
+    "show_if": null
+  },
+  {
+    "id": "D04",
+    "track": "SPONSOR_PARTNER",
+    "section": "Sponsorship Economics",
+    "order": 4,
+    "ml_column": "sp_monthly_budget_rm",
+    "data_type": "ordinal",
+    "question_en": "What realistic monthly campaign budget (RM) could a pilot like this tap into if ROI & fraud protection were proven?",
+    "question_bm_hint": "Berapakah bajet kempen bulanan (RM) yang realistik jika ROI & perlindungan penipuan terbukti?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Under RM 500/mo (or in-kind only)",
+      "RM 500 - RM 2,000/mo",
+      "RM 2,001 - RM 10,000/mo",
+      "RM 10,001 - RM 30,000/mo",
+      "Over RM 30,000/mo"
+    ],
+    "required": true,
+    "citations": [
+      "P39",
+      "P44"
+    ],
+    "bias_mitigation": "Conservative B2B anchor with in-kind option.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Estimates sponsor pool size per 1,000 active users.",
+    "show_if": null
+  },
+  {
+    "id": "D05",
+    "track": "SPONSOR_PARTNER",
+    "section": "Sponsorship Economics",
+    "order": 5,
+    "ml_column": "sp_acceptable_cpa_rm",
+    "data_type": "categorical",
+    "question_en": "For a Pay-per-Verified-Engagement campaign (real pet owner completes a quiz or care check-in with brand logo), what cost per verified action (RM) feels fair?",
+    "question_bm_hint": "Untuk kempen bayar-per-tindakan disahkan, berapakah kos per tindakan (RM) yang adil?",
+    "helper_text": "Benchmarked against typical SEA social ad engagement costs.",
+    "input_type": "radio",
+    "options": [
+      "Under RM 0.20 (~$0.04)",
+      "RM 0.20 - RM 0.50 (~$0.04-$0.11)",
+      "RM 0.51 - RM 1.00 (~$0.11-$0.22)",
+      "RM 1.01 - RM 2.50 (~$0.22-$0.56)",
+      "Prefer fixed flat fee, not CPA"
+    ],
+    "required": true,
+    "citations": [
+      "P35",
+      "P36",
+      "P39"
+    ],
+    "bias_mitigation": "Grounds Community Engagement Award unit economics.",
+    "rubric_alignment": "Operating Cost & Margin (10%) / Impact (30%)",
+    "analysis_purpose": "Feeds directly into Revenue per 1,000 Active Users formula.",
+    "show_if": null
+  },
+  {
+    "id": "D06",
+    "track": "SPONSOR_PARTNER",
+    "section": "Brand Safety & Anti-Fraud",
+    "order": 6,
+    "ml_column": "sp_antifraud_requirements",
+    "data_type": "checkbox",
+    "question_en": "What proof would you REQUIRE before releasing sponsor funds for user actions or matching pools? (Select all that apply)",
+    "question_bm_hint": "Apakah bukti anti-bot/penipuan yang anda WAJIBKAN sebelum melepaskan dana tajaan?",
+    "helper_text": "Addresses click-fraud & humanoid bot risks (Zhu et al., 2021; Nagaraja & Shah, 2019).",
+    "input_type": "checkbox",
+    "options": [
+      "Hard daily/monthly budget cap (zero runaway spend)",
+      "Rate limits + device/session deduplication (1 counted action per user/day)",
+      "ML anomaly/bot-score audit log (filtering suspicious burst timing & scripts)",
+      "Direct disbursement proof (clinic invoice / supplier delivery confirmation)",
+      "Verified NGO/charity registration status",
+      "Third-party ESG/CSR impact summary PDF"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P35",
+      "P36"
+    ],
+    "bias_mitigation": "Directly aligns with hackathon's anti-abuse requirement.",
+    "rubric_alignment": "Community Engagement Award / Impact (30%)",
+    "analysis_purpose": "Specifies mandatory anti-fraud controls & sponsor audit dashboard.",
+    "show_if": null
+  },
+  {
+    "id": "D07",
+    "track": "SPONSOR_PARTNER",
+    "section": "Brand Safety & Anti-Fraud",
+    "order": 7,
+    "ml_column": "sp_brand_safety_tragedy",
+    "data_type": "likert_1_5",
+    "question_en": "Our brand would AVOID sponsoring posts that feature graphic animal injuries ('selling tragedy'), and strongly prefers uplifting recovery/care stories.",
+    "question_bm_hint": "Jenama kami MENGELAK menaja gambar kecederaan grafik dan lebih memilih kisah pemulihan positif.",
+    "helper_text": "1 = Strongly disagree, 5 = Strongly agree",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P10",
+      "P14"
+    ],
+    "bias_mitigation": "Validates brand-safety advantage over crisis-driven social media fundraising.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Differentiates PetFinder.my AI curation for corporate CSR teams.",
+    "show_if": null
+  },
+  {
+    "id": "D08",
+    "track": "SPONSOR_PARTNER",
+    "section": "Reporting & ESG Metrics",
+    "order": 8,
+    "ml_column": "sp_kpi_metrics",
+    "data_type": "checkbox",
+    "question_en": "Which reporting metrics matter MOST to your team/stakeholders?",
+    "question_bm_hint": "Metrik laporan manakah yang PALING penting untuk pasukan anda?",
+    "helper_text": "",
+    "input_type": "checkbox",
+    "options": [
+      "Tangible animal outcomes (meals funded, animals sterilized, lives saved)",
+      "Brand impressions & positive sentiment among pet owners",
+      "Customer acquisition (coupon redemptions / clinic bookings)",
+      "Tax-deduction receipt eligibility (LHDN Section 44(6) in Malaysia)",
+      "ESG / CSR community impact report for annual shareholders",
+      "Fraud/bot rejection rate transparency"
+    ],
+    "required": true,
+    "citations": [
+      "P22",
+      "P37",
+      "P39"
+    ],
+    "bias_mitigation": "Includes Malaysia-specific LHDN tax-deduction reality.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Designs sponsor dashboard KPIs & tax-receipt routing.",
+    "show_if": null
+  },
+  {
+    "id": "D09",
+    "track": "SPONSOR_PARTNER",
+    "section": "Locality Preference",
+    "order": 9,
+    "ml_column": "sp_local_matching",
+    "data_type": "categorical",
+    "question_en": "Would you prefer sponsoring shelters/animals in a specific region (e.g., Klang Valley, Penang, near your clinics/stores) or nationwide?",
+    "question_bm_hint": "Adakah anda lebih suka menaja pusat perlindungan di kawasan tertentu atau seluruh negara?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Specific city/state near our branches/customers",
+      "Nationwide — prioritize highest need / longest-wait animals",
+      "Flexible — mix of local hero shelter + nationwide impact"
+    ],
+    "required": true,
+    "citations": [
+      "P30",
+      "P32"
+    ],
+    "bias_mitigation": "Tests geo-scoped sponsorship inventory.",
+    "rubric_alignment": "Data Science & Modeling (30%)",
+    "analysis_purpose": "Informs state-level sponsor-to-shelter allocation algorithm.",
+    "show_if": null
+  },
+  {
+    "id": "D10",
+    "track": "SPONSOR_PARTNER",
+    "section": "Pilot Interest",
+    "order": 10,
+    "ml_column": "sp_pilot_interest",
+    "data_type": "categorical",
+    "question_en": "Would you be interested in reviewing a simulated or pilot sponsor dashboard before March 2027 (no obligation)?",
+    "question_bm_hint": "Adakah anda berminat melihat demo papan pemuka penaja tanpa sebarang komitmen?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Yes — happy to review a demo / give feedback",
+      "Maybe — depending on terms & minimum budget",
+      "No — just contributing survey insights today"
+    ],
+    "required": true,
+    "citations": [
+      "P44"
+    ],
+    "bias_mitigation": "Zero-pressure soft validation of B2B demand.",
+    "rubric_alignment": "Impact & Viability (30%)",
+    "analysis_purpose": "Identifies potential pilot partners/LOIs for Writeup viability score.",
+    "show_if": null
+  },
+  {
+    "id": "Z01",
+    "track": "CLOSING",
+    "section": "Data Quality & Open Feedback",
+    "order": 1,
+    "ml_column": "attention_check_response",
+    "data_type": "likert_1_5",
+    "question_en": "Quality Check: To help us filter automated bots so real animal-lover voices count, please select '4 - Agree' for this statement.",
+    "question_bm_hint": "Semakan Kualiti: Sila pilih '4 - Agree' untuk membantu kami menapis bot automatik.",
+    "helper_text": "Thank you for reading carefully!",
+    "input_type": "likert_5",
+    "options": [
+      "1 - Strongly disagree",
+      "2 - Disagree",
+      "3 - Neutral",
+      "4 - Agree",
+      "5 - Strongly agree"
+    ],
+    "required": true,
+    "citations": [
+      "P46",
+      "P47"
+    ],
+    "bias_mitigation": "Instructed-response check validated by Meade & Craig (2012) & FIT Framework (2026).",
+    "rubric_alignment": "Data Science & Modeling (30%) / Anti-Abuse",
+    "analysis_purpose": "Automated `attention_check_pass` flag in FIT fraud scoring (pass iff value == '4 - Agree').",
+    "show_if": null
+  },
+  {
+    "id": "Z02",
+    "track": "CLOSING",
+    "section": "Data Quality & Open Feedback",
+    "order": 2,
+    "ml_column": "open_wishlist_feature",
+    "data_type": "text",
+    "question_en": "In 1 sentence: What is the ONE online feature or idea you wish existed to sustainably help rescued dogs and cats?",
+    "question_bm_hint": "Dalam 1 ayat: Apakah SATU ciri dalam talian yang anda impikan wujud untuk membantu haiwan terbiar?",
+    "helper_text": "Optional — qualitative richness also helps validate authentic human answers (FIT Framework).",
+    "input_type": "textarea",
+    "options": [],
+    "required": false,
+    "citations": [
+      "P47"
+    ],
+    "bias_mitigation": "Open-text answer supports qualitative coherence check + discovery of blind spots.",
+    "rubric_alignment": "Impact & Viability (30%) / Writeup Insights",
+    "analysis_purpose": "Thematic NLP clustering in Kaggle notebook + quote mining for Writeup.",
+    "show_if": null
+  },
+  {
+    "id": "Z03",
+    "track": "CLOSING",
+    "section": "Data Quality & Open Feedback",
+    "order": 3,
+    "ml_column": "open_dealbreaker",
+    "data_type": "text",
+    "question_en": "What is your BIGGEST worry, skepticism, or deal-breaker that would stop you from trusting an AI-powered animal fundraising app?",
+    "question_bm_hint": "Apakah kebimbangan atau penghalang TERBESAR yang membuatkan anda tidak mempercayai aplikasi derma AI?",
+    "helper_text": "Optional — candid skepticism is worth gold to us!",
+    "input_type": "textarea",
+    "options": [],
+    "required": false,
+    "citations": [
+      "P10",
+      "P37",
+      "P47"
+    ],
+    "bias_mitigation": "Invites counter-evidence to avoid confirmation bias.",
+    "rubric_alignment": "Impact & Viability (30%) / Writeup Limitations",
+    "analysis_purpose": "Directly informs risk mitigation & Limitations section of the 1,500-word Writeup.",
+    "show_if": null
+  },
+  {
+    "id": "Z04",
+    "track": "CLOSING",
+    "section": "Data Quality & Open Feedback",
+    "order": 4,
+    "ml_column": "follow_up_interest",
+    "data_type": "categorical",
+    "question_en": "Would you like to test the free prototype when it launches (before Feb 28, 2027) or hear the published research findings?",
+    "question_bm_hint": "Adakah anda mahu mencuba prototaip percuma atau menerima ringkasan dapatan kajian ini?",
+    "helper_text": "",
+    "input_type": "radio",
+    "options": [
+      "Yes — prototype testing & research summary",
+      "Yes — research summary only",
+      "No, keep me completely anonymous"
+    ],
+    "required": true,
+    "citations": [
+      "P11",
+      "P47"
+    ],
+    "bias_mitigation": "Optional opt-in only; preserves full anonymity by default.",
+    "rubric_alignment": "Functionality & UX (20%)",
+    "analysis_purpose": "Builds real beta-tester cohort for usability validation before judging.",
+    "show_if": null
+  },
+  {
+    "id": "Z05",
+    "track": "CLOSING",
+    "section": "Data Quality & Open Feedback",
+    "order": 5,
+    "ml_column": "optional_contact_email",
+    "data_type": "email_pii",
+    "question_en": "Optional email for prototype testing / research summary ONLY (automatically stripped before any public GitHub/Kaggle dataset release):",
+    "question_bm_hint": "Emel pilihan (dipadam secara automatik sebelum sebarang dataset awam dikongsi):",
+    "helper_text": "Leave blank to remain 100% anonymous. You will still receive a private Withdrawal Code on submission.",
+    "input_type": "email",
+    "options": [],
+    "required": false,
+    "citations": [
+      "P11",
+      "P47"
+    ],
+    "bias_mitigation": "Strict PII separation (never pushed to public CSV/Kaggle).",
+    "rubric_alignment": "Data Privacy / Ethics",
+    "analysis_purpose": "Kept strictly in private Google Sheet column; stripped by sync/issue scripts.",
+    "show_if": {
+      "follow_up_interest": [
+        "Yes — prototype testing & research summary",
+        "Yes — research summary only"
+      ]
+    }
+  }
+]

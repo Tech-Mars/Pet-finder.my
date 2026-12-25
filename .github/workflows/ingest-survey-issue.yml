@@ -1,0 +1,88 @@
+name: Ingest Anonymized Survey Issue Fallback
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest:
+    if: contains(github.event.issue.labels.*.name, 'survey-response')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Parse, strip PII, validate FIT & append CSV
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import csv, json, os, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          body = os.environ["ISSUE_BODY"]
+          m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.S)
+          if not m:
+              raise SystemExit("No JSON block found in issue body.")
+          payload = json.loads(m.group(1))
+
+          # Strip any PII before writing to public Git repo
+          payload.pop("optional_contact_email", None)
+          payload.pop("_hp_website", None)
+
+          tmpl = Path("data/responses/survey_responses_template.csv")
+          with open(tmpl, encoding="utf-8") as f:
+              headers = [c for c in next(csv.reader(f)) if c != "optional_contact_email"]
+
+          out_csv = Path("data/responses/survey_responses_anonymized.csv")
+          exists = out_csv.exists()
+          existing_ids = set()
+          if exists:
+              with open(out_csv, encoding="utf-8", newline="") as f:
+                  for r in csv.DictReader(f):
+                      existing_ids.add(r.get("submission_id", ""))
+
+          sid = str(payload.get("submission_id", "")).strip()
+          if not sid or sid in existing_ids:
+              print("Duplicate or empty submission_id; skipping append.")
+              raise SystemExit(0)
+
+          payload["submitted_at_utc"] = payload.get("submitted_at_utc") or datetime.now(timezone.utc).isoformat()
+          row = {}
+          for h in headers:
+              v = payload.get(h, "")
+              if isinstance(v, list):
+                  v = " | ".join(str(x) for x in v)
+              s = str(v) if v is not None else ""
+              if s and s[0] in "=+-@\t\r":
+                  s = "'" + s
+              row[h] = s
+
+          with open(out_csv, "a", encoding="utf-8", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=headers)
+              if not exists:
+                  w.writeheader()
+              w.writerow(row)
+          print(f"Appended issue #{os.environ['ISSUE_NUMBER']} ({sid}) -> {out_csv}")
+          PY
+
+      - name: Commit anonymized row & close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -n "$(git status --porcelain data/responses/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/responses/survey_responses_anonymized.csv
+            git commit -m "data: ingest anonymized survey response from issue #${ISSUE_NUMBER}"
+            git push
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "Thank you! Your anonymous response has been validated (any contact fields stripped) and added to \`data/responses/survey_responses_anonymized.csv\` for PetFinder.my AI Fur Good research."
+          gh issue close "$ISSUE_NUMBER"

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Audience Research Survey | PetFinder.my AI Fur Good</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4332'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EPF%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Help design a sustainable, low-cost, scam-resistant digital fundraising system for rescued dogs and cats in the PetFinder.my AI Fur Good Kaggle hackathon.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-badge" aria-hidden="true">PF</span>
+        <span>PetFinder.my · AI Fur Good</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="index.html" aria-current="page">Survey</a></li>
+          <li><a class="nav-link" href="research.html">Research &amp; Questions</a></li>
+          <li>
+            <button type="button" id="lang-toggle" class="tool-btn" aria-pressed="false">
+              Bahasa Melayu
+            </button>
+          </li>
+          <li>
+            <button type="button" id="open-settings-btn" class="tool-btn">
+              Storage &amp; Export
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container--narrow">
+    <section class="hero" aria-labelledby="main-heading">
+      <span class="eyebrow" data-i18n="eyebrow">Kaggle $50,000 Research Hackathon · Primary Study</span>
+      <h1 id="main-heading" tabindex="-1" data-i18n="hero_title">Help Build Better Digital Fundraising for Rescued Animals</h1>
+      <p data-i18n="hero_lead">
+        A plain &ldquo;Donate Now&rdquo; button rarely works. This 5&ndash;7 minute branching survey collects real insights from pet owners, animal lovers, shelters/rescuers, and sponsors so our open-source AI system raises steady, trustworthy funds for food, sterilization, and vet care.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-value">~5&ndash;7 min</span>
+          <span class="stat-label" data-i18n="stat_time">20&ndash;24 tailored questions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">48 Papers</span>
+          <span class="stat-label" data-i18n="stat_papers">Every question citation-backed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">100% Anonymous</span>
+          <span class="stat-label" data-i18n="stat_anon">Withdrawal code provided</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-banner" id="storage-banner" role="status">
+      <div>
+        <strong id="storage-status-title">Storage:</strong>
+        <span id="storage-status-text">Checking connection&hellip;</span>
+      </div>
+      <a id="sheet-link-inline" href="https://docs.google.com/spreadsheets/d/1gV5YhAU4f1vlMVUE_GJN4F76UpB7rWWMxLVhHwg0jRw/edit" target="_blank" rel="noopener">Open Google Sheet Hub</a>
+    </div>
+
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-header">
+        <span id="progress-label">Step 1 of 5</span>
+        <span id="progress-pct">20%</span>
+      </div>
+      <progress id="survey-progress" class="survey-progress" max="5" value="1">Step 1 of 5</progress>
+      <nav aria-label="Survey steps">
+        <ol class="step-list" id="step-indicator">
+          <li data-step="0" aria-current="step">1. Consent &amp; Role</li>
+          <li data-step="1">2. Core Profile</li>
+          <li data-step="2">3. Role Deep Dive</li>
+          <li data-step="3">4. Pricing &amp; Choices</li>
+          <li data-step="4">5. Quality &amp; Feedback</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="survey-card" id="survey-shell" aria-label="Audience research questionnaire">
+      <form id="survey-form" method="POST" action="#" novalidate>
+        <!-- Accessible honeypot trap (hidden from humans and assistive tech) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="_hp_website">Leave this field empty</label>
+          <input type="text" id="_hp_website" name="_hp_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div id="step-0" class="wizard-step" data-step-panel="0">
+          <h2 class="step-heading" tabindex="-1" data-i18n="s0_title">Step 1: Consent &amp; Your Role</h2>
+          <p class="step-intro" data-i18n="s0_intro">Start by confirming anonymous research consent and picking the role that fits you best.</p>
+          <div class="questions-mount" id="mount-step-0"></div>
+        </div>
+
+        <div id="step-1" class="wizard-step" data-step-panel="1" hidden inert>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s1_title">Step 2: Location, Giving &amp; Payment Profile</h2>
+          <p class="step-intro" data-i18n="s1_intro">Helps us design local shelter matching (&lt;25 km effect) and ultra-low-fee checkout options.</p>
+          <div class="questions-mount" id="mount-step-1"></div>
+        </div>
+
+        <div id="step-2" class="wizard-step" data-step-panel="2" hidden inert>
+          <h2 class="step-heading" id="step-2-heading" tabindex="-1">Step 3: Tailored Deep Dive</h2>
+          <p class="step-intro" id="step-2-intro">Questions tailored specifically to your selected role.</p>
+          <div class="questions-mount" id="mount-step-2"></div>
+        </div>
+
+        <div id="step-3" class="wizard-step" data-step-panel="3" hidden inert>
+          <h2 class="step-heading" id="step-3-heading" tabindex="-1">Step 4: Trade-Offs, Pricing &amp; Action Preferences</h2>
+          <p class="step-intro" id="step-3-intro">Honest budget choices help us model realistic, non-inflated fundraising math.</p>
+          <div class="questions-mount" id="mount-step-3"></div>
+        </div>
+
+        <div id="step-4" class="wizard-step" data-step-panel="4" hidden inert>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s4_title">Step 5: Quality Check &amp; Open Ideas</h2>
+          <p class="step-intro" data-i18n="s4_intro">Almost done! Share any ideas, skepticism, or optional prototype-testing interest.</p>
+          <div class="questions-mount" id="mount-step-4"></div>
+        </div>
+
+        <div id="error-summary" class="error-msg" role="alert" tabindex="-1"></div>
+
+        <div class="step-actions" id="wizard-nav">
+          <button type="button" id="btn-prev" class="btn btn--secondary" enterkeyhint="previous" hidden>Previous</button>
+          <button type="button" id="btn-next" class="btn btn--primary" enterkeyhint="next">Next step</button>
+          <button type="submit" id="btn-submit" class="btn btn--primary" enterkeyhint="done" hidden>Submit anonymous answers</button>
+        </div>
+      </form>
+
+      <div id="confirmation-view" class="confirm-box" hidden inert tabindex="-1">
+        <h2 data-i18n="done_title">Thank you for helping rescued animals!</h2>
+        <p id="confirm-delivery-note"></p>
+        <p>
+          <strong data-i18n="done_code_label">Your private withdrawal code:</strong>
+          <span class="code-pill" id="confirm-code">PFM-00000000</span>
+        </p>
+        <p class="hint" id="confirm-fit-meta"></p>
+        <div class="export-actions">
+          <a id="github-issue-btn" class="btn btn--primary" href="#" target="_blank" rel="noopener" hidden>Submit anonymized backup via GitHub Issue</a>
+          <button type="button" id="download-single-csv" class="btn btn--secondary">Download my row (CSV)</button>
+          <button type="button" id="download-single-json" class="btn btn--secondary">Download my row (JSON)</button>
+          <button type="button" id="start-over-btn" class="btn btn--secondary">Submit another response</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog" class="app-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title">Storage &amp; Researcher Export</h2>
+      <button type="button" id="close-settings-btn" class="tool-btn">Close</button>
+    </div>
+    <p>
+      Connect a deployed <strong>Google Apps Script Web App</strong> URL (from <code>scripts/google_apps_script_webhook.gs</code>) so every submission writes straight into your Google Sheet <code>Survey_Responses</code> tab. Leave empty to use local queue + GitHub Issue / CSV export.
+    </p>
+    <div class="q-block">
+      <label class="q-label" for="gas-url-input">Google Apps Script Web App URL (stored in your browser):</label>
+      <span class="hint" id="gas-url-hint">Format: https://script.google.com/macros/s/.../exec</span>
+      <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" aria-describedby="gas-url-hint" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <div class="export-actions">
+        <button type="button" id="save-gas-url-btn" class="btn btn--primary">Save connection</button>
+        <button type="button" id="clear-gas-url-btn" class="btn btn--secondary">Clear override</button>
+      </div>
+      <p id="gas-save-status" class="hint" role="status"></p>
+    </div>
+
+    <div class="q-block">
+      <h3>Local Submission Queue (<span id="local-queue-count">0</span> saved in this browser)</h3>
+      <p class="hint">Matches the exact 83-column schema of <code>Survey_Responses</code> — ready to import directly into Google Sheets or Kaggle.</p>
+      <div class="export-actions">
+        <button type="button" id="export-queue-csv" class="btn btn--secondary">Export all queued (CSV)</button>
+        <button type="button" id="export-queue-json" class="btn btn--secondary">Export all queued (JSON)</button>
+        <button type="button" id="clear-queue-btn" class="btn btn--secondary">Clear local queue</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="https://docs.google.com/spreadsheets/d/1gV5YhAU4f1vlMVUE_GJN4F76UpB7rWWMxLVhHwg0jRw/edit" target="_blank" rel="noopener">Google Sheet Hub (Survey_Responses &amp; Analytics_Dashboard)</a></li>
+        <li><a href="https://github.com/Tech-Mars/Pet-finder.my" target="_blank" rel="noopener">GitHub Repository (Tech-Mars/Pet-finder.my)</a></li>
+        <li><a href="research.html">Interactive Research Library &amp; Question Explorer</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Open Source (MIT code &middot; CC BY 4.0 research) &middot; Built for the PetFinder.my AI Fur Good Hackathon</span>
+      <span><a href="research.html">View all 48 papers &amp; 73 questions</a> &middot; <a href="https://github.com/Tech-Mars/Pet-finder.my" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
