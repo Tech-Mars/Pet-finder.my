@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-mars.github.io/Pet-finder.my/specs/fundraising_ledger.schema.json",
+  "title": "PetFinder.my PawPulse Double-Entry Fundraising Ledger Journal",
+  "description": "Enforces zero-sum double-entry accounting in integer Malaysian sen (MYR minor units), strict sponsor-funded overhead separation (Gneezy et al., 2014 [P05]), and pre-disclosed surplus rollover rules (Whitfort et al., 2026 [P10]). Zero PII permitted in journal records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "journal_id",
+    "idempotency_key",
+    "campaign_id",
+    "posted_at_utc",
+    "currency",
+    "overhead_funding_source",
+    "surplus_rollover_policy",
+    "total_debits_sen",
+    "total_credits_sen",
+    "entries"
+  ],
+  "properties": {
+    "journal_id": {
+      "type": "string",
+      "pattern": "^JRN-[0-9]{8}-[A-Z0-9]{8}$",
+      "description": "Immutable journal identifier."
+    },
+    "idempotency_key": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Prevents duplicate settlement or webhook replay double-posting."
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^CMP-[A-Z0-9]{6,12}$"
+    },
+    "posted_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "currency": {
+      "type": "string",
+      "const": "MYR"
+    },
+    "overhead_funding_source": {
+      "type": "string",
+      "enum": ["SPONSOR_OVERHEAD_POOL", "PLATFORM_ZERO_COST_TIER", "OPT_IN_DONOR_TIP"],
+      "description": "Never deducts platform ops/AI/gateway costs silently from core pet-care gifts [P05]."
+    },
+    "surplus_rollover_policy": {
+      "type": "string",
+      "enum": [
+        "SAME_SHELTER_GENERAL_CARE",
+        "NEXT_LONG_WAIT_PET",
+        "MUNICIPAL_CNVR_POOL",
+        "PRO_RATA_REFUND"
+      ],
+      "description": "Pre-disclosed allocation rule when donations exceed the verified vet invoice [P10]."
+    },
+    "evidence_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of verified veterinary clinic invoice PDF/image (no raw PII)."
+    },
+    "tax_deductible_44_6": {
+      "type": "boolean",
+      "default": false,
+      "description": "True only for LHDN Subsection 44(6) ITA 1967 cash donations to approved bodies."
+    },
+    "total_debits_sen": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Must strictly equal sum(debit entries) AND total_credits_sen (enforced in domain invariant test)."
+    },
+    "total_credits_sen": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Must strictly equal sum(credit entries) AND total_debits_sen (enforced in domain invariant test)."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["line_no", "entry_type", "account_code", "fund_bucket", "amount_sen"],
+        "properties": {
+          "line_no": { "type": "integer", "minimum": 1 },
+          "entry_type": { "type": "string", "enum": ["DEBIT", "CREDIT"] },
+          "account_code": {
+            "type": "string",
+            "enum": [
+              "1010_GATEWAY_CLEARING_DUITNOW",
+              "1020_GATEWAY_CLEARING_FPX_EWALLET",
+              "1030_ESCROW_CASH_MYR",
+              "2010_RESTRICTED_CAMPAIGN_LIABILITY",
+              "2020_SURPLUS_ROLLOVER_RESERVE",
+              "2030_SPONSOR_MATCH_POOL_RESERVE",
+              "2040_SPONSOR_OVERHEAD_POOL",
+              "4010_PUBLIC_DONATION_INCOME",
+              "4020_PWYW_CHARITY_SPLIT_INCOME",
+              "4030_SPONSOR_MATCH_CONTRIBUTION",
+              "5010_DISBURSEMENT_VET_CLINIC_DIRECT",
+              "5020_DISBURSEMENT_LHDN_SHELTER",
+              "5030_GATEWAY_MDR_FEE_EXPENSE",
+              "5040_INFRA_INFERENCE_OPS_EXPENSE"
+            ]
+          },
+          "fund_bucket": {
+            "type": "string",
+            "enum": ["ANIMAL_DIRECT_CARE", "SPONSOR_OVERHEAD", "GATEWAY_FEE_SUBSIDY"]
+          },
+          "amount_sen": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 140
+          }
+        }
+      }
+    }
+  }
+}

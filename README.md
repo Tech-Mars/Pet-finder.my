@@ -20,14 +20,29 @@
 
 ```text
 Tech-Mars/Pet-finder.my/
-├── LICENSE                                          # MIT (code) + CC BY 4.0 (docs/research)
+├── LICENSE                                          # MIT (code/specs) + CC BY 4.0 (docs/research)
+├── architecture/                                    # Complete PRD, Architecture, System Design & 12 POVs
+│   ├── README.md                                    # Master navigation hub & Kaggle rubric alignment
+│   ├── 01_PRD_end_to_end.md                         # 38 FRs, 24 NFRs, personas, roadmap & risk register
+│   ├── 02_architecture_blueprint.md                 # C4 L1-3, 10 ADRs, STRIDE & MY legal/tax compliance
+│   ├── 03_system_design.md                          # 10-table schema, ledger math, outbox, client ML & DR
+│   ├── 04_high_level_diagrams.md                    # 8 Mermaid blueprints (C4, seq, DDD, ERD, state, One Health)
+│   ├── 05_engineering_methodologies_DDD_TDD_SDD.md  # Bounded contexts, Breck 28-test ML rubric, SDD workflow
+│   ├── 06_stakeholder_POVs_pet_owners_and_NGOs.md   # Pet Owners POV + NGO/Shelter/Rescuer/TNR POV
+│   ├── 07_domain_POVs_AI_research_automation_psychology.md   # AI Research, Automation & Psychological POVs
+│   └── 08_systemic_POVs_nature_scalability_sustainability_tech.md # Nature/One Health, Scalability, Sustainability & Tech POVs
+├── specs/                                           # Executable Spec-Driven Development (SDD) contracts
+│   ├── openapi.yaml                                 # OpenAPI 3.1.0 API & HMAC webhook contract
+│   ├── domain_events.asyncapi.yaml                  # AsyncAPI 2.6.0 bounded-context event contract
+│   ├── fundraising_ledger.schema.json               # JSON Schema Draft 2020-12 double-entry ledger contract
+│   └── acceptance_scenarios.feature                 # Gherkin BDD executable acceptance scenarios
 ├── research/
 │   ├── 01_hackathon_intelligence_report.md          # $50K tracks, 100-pt rubric, judges, strict rules
-│   ├── 02_academic_literature_review.md             # Synthesis of 48 verified papers across 6 pillars
+│   ├── 02_academic_literature_review.md             # Original 6-pillar review (extended to P01-P75 in data/)
 │   ├── 03_audience_survey_methodology_and_question_bank.md  # 4-track branching design & bias defenses
 │   └── 04_data_schema_and_ml_pipeline_blueprint.md  # Hybrid Sheets+GitHub storage, FIT scoring & ML plan
 ├── data/
-│   ├── research_papers.{json,csv}                   # 48 verified peer-reviewed / arXiv / BNM sources
+│   ├── research_papers.{json,csv}                   # 75 verified peer-reviewed / arXiv / PMC / BNM sources
 │   ├── survey_questions.{json,csv}                  # 73 bilingual EN/BM questions (83 canonical ML cols)
 │   └── responses/survey_responses_template.csv      # Byte-for-byte header match with Google Sheet
 ├── scripts/
@@ -38,12 +53,12 @@ Tech-Mars/Pet-finder.my/
 │   └── 01_survey_eda_and_unit_economics_starter.ipynb  # Kaggle-ready EDA, FIT filter, VW PSM & ROI model
 ├── docs/                                            # Zero-build accessible GitHub Pages site
 │   ├── index.html                                   # 4-track branching EN/BM survey portal
-│   ├── research.html                                # Filterable papers + question bank + ROI simulator
+│   ├── research.html                                # Filterable 75 papers + 73 questions + ROI simulator
 │   ├── styles.css                                   # WCAG light/dark, :user-invalid, accent-color fallbacks
 │   ├── app.js                                       # Branching, ARIA sync, FIT telemetry, Sheets+GH submit
 │   ├── research.js                                  # Explorer & live unit economics calculator
 │   ├── config.js                                    # Paste deployed Apps Script Web App URL here
-│   └── data.js                                      # Generated from data/*.json
+│   └── data.js                                      # Generated from data/*.json (75 papers, 73 Qs, 83 cols)
 └── .github/workflows/
     ├── pages.yml                                    # Auto-deploys docs/ to GitHub Pages
     └── ingest-survey-issue.yml                      # Fallback GitHub Issue -> PII-stripped CSV ingestion

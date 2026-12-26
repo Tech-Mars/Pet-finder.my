@@ -1,0 +1,226 @@
+asyncapi: 2.6.0
+info:
+  title: PetFinder.my PawPulse — Domain Events Contract
+  version: 1.0.0
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  description: |
+    Event-driven bounded-context messaging specification for PetFinder.my AI Fur Good.
+    Events are written via the Transactional Outbox Pattern so state transitions and event
+    emissions stay strictly atomic across Cloudflare Queues / Pub/Sub / GitHub Actions.
+defaultContentType: application/json
+
+channels:
+  pledge.settled.v1:
+    description: Emitted atomically when a payment webhook passes HMAC verification and posts balanced double-entry ledger rows.
+    publish:
+      message:
+        $ref: "#/components/messages/PledgeSettled"
+
+  sponsor_match.allocated.v1:
+    description: Emitted when a 1:1 corporate sponsor match reservation converts to a settled debit from the matching pool.
+    publish:
+      message:
+        $ref: "#/components/messages/SponsorMatchAllocated"
+
+  vet_invoice.verified.v1:
+    description: Emitted after deterministic OCR/hash validation and (when required) HITL moderator approval of a clinic invoice.
+    publish:
+      message:
+        $ref: "#/components/messages/VetInvoiceVerified"
+
+  disbursement.completed.v1:
+    description: Emitted after direct-to-vet settlement confirmation and public proof ledger hash publication.
+    publish:
+      message:
+        $ref: "#/components/messages/DisbursementCompleted"
+
+  fraud_signal.quarantined.v1:
+    description: Emitted when FIT or Isolation Forest inter-arrival timing anomaly flags an engagement/payout event for HITL review.
+    publish:
+      message:
+        $ref: "#/components/messages/FraudSignalQuarantined"
+
+  thank_you_24h.dispatched.v1:
+    description: Emitted within 24 hours of a gift (Althoff & Leskovec, 2015 [P30]) with non-graphic pet photo impact card.
+    publish:
+      message:
+        $ref: "#/components/messages/ThankYou24hDispatched"
+
+  long_wait_risk.scored.v1:
+    description: Emitted nightly after batch CPU scoring updates calibrated long-wait probabilities for active rescue profiles.
+    publish:
+      message:
+        $ref: "#/components/messages/LongWaitRiskScored"
+
+  pdpa_erasure.requested.v1:
+    description: Emitted upon verified PDPA 2024 (Act A1727) withdrawal code erasure request to cascade PII tombstoning.
+    publish:
+      message:
+        $ref: "#/components/messages/PdpaErasureRequested"
+
+components:
+  messages:
+    PledgeSettled:
+      name: pledge.settled.v1
+      title: Pledge Settled
+      payload:
+        $ref: "#/components/schemas/PledgeSettledPayload"
+    SponsorMatchAllocated:
+      name: sponsor_match.allocated.v1
+      title: Sponsor Match Allocated
+      payload:
+        $ref: "#/components/schemas/SponsorMatchAllocatedPayload"
+    VetInvoiceVerified:
+      name: vet_invoice.verified.v1
+      title: Vet Invoice Verified
+      payload:
+        $ref: "#/components/schemas/VetInvoiceVerifiedPayload"
+    DisbursementCompleted:
+      name: disbursement.completed.v1
+      title: Disbursement Completed
+      payload:
+        $ref: "#/components/schemas/DisbursementCompletedPayload"
+    FraudSignalQuarantined:
+      name: fraud_signal.quarantined.v1
+      title: Fraud Signal Quarantined
+      payload:
+        $ref: "#/components/schemas/FraudSignalQuarantinedPayload"
+    ThankYou24hDispatched:
+      name: thank_you_24h.dispatched.v1
+      title: Thank-You 24h Dispatched
+      payload:
+        $ref: "#/components/schemas/ThankYou24hDispatchedPayload"
+    LongWaitRiskScored:
+      name: long_wait_risk.scored.v1
+      title: Long-Wait Risk Scored
+      payload:
+        $ref: "#/components/schemas/LongWaitRiskScoredPayload"
+    PdpaErasureRequested:
+      name: pdpa_erasure.requested.v1
+      title: PDPA Erasure Requested
+      payload:
+        $ref: "#/components/schemas/PdpaErasureRequestedPayload"
+
+  schemas:
+    EventEnvelope:
+      type: object
+      required: [event_id, event_type, occurred_at_utc, correlation_id, schema_version]
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        event_type:
+          type: string
+        occurred_at_utc:
+          type: string
+          format: date-time
+        correlation_id:
+          type: string
+          format: uuid
+        schema_version:
+          type: string
+          example: "1.0.0"
+
+    PledgeSettledPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [pledge_id, campaign_id, journal_id, donor_amount_sen, currency, payment_rail]
+          properties:
+            pledge_id: { type: string }
+            campaign_id: { type: string }
+            journal_id: { type: string }
+            donor_amount_sen: { type: integer, minimum: 0 }
+            currency: { type: string, const: MYR }
+            payment_rail: { type: string }
+
+    SponsorMatchAllocatedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [pool_id, pledge_id, match_ratio, allocated_sen, remaining_pool_sen]
+          properties:
+            pool_id: { type: string }
+            pledge_id: { type: string }
+            match_ratio: { type: string, const: "1:1" }
+            allocated_sen: { type: integer, minimum: 1 }
+            remaining_pool_sen: { type: integer, minimum: 0 }
+
+    VetInvoiceVerifiedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [invoice_id, campaign_id, clinic_registration_no, approved_amount_sen, invoice_sha256, verification_tier]
+          properties:
+            invoice_id: { type: string }
+            campaign_id: { type: string }
+            clinic_registration_no: { type: string }
+            approved_amount_sen: { type: integer, minimum: 100 }
+            invoice_sha256: { type: string, pattern: "^[a-f0-9]{64}$" }
+            verification_tier: { type: string, enum: [DETERMINISTIC_AUTO, HITL_MODERATOR] }
+
+    DisbursementCompletedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [disbursement_id, invoice_id, recipient_type, disbursed_sen, surplus_rolled_over_sen]
+          properties:
+            disbursement_id: { type: string }
+            invoice_id: { type: string }
+            recipient_type: { type: string, enum: [VET_CLINIC_DIRECT, LHDN_44_6_SHELTER] }
+            disbursed_sen: { type: integer, minimum: 1 }
+            surplus_rolled_over_sen: { type: integer, minimum: 0 }
+            surplus_policy: { type: string }
+
+    FraudSignalQuarantinedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [action_id, fit_score, anomaly_score, model_version, reason_codes, hitl_sla_hours]
+          properties:
+            action_id: { type: string }
+            fit_score: { type: integer, minimum: 0, maximum: 100 }
+            anomaly_score: { type: number }
+            model_version: { type: string }
+            reason_codes:
+              type: array
+              items: { type: string }
+            hitl_sla_hours: { type: integer, example: 24 }
+
+    ThankYou24hDispatchedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [pledge_id, campaign_id, channel, latency_minutes, locale]
+          properties:
+            pledge_id: { type: string }
+            campaign_id: { type: string }
+            channel: { type: string, enum: [EMAIL, WHATSAPP_OPTIN, IN_APP_CARD] }
+            latency_minutes: { type: integer, maximum: 1440 }
+            locale: { type: string, enum: [en, bm] }
+
+    LongWaitRiskScoredPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [batch_id, model_version, pets_scored_count, calibration_ece, region_carbon_gco2e]
+          properties:
+            batch_id: { type: string }
+            model_version: { type: string }
+            pets_scored_count: { type: integer, minimum: 1 }
+            calibration_ece: { type: number, maximum: 0.05 }
+            region_carbon_gco2e: { type: number, minimum: 0 }
+
+    PdpaErasureRequestedPayload:
+      allOf:
+        - $ref: "#/components/schemas/EventEnvelope"
+        - type: object
+          required: [withdrawal_code, scope, deadline_utc]
+          properties:
+            withdrawal_code: { type: string, pattern: "^PFM-[A-Z0-9]{8}$" }
+            scope:
+              type: array
+              items: { type: string, enum: [PII_VAULT, CONTACT_PREFS, LOCAL_CACHE] }
+            deadline_utc: { type: string, format: date-time }

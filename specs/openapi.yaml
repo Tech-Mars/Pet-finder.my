@@ -1,0 +1,662 @@
+openapi: 3.1.0
+info:
+  title: PetFinder.my PawPulse — AI Fur Good API
+  version: 1.0.0
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  summary: Contract-first API specification for sustainable, verified, low-cost animal-rescue fundraising.
+  description: |
+    Authoritative Spec-Driven Development (SDD) contract governing the PetFinder.my AI Fur Good
+    fundraising platform ("PawPulse"). Designed for zero-overhead donor transparency (Gneezy et al., 2014 [P05]),
+    clinic-direct invoice escrow (Whitfort et al., 2026 [P10]), 1:1 sponsor matching (Karlan & List, 2007 [P03]),
+    Malaysian DuitNow QR / TNG / FPX payment rails (BNM AR2025 [P42]), low-friction FIT anti-fraud scoring
+    (Brooks et al., 2026 [P47]), and PDPA (Amendment) Act 2024 (Act A1727) erasure compliance.
+    Monetary amounts MUST be transmitted as integer minor units in Malaysian sen (`amount_sen`, 100 sen = RM 1.00).
+servers:
+  - url: https://api.pawpulse.petfinder.my/v1
+    description: Production edge gateway (Cloudflare Workers / Cloud Run Singapore)
+  - url: https://sandbox.pawpulse.petfinder.my/v1
+    description: Hackathon demo & judge sandbox (simulated DuitNow QR webhooks)
+tags:
+  - name: Discovery
+    description: Long-wait risk ranking & adoptability discovery
+  - name: Pledges
+    description: Idempotent micro-donations, PWYW photo tools & 1:1 sponsor match binding
+  - name: Webhooks
+    description: HMAC-verified payment rail callbacks
+  - name: Shelters
+    description: Direct-to-vet invoice upload & surplus rollover governance
+  - name: Engagement
+    description: Gamified care logs & click-fraud quarantine telemetry
+  - name: Transparency
+    description: Public anonymized double-entry proof ledger
+  - name: Privacy
+    description: PDPA 2024 (Act A1727) withdrawal & erasure controls
+
+paths:
+  /pets/long-wait:
+    get:
+      tags: [Discovery]
+      operationId: listLongWaitPets
+      summary: List rescue pets ranked by calibrated long-wait risk
+      description: |
+        Returns precomputed daily snapshots of `P(AdoptionSpeed == 4 | wait > 100 days)` using
+        calibrated classical ML (LightGBM / Logistic Regression; Platt/temperature scaled per Guo et al., 2017 [P68]).
+        Never queries live petfinder.my production endpoints (Kaggle Rule B(6)).
+      parameters:
+        - name: state
+          in: query
+          description: Malaysian state filter enabling <25 km local donor matching (Althoff & Leskovec, 2015 [P30]).
+          schema:
+            type: string
+            example: Selangor
+        - name: species
+          in: query
+          schema:
+            type: string
+            enum: [DOG, CAT]
+        - name: min_risk_probability
+          in: query
+          schema:
+            type: number
+            format: float
+            minimum: 0.0
+            maximum: 1.0
+            default: 0.5
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 12
+      responses:
+        "200":
+          description: Paginated long-wait pet spotlight cards with calibration metadata
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: public, max-age=300, stale-while-revalidate=3600
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [model_version, calibration_ece, snapshot_utc, items]
+                properties:
+                  model_version:
+                    type: string
+                    example: long_wait_lgbm_v1.2.0
+                  calibration_ece:
+                    type: number
+                    maximum: 0.05
+                    example: 0.028
+                  snapshot_utc:
+                    type: string
+                    format: date-time
+                  next_cursor:
+                    type: [string, "null"]
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/LongWaitPetCard"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /pledges:
+    post:
+      tags: [Pledges]
+      operationId: createPledge
+      summary: Create an idempotent donation, unit-ask sponsorship, or PWYW feature pledge
+      description: |
+        Supports single-pet Unit Asking (Moche et al., 2024 [P09]), Pay-What-You-Want charity splits
+        (Gneezy et al., 2010 [P04]), and optional atomic 1:1 sponsor matching reservation
+        (Karlan & List, 2007 [P03]). Never routes donor money into platform overhead accounts [P05].
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Client-generated UUID v4 preventing duplicate charges or match allocations.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePledgeRequest"
+      responses:
+        "201":
+          description: Pledge created with payment rail instructions (e.g., DuitNow QR payload)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PledgeResponse"
+        "200":
+          description: Idempotent replay — returns previously created pledge without double-charging
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PledgeResponse"
+        "409":
+          description: Conflict — matching pool exhausted or idempotency payload mismatch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /webhooks/payments/{provider}:
+    post:
+      tags: [Webhooks]
+      operationId: handlePaymentWebhook
+      summary: Receive HMAC-SHA256 verified payment settlement webhook
+      description: |
+        Verifies cryptographic signature over raw request body and rejects timestamps outside ±300s
+        to prevent replay attacks. Writes double-entry ledger entries inside a single atomic transaction
+        alongside a Transactional Outbox event (`pledge.settled.v1`).
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [duitnow_qr, tng_ewallet, fpx, curlec, stripe_my, sandbox_sim]
+        - name: X-Signature-SHA256
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Webhook-Timestamp
+          in: header
+          required: true
+          schema:
+            type: integer
+            description: Unix epoch seconds
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentWebhookPayload"
+      responses:
+        "200":
+          description: Webhook verified and processed (or safely deduplicated)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, journal_id, deduplicated]
+                properties:
+                  status:
+                    type: string
+                    enum: [SETTLED, IGNORED_DUPLICATE, REVERSED]
+                  journal_id:
+                    type: [string, "null"]
+                  deduplicated:
+                    type: boolean
+        "401":
+          description: Invalid HMAC signature or expired replay timestamp
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /shelters/{shelterId}/invoices:
+    post:
+      tags: [Shelters]
+      operationId: submitVetInvoice
+      summary: Submit a veterinary clinic invoice for direct-to-vet disbursement
+      description: |
+        Eliminates personal-account transfer fraud and "selling tragedy" fatigue (Whitfort et al., 2026 [P10]).
+        Enforces explicit pre-disclosed `surplus_rollover_policy` whenever donations exceed the billed invoice.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: shelterId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^SHL-[A-Z0-9]{6,12}$"
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitVetInvoiceRequest"
+      responses:
+        "202":
+          description: Invoice accepted for automated OCR/hash check and HITL verification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VetInvoiceStatus"
+        "403":
+          description: Unverified shelter or unauthorized role
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+
+  /engagement/actions:
+    post:
+      tags: [Engagement]
+      operationId: recordEngagementAction
+      summary: Log a pet-care streak or verified community action for sponsor unlocking
+      description: |
+        Applies low-friction FIT + inter-arrival timing anti-fraud checks (Nagaraja & Shah, 2019 [P36];
+        Brooks et al., 2026 [P47]). Ambiguous or bursty actions are returned as `QUARANTINED_HITL`
+        without releasing corporate sponsor funds (Mosqueira-Rey et al., 2023 [P71]).
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EngagementActionRequest"
+      responses:
+        "200":
+          description: Action scored; either sponsor-eligible or routed to HITL quarantine
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EngagementActionResult"
+        "429":
+          description: Edge rate limit exceeded (automated burst throttle)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /transparency/ledger/{campaignId}:
+    get:
+      tags: [Transparency]
+      operationId: getPublicProofLedger
+      summary: Fetch public anonymized double-entry proof ledger for a campaign
+      description: |
+        Contains zero respondent/donor PII. Proves balanced double-entry accounting (`total_debits_sen == total_credits_sen`),
+        sponsor-covered overhead separation, direct-to-vet clinic invoice hashes, and surplus rollover history.
+      parameters:
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^CMP-[A-Z0-9]{6,12}$"
+      responses:
+        "200":
+          description: Anonymized balanced proof ledger snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicProofLedger"
+        "404":
+          description: Campaign not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /privacy/withdrawal/{withdrawalCode}:
+    delete:
+      tags: [Privacy]
+      operationId: executePdpaErasure
+      summary: Execute anonymous PDPA 2024 (Act A1727) withdrawal & PII erasure
+      description: |
+        Accepts the private `PFM-XXXXXXXX` withdrawal code issued at submission time (Munir et al., 2023 [P11]
+        ethics protocol). Tombstones personal identifiers in the PII Vault while retaining legally mandated
+        non-identifying financial ledger balances (anonymized aggregates).
+      parameters:
+        - name: withdrawalCode
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^PFM-[A-Z0-9]{8}$"
+      responses:
+        "200":
+          description: PII tombstoned and erasure audit receipt issued
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [withdrawal_code, pii_erased, ledger_anonymized, processed_at_utc]
+                properties:
+                  withdrawal_code:
+                    type: string
+                  pii_erased:
+                    type: boolean
+                  ledger_anonymized:
+                    type: boolean
+                  processed_at_utc:
+                    type: string
+                    format: date-time
+        "404":
+          description: Withdrawal code not found or already erased
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    BadRequest:
+      description: Invalid query parameter or malformed request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UnprocessableEntity:
+      description: Domain invariant validation failed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [code, message, trace_id]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+
+    LongWaitPetCard:
+      type: object
+      required: [pet_id, shelter_id, display_name, species, state, wait_days, long_wait_risk_prob, unit_ask_sen, funding_pct, is_closer_opportunity]
+      properties:
+        pet_id:
+          type: string
+        shelter_id:
+          type: string
+        display_name:
+          type: string
+        species:
+          type: string
+          enum: [DOG, CAT]
+        coat_color:
+          type: string
+        state:
+          type: string
+        wait_days:
+          type: integer
+          minimum: 0
+        long_wait_risk_prob:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        unit_ask_label:
+          type: string
+          example: "1 day of nutritious meals"
+        unit_ask_sen:
+          type: integer
+          minimum: 100
+          example: 500
+        funding_pct:
+          type: number
+          minimum: 0.0
+          maximum: 100.0
+        is_closer_opportunity:
+          type: boolean
+          description: True when 75%–99% funded (Althoff & Leskovec, 2015 [P30] Closer U-shape).
+        verified_clinic_linked:
+          type: boolean
+        dark_photo_enhanced_client_side:
+          type: boolean
+
+    CreatePledgeRequest:
+      type: object
+      required: [campaign_id, pledge_type, donor_amount_sen, payment_rail, currency]
+      properties:
+        campaign_id:
+          type: string
+          pattern: "^CMP-[A-Z0-9]{6,12}$"
+        pledge_type:
+          type: string
+          enum: [UNIT_ASK_DONATION, PWYW_PHOTO_STUDIO, RECURRING_CARE_PASS, SPONSOR_POOL_DEPOSIT]
+        unit_quantity:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: Used for Moche et al. (2024) [P09] unit asking (e.g., 1, 3, or 7 meals).
+        donor_amount_sen:
+          type: integer
+          minimum: 0
+          description: Allows 0 for Gneezy et al. (2010) [P04] PWYW experiments; positive integer for donations.
+        charity_split_bps:
+          type: integer
+          minimum: 5000
+          maximum: 10000
+          default: 10000
+          description: Basis points routed directly to rescue pet (10000 = 100%; 6000 = 60% PWYW split).
+        currency:
+          type: string
+          const: MYR
+        payment_rail:
+          type: string
+          enum: [DUITNOW_QR, TNG_EWALLET, FPX, CARD, SANDBOX_SIM]
+        request_1to1_match:
+          type: boolean
+          default: true
+        tax_receipt_requested:
+          type: boolean
+          default: false
+          description: Valid ONLY when target shelter holds active LHDN Subsection 44(6) approval.
+        donor_state:
+          type: string
+        locale:
+          type: string
+          enum: [en, bm]
+          default: en
+
+    PledgeResponse:
+      type: object
+      required: [pledge_id, status, donor_amount_sen, matched_amount_sen, overhead_fee_covered_by_sponsor, payment_rail, expires_at_utc]
+      properties:
+        pledge_id:
+          type: string
+        status:
+          type: string
+          enum: [PENDING_PAYMENT, SETTLED, EXPIRED, CANCELLED]
+        donor_amount_sen:
+          type: integer
+        matched_amount_sen:
+          type: integer
+        overhead_fee_covered_by_sponsor:
+          type: boolean
+        payment_rail:
+          type: string
+        qr_payload:
+          type: [string, "null"]
+        withdrawal_code:
+          type: string
+          pattern: "^PFM-[A-Z0-9]{8}$"
+        expires_at_utc:
+          type: string
+          format: date-time
+
+    PaymentWebhookPayload:
+      type: object
+      required: [provider_txn_id, pledge_id, status, amount_sen, currency, settled_at_utc]
+      properties:
+        provider_txn_id:
+          type: string
+        pledge_id:
+          type: string
+        status:
+          type: string
+          enum: [SETTLED, FAILED, REFUNDED]
+        amount_sen:
+          type: integer
+          minimum: 0
+        fee_sen:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          const: MYR
+        settled_at_utc:
+          type: string
+          format: date-time
+
+    SubmitVetInvoiceRequest:
+      type: object
+      required: [campaign_id, clinic_registration_no, clinic_name, invoice_number, invoice_amount_sen, invoice_sha256, service_category, surplus_rollover_policy]
+      properties:
+        campaign_id:
+          type: string
+        clinic_registration_no:
+          type: string
+        clinic_name:
+          type: string
+        invoice_number:
+          type: string
+        invoice_amount_sen:
+          type: integer
+          minimum: 100
+        invoice_sha256:
+          type: string
+          pattern: "^[a-f0-9]{64}$"
+        service_category:
+          type: string
+          enum: [STERILIZATION_CNVR, VACCINATION_RABIES, EMERGENCY_CARE, CHRONIC_MEDS, BOARDING_FOOD]
+        surplus_rollover_policy:
+          type: string
+          enum: [SAME_SHELTER_GENERAL_CARE, NEXT_LONG_WAIT_PET, MUNICIPAL_CNVR_POOL, PRO_RATA_REFUND]
+        evidence_object_key:
+          type: string
+          description: R2/GCS private bucket key (stripped of EXIF GPS metadata).
+
+    VetInvoiceStatus:
+      type: object
+      required: [invoice_id, state, verification_tier, sla_hours]
+      properties:
+        invoice_id:
+          type: string
+        state:
+          type: string
+          enum: [UPLOADED, AUTO_CHECKING, HITL_REVIEW, VERIFIED, DISBURSED, REJECTED]
+        verification_tier:
+          type: string
+          enum: [DETERMINISTIC_AUTO, HITL_MODERATOR]
+        sla_hours:
+          type: integer
+
+    EngagementActionRequest:
+      type: object
+      required: [session_hash, action_type, client_elapsed_ms, inter_arrival_ms]
+      properties:
+        session_hash:
+          type: string
+          description: Salted rotating pseudonymous hash (no raw IP stored long-term).
+        action_type:
+          type: string
+          enum: [DAILY_CARE_LOG, PHOTO_BRIGHTEN_SHARE, VACCINE_REMINDER_DONE, CNVR_QUIZ_PASS, MINI_GAME_COMPLETE]
+        campaign_id:
+          type: string
+        client_elapsed_ms:
+          type: integer
+          minimum: 0
+        inter_arrival_ms:
+          type: integer
+          minimum: 0
+        honeypot_triggered:
+          type: boolean
+          default: false
+
+    EngagementActionResult:
+      type: object
+      required: [action_id, fit_score, decision, sponsor_unlock_sen]
+      properties:
+        action_id:
+          type: string
+        fit_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        decision:
+          type: string
+          enum: [APPROVED_UNLOCK, QUARANTINED_HITL, REJECTED_BOT]
+        sponsor_unlock_sen:
+          type: integer
+          minimum: 0
+        reason_codes:
+          type: array
+          items:
+            type: string
+
+    PublicProofLedger:
+      type: object
+      required: [campaign_id, total_debits_sen, total_credits_sen, is_balanced, donor_overhead_pct, surplus_rollover_policy, verified_invoice_hashes, entries]
+      properties:
+        campaign_id:
+          type: string
+        total_debits_sen:
+          type: integer
+          minimum: 0
+        total_credits_sen:
+          type: integer
+          minimum: 0
+        is_balanced:
+          type: boolean
+        donor_overhead_pct:
+          type: number
+          const: 0.0
+          description: Guaranteed 0% donor-funded overhead when sponsor pool covers platform ops [P05].
+        surplus_rollover_policy:
+          type: string
+        verified_invoice_hashes:
+          type: array
+          items:
+            type: string
+        entries:
+          type: array
+          items:
+            type: object
+            required: [journal_id, entry_type, account_code, amount_sen, posted_at_utc]
+            properties:
+              journal_id:
+                type: string
+              entry_type:
+                type: string
+                enum: [DEBIT, CREDIT]
+              account_code:
+                type: string
+              amount_sen:
+                type: integer
+                minimum: 1
+              posted_at_utc:
+                type: string
+                format: date-time
