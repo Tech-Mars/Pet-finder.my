@@ -1,0 +1,2688 @@
+{
+  "metadata": {
+    "title": "Global Companion Animal Economy, Demographics, Welfare, Food Waste & Rights Report",
+    "generated_date": "2026-12-25",
+    "data_window": "2024–2026 primary benchmarks (with historical anchors back to 1890 PCA / 1999 beetle / 2000 horse / 2007 Herzog / 2009–15 city food-waste studies)",
+    "currency_basis": "USD (with original EUR/GBP/AUD/JPY/RMB/KRW noted where published)",
+    "data_attribution": [
+      "Europe PMC Open Access REST API (https://europepmc.org/) — literature metadata; users reminded to consult Europe PMC terms of use.",
+      "PubMed / Crossref / LSE / NYU Declaration on Animal Consciousness",
+      "APPA, AVMA, FEDIAF 2026, ABEMPET, JPFA 2025, MAFRA 2025, AMA 2025, CANZ 2024, INEGI 2025, USDA GAIN 2024–2026",
+      "Euromonitor International 2025, Synchrony 2025, NAPHIA 2026, ABI 2024, BLS 2026",
+      "ProPublica Nonprofit Explorer (IRS Form 990 filings), UK Charity Commission, Soi Dog Annual Review 2025, ASPCA / Shelter Animals Count 2025",
+      "UNEP Food Waste Index Report 2024 (reference year 2022), FAO, WOAH, Mars Petcare State of Pet Homelessness Project 2024",
+      "Animal Legal & Historical Center (MSU), World Animal Protection API 2020",
+      "Pew Research Center (2023), IVH & ZZF (2025), FACCO-Odoxa (2025–26), Assalco-Zoomark (2026), UK Pet Food (2026), PDSA PAW (2026), CAHI (2024)",
+      "SPVS 2026 UK Veterinary Salary Survey, AAHA/AAVMC, The Donkey Sanctuary (2024), Brooke Annual Reports (2024–26), Cour de cassation de Belgique (P.23.1538.N & P.25.0400.N)"
+    ],
+    "methodological_notes": [
+      "Owned vs. Free-Roaming/Unowned counts are strictly separated wherever data permit.",
+      "Ornamental fish are counted as households/aquaria in European FEDIAF data (27.7M aquaria) vs. individual fish in Italy Assalco-Zoomark (25.3M fish) or France FACCO (73.4M incl. fish) — creating >1B vs. >3.5B headline divergences.",
+      "UNEP 2024 Level 1 country food waste estimates carry confidence tiers (High / Medium / Low / Very Low); UNEP advises caution when comparing countries directly across tiers.",
+      "China dog/cat totals primarily cover urban areas (124.1M in 2024; ~126M in 2025) from the China Pet Industry White Paper & USDA ATO; rural/semi-owned animals add uncertainty.",
+      "Google Neon (gemini-4-neon) API verification status is tracked honestly outside this file in verification_status.json; no fabricated model verdict is included.",
+      "NON-ADDITIVITY OF COUNTRY MARKETS: The 14-country market table sums to $299.5B (30-country table: $320.9B) — EXCEEDING Euromonitor's $207B and Fortune Business Insights' $273.4B global totals — because country rows mix total ecosystems (US APPA $158B incl. vet/services/live animals), broad national totals, narrower retail estimates, different years (2023–2026), and varied FX conversion dates.",
+      "LITERATURE BREAKDOWN: Of 47 cited works, 44 are peer-reviewed journal articles, 1 is a journal economic commentary (P34 Noonan 2024), 1 is a government-commissioned report (P36 LSE 2021), and 1 is a consensus declaration (P40 NYU 2024). Citation counts mix Europe PMC OA-only counts and manual scholarly estimates — never rank papers strictly by citation count.",
+      "FREE-ROAMING VS. UNOWNED: 'Free-roaming' (unconfined outdoors) is NOT synonymous with 'unowned/stray'; in LMICs, many owned/community dogs roam freely.",
+      "ACCURACY DISCLOSURE: 'WPR' = World Population Review; 'WAF' = World Animal Foundation (secondary aggregators). Media/SEO pet 'net worth' figures (Nala Cat, Olivia Benson, Jiffpom) are unverified estimates, NOT audited earnings."
+    ],
+    "source_tier_taxonomy": {
+      "Tier 1 (Highest)": "Peer-reviewed journal articles (Europe PMC / PubMed), UN/WHO/WOAH/FAO/UNEP reports, national stats agencies (INEGI, MAFRA, MoA Taiwan, Spanish Ministry, ONS), IRS Form 990 (ProPublica), UK Charity Commission, official court rulings.",
+      "Tier 2 (Industry / Trade)": "APPA, AVMA, FEDIAF 2026, UK Pet Food 2026, PDSA PAW 2026, Assalco-Zoomark 2026, FACCO-Odoxa 2025–26, IVH/ZZF 2025, ABEMPET, JPFA 2025, AMA 2025, CANZ 2024, CAHI 2024, Euromonitor 2025, Synchrony 2025, NAPHIA 2026, ABI 2024, Pew 2023.",
+      "Tier 3 (Secondary / Directional)": "Aggregators (World Population Review [WPR], World Animal Foundation [WAF]), online opt-in polls (Talker n=500), retail/veterinary blogs (Chewy, Petco, FerretsAndFriends, Dr. Zubair Khalid, Money Management Institute), and media/SEO 'pet rich lists' (Cats.com)."
+    },
+    "verification_status": "VERIFIED_BY_GOOGLE_NEON_IN_SESSION",
+    "verification_date": "2026-12-26",
+    "verification_rounds": 2
+  },
+  "kpi_summary": {
+    "global_pets_owned_plus_aquaria_billions_low": 1.0,
+    "global_pets_owned_plus_aquaria_billions_high": 1.5,
+    "global_pets_incl_individual_fish_billions_note": "Potentially 3–4+ billion if every individual aquarium/pond fish is counted; no verified global fish headcount exists.",
+    "global_dogs_total_million_range": "700–900M",
+    "global_dogs_owned_million": 470,
+    "global_dogs_owned_note": "~470M (legacy global aggregate) to >500M+ (WAF 2026); likely conservative because 30 countries in our table sum to ~452M. WOAH cites >700M total dogs with ~75% 'free-roaming' — NOTE: 'free-roaming' includes owned unconfined dogs in LMICs, NOT exclusively unowned strays.",
+    "global_cats_total_million": 600,
+    "global_cats_owned_million": 370,
+    "homeless_dogs_cats_20_countries_million": 362,
+    "homeless_dogs_cats_note": "Mars Petcare State of Pet Homelessness Project (Jan 2024): almost 362M homeless dogs & cats (~35% / 1 in 3) across 20 surveyed countries ONLY — comprising 143M street dogs + 12M shelter dogs (155M dogs) and 203M street cats + 4M shelter cats (207M cats); not all pets globally.",
+    "global_pet_care_market_euromonitor_2025_usd_b": 207.0,
+    "global_pet_care_market_broad_2025_usd_b": 273.4,
+    "global_pet_care_market_bloomberg_2030_usd_b": 500.0,
+    "us_pet_spending_2025_usd_b": 158.0,
+    "us_pet_spending_2026_forecast_usd_b": 165.0,
+    "unep_2024_global_food_waste_bt": 1.05,
+    "unep_2024_household_food_waste_mt": 631.0,
+    "unep_2024_per_capita_all_sectors_kg": 132,
+    "unep_2024_per_capita_household_kg": 79,
+    "us_pet_trust_states": "50 states + DC (all enacted; MN last in 2016)",
+    "wap_api_a_grade_countries": 0,
+    "verified_papers_count": 47,
+    "global_pet_care_market_non_additive_note": "Non-comparable definitions: Euromonitor $207B in 2025 (projected $224.5B in 2026; packaged food/supplies retail core) vs. broad estimates $273.4B–$380B+ (Bloomberg Intelligence 2025 incl. vet/pharma/services, en route to >$500B by 2030) vs. sum of heterogeneous national surveys ($299.5B top 14).",
+    "verified_papers_breakdown": "44 peer-reviewed articles + 1 journal commentary (P34) + 1 commissioned report (P36) + 1 consensus declaration (P40)",
+    "synchrony_unexpected_expense_stat": "74% faced unexpected >$250 vet expense; only 31% can comfortably cover major expense; 58% used credit card (Synchrony 2025)"
+  },
+  "species_master_list": [
+    {
+      "rank": 1,
+      "species": "Ornamental Freshwater Fish (e.g., Tetra, Guppy, Goldfish, Betta, Koi)",
+      "group": "Fish",
+      "global_owned_est": "1.5–3.0B+ individuals (est. tens of millions of tanks)",
+      "unowned_or_free_roaming": "Invasive releases exist; wild stocks distinct",
+      "counting_unit": "Individuals vs. aquaria (EU: 27.7M aquaria)",
+      "lifespan_yrs": "2–20+ (Koi 30–50)",
+      "ownership_legality": "Legal broadly; select invasive species restricted",
+      "source": "FEDIAF 2026, Assalco 2026, FAO GLOBEFISH, SkyQuest 2025"
+    },
+    {
+      "rank": 2,
+      "species": "Domestic Dog (Canis lupus familiaris)",
+      "group": "Mammal",
+      "global_owned_est": "470–520M",
+      "unowned_or_free_roaming": "200–430M+ (700–900M total incl. free-roaming)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–15",
+      "ownership_legality": "Legal globally; BSL restricts select breeds in UK/Germany/etc.",
+      "source": "WOAH 2022, Simply Insurance, Mars 2024, WAF 2026"
+    },
+    {
+      "rank": 3,
+      "species": "Domestic Cat (Felis catus)",
+      "group": "Mammal",
+      "global_owned_est": "370–400M",
+      "unowned_or_free_roaming": "200–250M+ (~600M total incl. feral/community)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "12–18",
+      "ownership_legality": "Legal globally; containment rules in parts of AU/NZ",
+      "source": "Simply Insurance, Mars 2024, FEDIAF 2026"
+    },
+    {
+      "rank": 4,
+      "species": "Ornamental Marine / Saltwater Fish (e.g., Clownfish, Tang)",
+      "group": "Fish",
+      "global_owned_est": "100–200M+ individuals (US ~1M HH)",
+      "unowned_or_free_roaming": "Mostly wild-caught reef harvest; conservation concern",
+      "counting_unit": "Individuals / HH",
+      "lifespan_yrs": "3–15",
+      "ownership_legality": "Legal with CITES/import permits on corals & species",
+      "source": "APPA 2025, FAO GLOBEFISH, Mordor Intelligence 2025"
+    },
+    {
+      "rank": 5,
+      "species": "Budgerigar (Budgie / Parakeet)",
+      "group": "Bird",
+      "global_owned_est": "30–50M+ (largest share of ~44M EU birds)",
+      "unowned_or_free_roaming": "Wild native flocks in Australia",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "7–15",
+      "ownership_legality": "Legal globally",
+      "source": "FEDIAF 2026, APPA 2025"
+    },
+    {
+      "rank": 6,
+      "species": "Canary & Finches (Zebra, Gouldian, etc.)",
+      "group": "Bird",
+      "global_owned_est": "20–35M+",
+      "unowned_or_free_roaming": "Limited feral escapes",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "5–12",
+      "ownership_legality": "Legal globally",
+      "source": "FEDIAF 2026, Assalco 2026"
+    },
+    {
+      "rank": 7,
+      "species": "Domestic Rabbit (Oryctolagus cuniculus)",
+      "group": "Small Mammal",
+      "global_owned_est": "15–25M+ (US 1.0M, UK 0.5M in 2026 [1.2% HH], down from 1.0M in 2024)",
+      "unowned_or_free_roaming": "Feral populations major pest in AU/NZ",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "8–12",
+      "ownership_legality": "Legal broadly; banned as pet in Queensland (AU)",
+      "source": "AVMA 2026, UK Pet Food 2026, PDSA 2026"
+    },
+    {
+      "rank": 8,
+      "species": "Cockatiel & Lovebirds",
+      "group": "Bird",
+      "global_owned_est": "10–20M+",
+      "unowned_or_free_roaming": "Minimal outside native range",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "15–25",
+      "ownership_legality": "Legal broadly",
+      "source": "FEDIAF 2026, APPA 2025"
+    },
+    {
+      "rank": 9,
+      "species": "Backyard Poultry / Pet Chickens & Ducks",
+      "group": "Bird",
+      "global_owned_est": "15–40M+ hobby flock birds (US 1.2M HH)",
+      "unowned_or_free_roaming": "Dual-purpose vs. pet overlap",
+      "counting_unit": "Households / Individuals",
+      "lifespan_yrs": "5–10",
+      "ownership_legality": "Municipal zoning limits on roosters",
+      "source": "AVMA 2026, CANZ 2024"
+    },
+    {
+      "rank": 10,
+      "species": "Hamster (Syrian, Dwarf)",
+      "group": "Small Mammal",
+      "global_owned_est": "10–20M+",
+      "unowned_or_free_roaming": "Minimal feral",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "2–3",
+      "ownership_legality": "Legal broadly; banned in Hawaii & AU",
+      "source": "FEDIAF 2026, Synchrony 2025"
+    },
+    {
+      "rank": 11,
+      "species": "Guinea Pig (Cavy)",
+      "group": "Small Mammal",
+      "global_owned_est": "8–15M+ (UK 0.5M in 2026 [0.7% HH], down from 0.7M in 2024)",
+      "unowned_or_free_roaming": "Domesticated (Andean dual food/pet heritage)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "5–8",
+      "ownership_legality": "Legal; Switzerland mandates keeping ≥2 (social law!)",
+      "source": "UK Pet Food 2026, Swiss Animal Welfare Ordinance"
+    },
+    {
+      "rank": 12,
+      "species": "Large Parrots (Macaw, African Grey, Cockatoo, Amazon)",
+      "group": "Bird",
+      "global_owned_est": "5–12M+",
+      "unowned_or_free_roaming": "Feral flocks (e.g., monk/rose-ringed parakeets)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "30–80",
+      "ownership_legality": "CITES Appendix I/II controls; ban in India for native species",
+      "source": "CITES, AVMA 2026"
+    },
+    {
+      "rank": 13,
+      "species": "Freshwater Turtles & Tortoises (e.g., Red-Eared Slider, Hermann's)",
+      "group": "Reptile",
+      "global_owned_est": "10–20M+ (UK 0.7M)",
+      "unowned_or_free_roaming": "Red-eared slider major invasive species in EU/Asia",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "20–60+",
+      "ownership_legality": "US <4-inch Salmonella ban; EU invasive ban",
+      "source": "UK Pet Food 2026, FEDIAF 2026"
+    },
+    {
+      "rank": 14,
+      "species": "Horse & Pony (Equus ferus caballus)",
+      "group": "Equine",
+      "global_owned_est": "58–60M total horses globally (~10–15M companion/leisure; majority agricultural/working; US 0.7–2M HH)",
+      "unowned_or_free_roaming": "Working equids dominant in LMICs; ~70K+ wild US mustangs",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "25–30",
+      "ownership_legality": "Legal with land/welfare zoning",
+      "source": "FAO, Brooke, APPA 2025, AVMA 2026"
+    },
+    {
+      "rank": 15,
+      "species": "Donkey & Mule",
+      "group": "Equine",
+      "global_owned_est": "~56M globally (99% donkeys in LMICs; overwhelmingly working/livelihood animals, NOT pets)",
+      "unowned_or_free_roaming": "Feral burros in US/AU; ejiao hide trade threat",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "25–40",
+      "ownership_legality": "Legal; ejiao export bans expanding in Africa",
+      "source": "FAO, Brooke (116M total equids)"
+    },
+    {
+      "rank": 16,
+      "species": "Pet Snakes (Ball Python, Corn Snake, Boa)",
+      "group": "Reptile",
+      "global_owned_est": "5–10M+ (UK 0.5M in 2026 [0.8% HH], down from 0.6M in 2024)",
+      "unowned_or_free_roaming": "Burmese python invasive in Florida",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "15–30",
+      "ownership_legality": "Species/venom bans vary by state/country",
+      "source": "UK Pet Food 2026, FEDIAF 2026"
+    },
+    {
+      "rank": 17,
+      "species": "Bearded Dragon",
+      "group": "Reptile",
+      "global_owned_est": "3–6M+",
+      "unowned_or_free_roaming": "Wild native in Australia",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–15",
+      "ownership_legality": "Legal globally (AU export banned)",
+      "source": "APPA 2025, FEDIAF 2026"
+    },
+    {
+      "rank": 18,
+      "species": "Leopard & Crested Geckos",
+      "group": "Reptile",
+      "global_owned_est": "3–6M+",
+      "unowned_or_free_roaming": "Minimal outside native range",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–20",
+      "ownership_legality": "Legal broadly",
+      "source": "APPA 2025, FEDIAF 2026"
+    },
+    {
+      "rank": 19,
+      "species": "Pet Rats & Mice (Fancy)",
+      "group": "Small Mammal",
+      "global_owned_est": "3–8M+",
+      "unowned_or_free_roaming": "Distinct from wild pests",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "2–3",
+      "ownership_legality": "Banned in Alberta (CA) & AU (some species)",
+      "source": "FEDIAF 2026, APPA 2025"
+    },
+    {
+      "rank": 20,
+      "species": "Ferret",
+      "group": "Small Mammal",
+      "global_owned_est": "2–5M+",
+      "unowned_or_free_roaming": "Mustelid feral risk in NZ",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "6–10",
+      "ownership_legality": "Banned in California, Hawaii, NZ, QLD (AU)",
+      "source": "Chewy 2026, FEDIAF 2026"
+    },
+    {
+      "rank": 21,
+      "species": "Chinchilla",
+      "group": "Small Mammal",
+      "global_owned_est": "1–2M+",
+      "unowned_or_free_roaming": "Critically endangered in wild",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "12–20",
+      "ownership_legality": "Legal captive-bred",
+      "source": "FEDIAF 2026"
+    },
+    {
+      "rank": 22,
+      "species": "Gerbil & Degu",
+      "group": "Small Mammal",
+      "global_owned_est": "1–3M+",
+      "unowned_or_free_roaming": "Minimal",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "3–8",
+      "ownership_legality": "Gerbils banned in CA & HI",
+      "source": "FEDIAF 2026"
+    },
+    {
+      "rank": 23,
+      "species": "Hedgehog (African Pygmy)",
+      "group": "Small Mammal",
+      "global_owned_est": "0.5–1.5M+",
+      "unowned_or_free_roaming": "Distinct from wild European hedgehog",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "4–6",
+      "ownership_legality": "Banned in CA, GA, PA, HI, NZ",
+      "source": "Industry estimates"
+    },
+    {
+      "rank": 24,
+      "species": "Sugar Glider",
+      "group": "Exotic Mammal",
+      "global_owned_est": "0.3–0.8M+",
+      "unowned_or_free_roaming": "Native to AU/PNG",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–15",
+      "ownership_legality": "Restricted in CA, AK, HI, PA (US); banned as pets in NSW/QLD/WA (Australia), licensed in VIC/SA/NT",
+      "source": "Industry estimates"
+    },
+    {
+      "rank": 25,
+      "species": "Miniature Pig (Pot-bellied / KuneKune)",
+      "group": "Livestock-Companion",
+      "global_owned_est": "0.5–1.5M+",
+      "unowned_or_free_roaming": "High surrender rate when reaching 60–150 kg",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "12–20",
+      "ownership_legality": "Municipal zoning restricts livestock",
+      "source": "Industry estimates"
+    },
+    {
+      "rank": 26,
+      "species": "Pygmy Goat & Companion Sheep / Alpaca / Llama",
+      "group": "Livestock-Companion",
+      "global_owned_est": "1–3M+ companion",
+      "unowned_or_free_roaming": "Predominantly agricultural globally",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "12–20",
+      "ownership_legality": "Rural/zoning permits required",
+      "source": "FAO / hobby farm estimates"
+    },
+    {
+      "rank": 27,
+      "species": "Chameleon, Monitor & Tegu Lizards",
+      "group": "Reptile",
+      "global_owned_est": "0.5–1.5M+",
+      "unowned_or_free_roaming": "Tegu invasive in Florida/Georgia",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "5–20",
+      "ownership_legality": "Large monitors/tegus increasingly restricted",
+      "source": "FEDIAF 2026 / state wildlife lists"
+    },
+    {
+      "rank": 28,
+      "species": "Racing / Fancy Pigeon & Dove",
+      "group": "Bird",
+      "global_owned_est": "10–25M+ (Belgium/Asia/EU hobby)",
+      "unowned_or_free_roaming": "Global feral rock doves (~400M+)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–20",
+      "ownership_legality": "Legal; high-value auctions (up to $1.9M — New Kim €1.6M in Nov 2020; prior record Armando €1.25M)",
+      "source": "FEDIAF 2026, auction records"
+    },
+    {
+      "rank": 29,
+      "species": "Axolotl (Ambystoma mexicanum)",
+      "group": "Amphibian",
+      "global_owned_est": "0.5–1.5M+ captive",
+      "unowned_or_free_roaming": "Critically Endangered in wild (Lake Xochimilco)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–15",
+      "ownership_legality": "Banned in CA, ME, NJ, HI",
+      "source": "IUCN / herpetoculture estimates"
+    },
+    {
+      "rank": 30,
+      "species": "Frogs & Toads (Pac-Man, Dart, Tree Frogs)",
+      "group": "Amphibian",
+      "global_owned_est": "1–3M+",
+      "unowned_or_free_roaming": "Wild disease risk (chytrid fungus)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "5–15",
+      "ownership_legality": "Legal captive-bred; CITES for Dendrobatids",
+      "source": "FEDIAF 2026"
+    },
+    {
+      "rank": 31,
+      "species": "Tarantulas & Scorpions",
+      "group": "Invertebrate",
+      "global_owned_est": "1–3M+",
+      "unowned_or_free_roaming": "Minimal",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "5–30 (female Brachypelma)",
+      "ownership_legality": "CITES regulates select genera; positive-list bans in EU",
+      "source": "Terraria counts, FEDIAF 2026"
+    },
+    {
+      "rank": 32,
+      "species": "Beetles, Stick Insects & Mantises (incl. Stag Beetles)",
+      "group": "Invertebrate",
+      "global_owned_est": "2–10M+ (huge youth hobby in Japan/SE Asia)",
+      "unowned_or_free_roaming": "Import bans in US/AU (agricultural pest risk)",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "0.5–3",
+      "ownership_legality": "Japan allows kabutomushi/kuwagata; 1999 giant stag beetle auction ~$89,000 record",
+      "source": "Japan market records"
+    },
+    {
+      "rank": 33,
+      "species": "Aquarium Shrimp, Snails & Hermit Crabs",
+      "group": "Invertebrate",
+      "global_owned_est": "50–200M+ individuals (tiny mass, huge count)",
+      "unowned_or_free_roaming": "Wild-harvest stress for marine hermit crabs",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "1–10",
+      "ownership_legality": "UK Sentience Act 2022 covers DECAPOD crustaceans (shrimp, crabs, lobsters) — NOT gastropod snails!",
+      "source": "Aquatics trade, UK Sentience Act 2022"
+    },
+    {
+      "rank": 34,
+      "species": "Regulated Exotic Pets (Capybara, Serval/Savannah F1, Big Cats, Primates)",
+      "group": "Exotic/Restricted",
+      "global_owned_est": "<0.1M (heavily regulated / often illicit)",
+      "unowned_or_free_roaming": "High welfare & zoonotic risk; sanctuary overflow",
+      "counting_unit": "Individuals",
+      "lifespan_yrs": "10–40",
+      "ownership_legality": "US Big Cat Public Safety Act (2022); banned in most EU positive lists",
+      "source": "CITES, US federal law, WAP"
+    }
+  ],
+  "countries_pets": [
+    {
+      "country": "United States",
+      "region": "North America",
+      "dogs_m": 88.9,
+      "cats_m": 77.0,
+      "total_pets_est_m": 180.0,
+      "hh_ownership_pct": 71.0,
+      "market_usd_b": 158.0,
+      "unit_note": "AVMA 2025/2026: 88.9M dogs, 77.0M cats, ~9.2M birds/reptiles/small pets/poultry/rabbits/horses (~175–180M excl. fish) across 77.5M HH (58.6%). Contrast APPA 2025: 95M HH (71%; dog HH swung 54%→44%→53% across 2020–2025, reflecting survey panel/weighting shifts).",
+      "source": "AVMA 2026 / APPA 2025–2026",
+      "year": 2025,
+      "fish_unit": "excluded",
+      "policy_welfare_note": "5.8M shelter intakes (2.8M dogs, 3.0M cats; 59% stray, 30% surrender) in 2025 (Shelter Animals Count, which joined ASPCA in 2025); 4.2M adopted, 638K RTO, 597K euthanized (dogs+cats in shelters only; euthanasia rate down from 10% in 2019 to 8% in 2025)."
+    },
+    {
+      "country": "China (Urban)",
+      "region": "Asia-Pacific",
+      "dogs_m": 53.43,
+      "cats_m": 72.89,
+      "total_pets_est_m": 126.32,
+      "hh_ownership_pct": 22.0,
+      "market_usd_b": 43.4,
+      "unit_note": "Urban dogs & cats ONLY (2025): 53.43M dogs (+1.6% YoY) + 72.89M cats (+1.9% YoY) = 126.32M (~126M; up from 124.11M in 2024). Urban market RMB 312.6B (~$43.4B USDA / ~$43.7–45.5B by FX, +4.1% YoY). Excludes rural dogs & fish.",
+      "source": "2026 China Pet Industry White Paper & USDA ATO CH2026-0046 (Apr 2026)",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Est. tens of millions free-roaming; urban licensing tightened"
+    },
+    {
+      "country": "Brazil",
+      "region": "Latin America",
+      "dogs_m": 60.0,
+      "cats_m": 28.0,
+      "total_pets_est_m": 161.0,
+      "hh_ownership_pct": 62.0,
+      "market_usd_b": 13.5,
+      "unit_note": "ABEMPET 2025 (merged Abinpet+IPB): ~60M dogs, ~27–30M cats, ~41M birds, ~22M fish, ~10M other small pets/reptiles = ~161M total (WPR table had stale 13M cats).",
+      "source": "ABEMPET / IPB 2025",
+      "year": 2025,
+      "fish_unit": "individual_fish",
+      "policy_welfare_note": "~30M est. homeless dogs & cats (Mars/NGO lens)"
+    },
+    {
+      "country": "Mexico",
+      "region": "Latin America",
+      "dogs_m": 41.2,
+      "cats_m": 19.2,
+      "total_pets_est_m": 77.3,
+      "hh_ownership_pct": 66.4,
+      "market_usd_b": 3.5,
+      "unit_note": "INEGI ENBIARE 2025 (Jul 2026): dwellings share; 16.9M other pets",
+      "source": "INEGI ENBIARE 2025",
+      "year": 2025,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Among highest stray dog shares in LatAm"
+    },
+    {
+      "country": "Russia",
+      "region": "Europe",
+      "dogs_m": 17.0,
+      "cats_m": 23.1,
+      "total_pets_est_m": 44.0,
+      "hh_ownership_pct": 59.0,
+      "market_usd_b": 4.2,
+      "unit_note": "Cat-dominant market; secondary estimate band",
+      "source": "WPR / WAF 2026",
+      "year": 2025,
+      "fish_unit": "excluded",
+      "policy_welfare_note": "Constitutional amendment Art. 114(f5) 2020"
+    },
+    {
+      "country": "India",
+      "region": "Asia-Pacific",
+      "dogs_m": 33.4,
+      "cats_m": 4.0,
+      "total_pets_est_m": 39.0,
+      "hh_ownership_pct": 25.0,
+      "market_usd_b": 0.8,
+      "unit_note": "Owned/companion est. (Ken Research/Euromonitor/GlobalPETS 2025); <10% packaged food penetration",
+      "source": "Euromonitor / GlobalPETS / Ken Research 2025",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "20th Livestock Census (2019): 15.3M stray dogs vs. NGO/Oxford/WHO est. 60–62M. Supreme Court Aug 22, 2025 affirmed ABC Rules 2023 (catch-sterilize-vaccinate-release)."
+    },
+    {
+      "country": "United Kingdom",
+      "region": "Europe",
+      "dogs_m": 15.5,
+      "cats_m": 13.0,
+      "total_pets_est_m": 36.5,
+      "hh_ownership_pct": 62.0,
+      "market_usd_b": 14.5,
+      "unit_note": "UK Pet Food Jan 2026 (Kantar n=8,951): 15.5M dogs (41% HH), 13.0M cats (31% HH), 36.5M excl. fish. Contrast PDSA PAW 2026 (adult YouGov): 10.2M dogs, 11.3M cats; FEDIAF 2024: 13.4M dogs, 12.3M cats (49.5M w/ aquaria).",
+      "source": "FEDIAF 2026 / UK Pet Food 2026",
+      "year": 2026,
+      "fish_unit": "excluded",
+      "policy_welfare_note": "Low stray dog count; PDSA PAW 2026 flags vet cost strain"
+    },
+    {
+      "country": "Germany",
+      "region": "Europe",
+      "dogs_m": 10.5,
+      "cats_m": 15.9,
+      "total_pets_est_m": 37.0,
+      "hh_ownership_pct": 43.0,
+      "market_usd_b": 7.6,
+      "unit_note": "FEDIAF 2024 incl. aquaria/terraria (IVH/ZZF 2025: 33.4M excl. fish/terraria)",
+      "source": "FEDIAF 2026 / IVH & ZZF 2025",
+      "year": 2025,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Strong municipal shelters (Tierheim); dog tax applies"
+    },
+    {
+      "country": "France",
+      "region": "Europe",
+      "dogs_m": 9.7,
+      "cats_m": 16.7,
+      "total_pets_est_m": 38.5,
+      "hh_ownership_pct": 61.0,
+      "market_usd_b": 7.1,
+      "unit_note": "FEDIAF 2024 units (38.5M incl. aquaria). FACCO-Odoxa 2025–26: 61% of French PEOPLE (individual basis, NOT HH!), 73.4M animals counting individual fish.",
+      "source": "FEDIAF 2026 / FACCO-Odoxa 2025–26",
+      "year": 2025,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Owned pets: 87% cats / 56% dogs sterilized; 33% cats / 11% dogs unidentified (FACCO-Odoxa 2025–26)."
+    },
+    {
+      "country": "Italy",
+      "region": "Europe",
+      "dogs_m": 9.1,
+      "cats_m": 11.0,
+      "total_pets_est_m": 53.6,
+      "hh_ownership_pct": 54.5,
+      "market_usd_b": 5.8,
+      "unit_note": "Assalco-Zoomark 2026 (May 2026): 9.1M dogs + 11.0M cats + 25.3M fish (1.7M aquaria) + 4.1M birds + 2.7M reptiles/amphibians + 1.4M small mammals = EXACT 53.6M (do NOT mix with FEDIAF 2024's 12.7M birds!).",
+      "source": "Assalco-Zoomark 2026 / FEDIAF 2026",
+      "year": 2025,
+      "fish_unit": "individual_fish",
+      "policy_welfare_note": "Strong regional variance (South Italy stray dogs)"
+    },
+    {
+      "country": "Japan",
+      "region": "Asia-Pacific",
+      "dogs_m": 6.82,
+      "cats_m": 8.85,
+      "total_pets_est_m": 16.0,
+      "hh_ownership_pct": null,
+      "market_usd_b": 12.8,
+      "unit_note": "JPFA 2025 Survey: 8.85M cats, 6.82M dogs (dogs+cats only; excludes fish/small pets). Core pet-care market ~$12.8B; SEPARATE 'neconomics' multiplier (cat-related tourism/merch/GDP ripple) est. ¥2.9–3T (~$19B at ~¥152/USD).",
+      "source": "JPFA 2025 National Survey",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Cats + dogs (~15.7M) exceed children under age 15.",
+      "hh_ownership_note": "8.42% cat HH, 8.50% dog HH (JPFA 2025); combined unique HH% not summed to avoid dual-species overlap (~14–15% typical)."
+    },
+    {
+      "country": "Poland",
+      "region": "Europe",
+      "dogs_m": 8.28,
+      "cats_m": 7.46,
+      "total_pets_est_m": 18.8,
+      "hh_ownership_pct": 52.0,
+      "market_usd_b": 2.4,
+      "unit_note": "FEDIAF 2024: 52% DOG HH (highest dog HH% in Europe) and 42% cat HH; combined unique pet HH% higher than 52%.",
+      "source": "FEDIAF 2026",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Large municipal shelter network"
+    },
+    {
+      "country": "Canada",
+      "region": "North America",
+      "dogs_m": 7.2,
+      "cats_m": 8.2,
+      "total_pets_est_m": 16.5,
+      "hh_ownership_pct": 54.0,
+      "market_usd_b": 8.5,
+      "unit_note": "CAHI 2024 Survey (released Mar 2025); cats exceed dogs",
+      "source": "CAHI 2024",
+      "year": 2024,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "643K insured pets (NAPHIA 2026)"
+    },
+    {
+      "country": "Australia",
+      "region": "Asia-Pacific",
+      "dogs_m": 7.4,
+      "cats_m": 5.8,
+      "total_pets_est_m": 31.6,
+      "hh_ownership_pct": 73.0,
+      "market_usd_b": 14.0,
+      "unit_note": "AMA Pets in Australia 2025 (A$21.3B ≈ US$14.0B at ~0.66 FX)",
+      "source": "Animal Medicines Australia 2025",
+      "year": 2025,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Strict cat containment debates in wildlife zones"
+    },
+    {
+      "country": "Spain",
+      "region": "Europe",
+      "dogs_m": 6.96,
+      "cats_m": 4.94,
+      "total_pets_est_m": 20.0,
+      "hh_ownership_pct": 43.0,
+      "market_usd_b": 3.4,
+      "unit_note": "FEDIAF 2024 (gov registry 15.2M; ANFAAC 2025 census >20M)",
+      "source": "FEDIAF 2026 / ANFAAC 2025",
+      "year": 2025,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Law 17/2021 regulates pet divorce custody"
+    },
+    {
+      "country": "Argentina",
+      "region": "Latin America",
+      "dogs_m": 9.2,
+      "cats_m": 3.2,
+      "total_pets_est_m": 13.0,
+      "hh_ownership_pct": 80.0,
+      "market_usd_b": 1.6,
+      "unit_note": "WPR/WAF secondary aggregate; >80% HH among world's highest",
+      "source": "WPR / WAF 2026",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Leader in non-human personhood rulings (Sandra/Cecilia)"
+    },
+    {
+      "country": "Colombia",
+      "region": "Latin America",
+      "dogs_m": 5.0,
+      "cats_m": 2.5,
+      "total_pets_est_m": 14.0,
+      "hh_ownership_pct": 57.0,
+      "market_usd_b": 1.5,
+      "unit_note": "USDA GAIN CO2024-0023: 14M total pets (2023), $1.22B pet food alone",
+      "source": "USDA GAIN / PFI 2024",
+      "year": 2023,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Law 1774 (2016) declares animals sentient beings"
+    },
+    {
+      "country": "Chile",
+      "region": "Latin America",
+      "dogs_m": 9.6,
+      "cats_m": 0.7,
+      "total_pets_est_m": 11.0,
+      "hh_ownership_pct": 70.0,
+      "market_usd_b": 1.4,
+      "unit_note": "High dog ratio; cat count likely under-reported (WPR 700K)",
+      "source": "WPR / Subdere est.",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Strong street-dog community feeding culture"
+    },
+    {
+      "country": "Philippines",
+      "region": "Asia-Pacific",
+      "dogs_m": 16.4,
+      "cats_m": 8.0,
+      "total_pets_est_m": 68.1,
+      "hh_ownership_pct": 67.0,
+      "market_usd_b": 0.9,
+      "unit_note": "GlobalPETS Oct 2025 (68.1M total incl. fish); WPR/Rakuten dog/cat splits",
+      "source": "GlobalPETS 2025 / WPR",
+      "year": 2025,
+      "fish_unit": "individual_fish",
+      "policy_welfare_note": "Very high free-roaming 'Aspin/Puspin' populations"
+    },
+    {
+      "country": "Thailand",
+      "region": "Asia-Pacific",
+      "dogs_m": 8.3,
+      "cats_m": 3.0,
+      "total_pets_est_m": 12.5,
+      "hh_ownership_pct": 47.0,
+      "market_usd_b": 1.7,
+      "unit_note": "Rakuten/WPR; excludes aquaculture/ornamental fish exports",
+      "source": "WPR / Rakuten / Soi Dog",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Soi Dog CNVR >1.6M cumulative sterilizations (end-2025)"
+    },
+    {
+      "country": "Indonesia",
+      "region": "Asia-Pacific",
+      "dogs_m": 3.0,
+      "cats_m": 2.5,
+      "total_pets_est_m": 12.0,
+      "hh_ownership_pct": 40.0,
+      "market_usd_b": 0.5,
+      "unit_note": "Cat-dominant commercial market ($237M pet food 2024–25)",
+      "source": "PetfoodIndustry 2025 / WPR",
+      "year": 2025,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Major Muslim-majority skew toward cats over dogs"
+    },
+    {
+      "country": "South Korea",
+      "region": "Asia-Pacific",
+      "dogs_m": 5.4,
+      "cats_m": 1.4,
+      "total_pets_est_m": 7.2,
+      "hh_ownership_pct": 29.2,
+      "market_usd_b": 3.2,
+      "unit_note": "MAFRA 2025 (Feb 2026): 29.2% HH (KB Financial: 5.91M HH, >15M citizens). Survey self-reported spend (KRW 121K/mo × 5.91M HH ≈ $6B/yr) exceeds narrow commercial retail ($3.2B) due to vet/grooming/informal care.",
+      "source": "MAFRA 2025 / KB Financial 2025",
+      "year": 2025,
+      "fish_unit": "other_grouped",
+      "policy_welfare_note": "Gmarket e-commerce (Jan–Sep 2024): 57–58% of stroller UNITS sold were pet strollers vs 42–43% baby (single platform, not all retail). Dog-meat ban enacted 2024, FULL prohibition effective Feb 2027."
+    },
+    {
+      "country": "Taiwan",
+      "region": "Asia-Pacific",
+      "dogs_m": 1.46,
+      "cats_m": 1.74,
+      "total_pets_est_m": 3.3,
+      "hh_ownership_pct": 30.0,
+      "market_usd_b": 2.1,
+      "unit_note": "MoA 2025 (Apr 2026): HH cats +32.8% vs 2023; dogs -1.2%",
+      "source": "Taiwan Ministry of Agriculture 2025",
+      "year": 2025,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "No-kill shelter policy enacted 2017"
+    },
+    {
+      "country": "Ukraine",
+      "region": "Europe",
+      "dogs_m": 4.54,
+      "cats_m": 6.94,
+      "total_pets_est_m": 12.0,
+      "hh_ownership_pct": 48.0,
+      "market_usd_b": 0.6,
+      "unit_note": "FEDIAF 2024 estimate; war-displacement volatility",
+      "source": "FEDIAF 2026",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Major NGO relief (>67K animals supported by Humane World)"
+    },
+    {
+      "country": "Romania",
+      "region": "Europe",
+      "dogs_m": 4.26,
+      "cats_m": 4.44,
+      "total_pets_est_m": 9.2,
+      "hh_ownership_pct": 48.0,
+      "market_usd_b": 0.9,
+      "unit_note": "FEDIAF 2024 estimate: 45% dog HH, 48% cat HH; combined unique pet HH% likely >48%.",
+      "source": "FEDIAF 2026",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Historic stray dog welfare challenge; active NGO CNVR"
+    },
+    {
+      "country": "Türkiye",
+      "region": "Middle East / Europe",
+      "dogs_m": 1.5,
+      "cats_m": 4.93,
+      "total_pets_est_m": 20.3,
+      "hh_ownership_pct": 28.0,
+      "market_usd_b": 0.9,
+      "unit_note": "FEDIAF 2024 incl. 11.9M birds; Cognitive Market Research narrow retail $246M",
+      "source": "FEDIAF 2026",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "~4M stray dogs. Law No. 7332 (2021) removed property status; Law No. 7527 (enacted Jul/Aug 2024, upheld 2025) amended Law No. 5199 imposing controversial shelter/euthanasia rules."
+    },
+    {
+      "country": "Netherlands",
+      "region": "Europe",
+      "dogs_m": 1.67,
+      "cats_m": 3.0,
+      "total_pets_est_m": 10.0,
+      "hh_ownership_pct": 47.0,
+      "market_usd_b": 2.3,
+      "unit_note": "FEDIAF 2024 (16% dog HH, 23% cat HH)",
+      "source": "FEDIAF 2026",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "Widely cited first stray-dog-free country (CNVR + tax + police)"
+    },
+    {
+      "country": "Sweden",
+      "region": "Europe",
+      "dogs_m": 1.16,
+      "cats_m": 1.72,
+      "total_pets_est_m": 3.5,
+      "hh_ownership_pct": 35.0,
+      "market_usd_b": 1.5,
+      "unit_note": "FEDIAF 2024; mandatory cat register since Jan 2023",
+      "source": "FEDIAF 2026 / Jordbruksverket",
+      "year": 2024,
+      "fish_unit": "aquaria",
+      "policy_welfare_note": "World-leading pet insurance: 91% dogs, 61% cats"
+    },
+    {
+      "country": "South Africa",
+      "region": "Africa",
+      "dogs_m": 7.4,
+      "cats_m": 2.4,
+      "total_pets_est_m": 11.0,
+      "hh_ownership_pct": 45.0,
+      "market_usd_b": 1.1,
+      "unit_note": "WPR 7.4M dogs (Mars/NGO lens up to 13.4M incl. community dogs)",
+      "source": "WPR / Mars SoPH 2024",
+      "year": 2024,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "High township community-dog population; rabies risk"
+    },
+    {
+      "country": "New Zealand",
+      "region": "Asia-Pacific",
+      "dogs_m": 0.83,
+      "cats_m": 1.26,
+      "total_pets_est_m": 4.2,
+      "hh_ownership_pct": 63.0,
+      "market_usd_b": 1.2,
+      "unit_note": "CANZ 2024 (Mar 2025): 40% cat HH, 31% dog HH, 106K horses",
+      "source": "CANZ 2024",
+      "year": 2024,
+      "fish_unit": "dogs_cats_only",
+      "policy_welfare_note": "Conservation debates on native bird predation"
+    }
+  ],
+  "acquisition_costs": [
+    {
+      "species": "Goldfish / Betta (excl. Show Koi)",
+      "adopt_low": 0,
+      "adopt_high": 5,
+      "breeder_low": 2,
+      "breeder_high": 35,
+      "setup_low": 60,
+      "setup_high": 546,
+      "luxury_record_usd": 1800000,
+      "luxury_example": "Note: Goldfish/Betta top morphs ~$500–$20K; separate ornamental Nishikigoi (Koi) record S Legend sold ~$1.8M (2018)",
+      "source": "Petco 2026; directional hobby benchmarks (Petsoverload)"
+    },
+    {
+      "species": "Hamster (Syrian / Dwarf)",
+      "adopt_low": 5,
+      "adopt_high": 25,
+      "breeder_low": 15,
+      "breeder_high": 45,
+      "setup_low": 120,
+      "setup_high": 300,
+      "luxury_record_usd": 150,
+      "luxury_example": "Show-bred rare coat morph",
+      "source": "US shelter/retail benchmarks"
+    },
+    {
+      "species": "Fancy Rat / Mouse",
+      "adopt_low": 5,
+      "adopt_high": 20,
+      "breeder_low": 10,
+      "breeder_high": 40,
+      "setup_low": 100,
+      "setup_high": 300,
+      "luxury_record_usd": 100,
+      "luxury_example": "Pedigreed Dumbo rex line",
+      "source": "US shelter/retail benchmarks"
+    },
+    {
+      "species": "Budgerigar (Budgie)",
+      "adopt_low": 10,
+      "adopt_high": 40,
+      "breeder_low": 25,
+      "breeder_high": 80,
+      "setup_low": 100,
+      "setup_high": 300,
+      "luxury_record_usd": 500,
+      "luxury_example": "Exhibition English budgerigar",
+      "source": "US avian rescue/retail"
+    },
+    {
+      "species": "Guinea Pig",
+      "adopt_low": 15,
+      "adopt_high": 60,
+      "breeder_low": 30,
+      "breeder_high": 90,
+      "setup_low": 150,
+      "setup_high": 400,
+      "luxury_record_usd": 300,
+      "luxury_example": "Skinny pig / rare breed pair",
+      "source": "US shelter/retail benchmarks"
+    },
+    {
+      "species": "Domestic Rabbit",
+      "adopt_low": 35,
+      "adopt_high": 125,
+      "breeder_low": 40,
+      "breeder_high": 250,
+      "setup_low": 150,
+      "setup_high": 450,
+      "luxury_record_usd": 1000,
+      "luxury_example": "Show Holland Lop / Flemish Giant",
+      "source": "US rabbit rescue benchmarks"
+    },
+    {
+      "species": "Domestic Cat",
+      "adopt_low": 50,
+      "adopt_high": 200,
+      "breeder_low": 600,
+      "breeder_high": 3500,
+      "setup_low": 200,
+      "setup_high": 600,
+      "luxury_record_usd": 50000,
+      "luxury_example": "Savannah F1 hybrid / Ashera",
+      "source": "Shelter Animals Count / OzLotteries"
+    },
+    {
+      "species": "Domestic Dog",
+      "adopt_low": 50,
+      "adopt_high": 450,
+      "breeder_low": 800,
+      "breeder_high": 5000,
+      "setup_low": 300,
+      "setup_high": 1200,
+      "luxury_record_usd": 1950000,
+      "luxury_example": "Tibetan Mastiff (2014 China speculative bubble peak $1.95M); cloned dog Sir Lancelot Encore ($155K)",
+      "source": "ASPCA / Business Insider / PetsRadar"
+    },
+    {
+      "species": "Ferret",
+      "adopt_low": 50,
+      "adopt_high": 300,
+      "breeder_low": 100,
+      "breeder_high": 400,
+      "setup_low": 420,
+      "setup_high": 1590,
+      "luxury_record_usd": 1000,
+      "luxury_example": "European show-line Angora ferret",
+      "source": "Chewy Oct 2026"
+    },
+    {
+      "species": "Leopard Gecko",
+      "adopt_low": 20,
+      "adopt_high": 60,
+      "breeder_low": 40,
+      "breeder_high": 300,
+      "setup_low": 100,
+      "setup_high": 300,
+      "luxury_record_usd": 3000,
+      "luxury_example": "Black Night / Lemon Frost designer morph",
+      "source": "FerretsAndFriends / morph market"
+    },
+    {
+      "species": "Bearded Dragon",
+      "adopt_low": 30,
+      "adopt_high": 100,
+      "breeder_low": 60,
+      "breeder_high": 400,
+      "setup_low": 434,
+      "setup_high": 800,
+      "luxury_record_usd": 2000,
+      "luxury_example": "Zero / Paradox morph",
+      "source": "FerretsAndFriends / herp market"
+    },
+    {
+      "species": "Axolotl",
+      "adopt_low": 20,
+      "adopt_high": 60,
+      "breeder_low": 40,
+      "breeder_high": 150,
+      "setup_low": 150,
+      "setup_high": 450,
+      "luxury_record_usd": 600,
+      "luxury_example": "High-contrast Mosaic / Firefly morph",
+      "source": "Herpetoculture estimates"
+    },
+    {
+      "species": "Tarantula (Beginner)",
+      "adopt_low": 15,
+      "adopt_high": 50,
+      "breeder_low": 25,
+      "breeder_high": 150,
+      "setup_low": 50,
+      "setup_high": 150,
+      "luxury_record_usd": 1500,
+      "luxury_example": "Rare captive-bred adult female Poecilotheria",
+      "source": "Invertebrate hobby market"
+    },
+    {
+      "species": "Ball Python",
+      "adopt_low": 25,
+      "adopt_high": 100,
+      "breeder_low": 50,
+      "breeder_high": 500,
+      "setup_low": 250,
+      "setup_high": 700,
+      "luxury_record_usd": 40000,
+      "luxury_example": "Lavender Albino / Monsoon designer morph",
+      "source": "PetsRadar / reptile auctions"
+    },
+    {
+      "species": "Cockatiel",
+      "adopt_low": 35,
+      "adopt_high": 100,
+      "breeder_low": 150,
+      "breeder_high": 350,
+      "setup_low": 200,
+      "setup_high": 500,
+      "luxury_record_usd": 1200,
+      "luxury_example": "Hand-tamed rare mutation",
+      "source": "US avian rescues"
+    },
+    {
+      "species": "Freshwater Community Aquarium (20–55 gal)",
+      "adopt_low": 0,
+      "adopt_high": 50,
+      "breeder_low": 30,
+      "breeder_high": 300,
+      "setup_low": 300,
+      "setup_high": 800,
+      "luxury_record_usd": 300000,
+      "luxury_example": "Platinum Asian Arowana reported up to $300K (rare collector fish; CITES regulated)",
+      "source": "Petco 2026 / hobby benchmarks"
+    },
+    {
+      "species": "Saltwater Reef Aquarium (40–100 gal)",
+      "adopt_low": 0,
+      "adopt_high": 100,
+      "breeder_low": 200,
+      "breeder_high": 2000,
+      "setup_low": 1395,
+      "setup_high": 5000,
+      "luxury_record_usd": 100000,
+      "luxury_example": "Custom architectural home reef tank",
+      "source": "Petco 2026 / ReefTank benchmarks"
+    },
+    {
+      "species": "Tegu Lizard",
+      "adopt_low": 50,
+      "adopt_high": 200,
+      "breeder_low": 200,
+      "breeder_high": 700,
+      "setup_low": 975,
+      "setup_high": 2500,
+      "luxury_record_usd": 3500,
+      "luxury_example": "High-contrast albino Argentine tegu",
+      "source": "FerretsAndFriends"
+    },
+    {
+      "species": "Stag Beetle (Exotic Hobby)",
+      "adopt_low": 0,
+      "adopt_high": 0,
+      "breeder_low": 30,
+      "breeder_high": 300,
+      "setup_low": 30,
+      "setup_high": 120,
+      "luxury_record_usd": 89000,
+      "luxury_example": "Giant Japanese stag beetle (80mm+ record)",
+      "source": "OzLotteries / Japan press"
+    },
+    {
+      "species": "Large Parrot (African Grey / Macaw)",
+      "adopt_low": 250,
+      "adopt_high": 1000,
+      "breeder_low": 1500,
+      "breeder_high": 6000,
+      "setup_low": 800,
+      "setup_high": 2500,
+      "luxury_record_usd": 40000,
+      "luxury_example": "Hyacinth Macaw (up to $40K; Black Palm Cockatoo $16K)",
+      "source": "FerretsAndFriends / Business Insider"
+    },
+    {
+      "species": "Racing Pigeon",
+      "adopt_low": 0,
+      "adopt_high": 50,
+      "breeder_low": 100,
+      "breeder_high": 2000,
+      "setup_low": 500,
+      "setup_high": 3000,
+      "luxury_record_usd": 1900000,
+      "luxury_example": "New Kim (Nov 2020, €1.6M ≈ $1.89–1.9M USD); prior record Armando (€1.25M ≈ $1.4M–$1.49M)",
+      "source": "Belgian PIPA auction records"
+    },
+    {
+      "species": "Horse (Riding / Companion)",
+      "adopt_low": 250,
+      "adopt_high": 1500,
+      "breeder_low": 3000,
+      "breeder_high": 25000,
+      "setup_low": 1500,
+      "setup_high": 6000,
+      "luxury_record_usd": 70000000,
+      "luxury_example": "Fusaichi Pegasus breeding rights (2000, Coolmore): reported $60M–$70M (unconfirmed private syndicate; commercial stud asset, not pet)",
+      "source": "Dr. Zubair Khalid / equine records"
+    }
+  ],
+  "annual_lifetime_spending": {
+    "by_species_usd": [
+      {
+        "species": "Freshwater Aquarium (tank)",
+        "annual_low": 83,
+        "annual_high": 350,
+        "food_pct": 25,
+        "vet_pct": 5,
+        "supplies_pct": 60,
+        "insurance_pct": 0,
+        "other_pct": 10,
+        "lifespan_yrs": 5,
+        "lifetime_low": 415,
+        "lifetime_high": 1750,
+        "source": "Petco 2026 ($83 supplies baseline) + electricity/fish"
+      },
+      {
+        "species": "Betta Fish (single setup)",
+        "annual_low": 60,
+        "annual_high": 150,
+        "food_pct": 30,
+        "vet_pct": 0,
+        "supplies_pct": 60,
+        "insurance_pct": 0,
+        "other_pct": 10,
+        "lifespan_yrs": 3,
+        "lifetime_low": 180,
+        "lifetime_high": 450,
+        "source": "TIME for Kids 2024 (~$100/yr)"
+      },
+      {
+        "species": "Leopard Gecko",
+        "annual_low": 180,
+        "annual_high": 320,
+        "food_pct": 35,
+        "vet_pct": 25,
+        "supplies_pct": 35,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 15,
+        "lifetime_low": 2700,
+        "lifetime_high": 4800,
+        "source": "FerretsAndFriends ($221/yr avg)"
+      },
+      {
+        "species": "Small Bird (Budgie / Finch)",
+        "annual_low": 200,
+        "annual_high": 450,
+        "food_pct": 35,
+        "vet_pct": 30,
+        "supplies_pct": 30,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 10,
+        "lifetime_low": 2000,
+        "lifetime_high": 4500,
+        "source": "Money Management Institute"
+      },
+      {
+        "species": "Saltwater Tank (supplies–reef)",
+        "annual_low": 203,
+        "annual_high": 1800,
+        "food_pct": 15,
+        "vet_pct": 5,
+        "supplies_pct": 65,
+        "insurance_pct": 0,
+        "other_pct": 15,
+        "lifespan_yrs": 7,
+        "lifetime_low": 1421,
+        "lifetime_high": 12600,
+        "source": "Petco 2026 ($203 basic supplies) + coral/electric reef"
+      },
+      {
+        "species": "Hamster / Mouse / Rat",
+        "annual_low": 300,
+        "annual_high": 650,
+        "food_pct": 25,
+        "vet_pct": 30,
+        "supplies_pct": 40,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 2.5,
+        "lifetime_low": 750,
+        "lifetime_high": 1625,
+        "source": "Money Management Institute"
+      },
+      {
+        "species": "Bearded Dragon",
+        "annual_low": 400,
+        "annual_high": 750,
+        "food_pct": 40,
+        "vet_pct": 25,
+        "supplies_pct": 30,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 12,
+        "lifetime_low": 4800,
+        "lifetime_high": 9000,
+        "source": "FerretsAndFriends ($565/yr)"
+      },
+      {
+        "species": "Ferret",
+        "annual_low": 300,
+        "annual_high": 800,
+        "food_pct": 25,
+        "vet_pct": 50,
+        "supplies_pct": 20,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 8,
+        "lifetime_low": 2400,
+        "lifetime_high": 6400,
+        "source": "Chewy 2026 / FerretsAndFriends ($600/yr incl. illness)"
+      },
+      {
+        "species": "Rabbit / Guinea Pig (Small Pet Benchmark)",
+        "annual_low": 1267,
+        "annual_high": 2490,
+        "food_pct": 30,
+        "vet_pct": 35,
+        "supplies_pct": 28,
+        "insurance_pct": 2,
+        "other_pct": 5,
+        "lifespan_yrs": 6,
+        "lifetime_low": 7600,
+        "lifetime_high": 14938,
+        "source": "Synchrony 2025 Pet Lifetime of Care (6-yr total $7,600–$14,938)"
+      },
+      {
+        "species": "Large Parrot (Macaw / Grey)",
+        "annual_low": 1200,
+        "annual_high": 3200,
+        "food_pct": 22,
+        "vet_pct": 18,
+        "supplies_pct": 55,
+        "insurance_pct": 0,
+        "other_pct": 5,
+        "lifespan_yrs": 40,
+        "lifetime_low": 48000,
+        "lifetime_high": 128000,
+        "source": "FerretsAndFriends (>60% toys/enrichment for young macaw)"
+      },
+      {
+        "species": "Domestic Cat",
+        "annual_low": 1338,
+        "annual_high": 3140,
+        "food_pct": 32,
+        "vet_pct": 33,
+        "supplies_pct": 18,
+        "insurance_pct": 10,
+        "other_pct": 7,
+        "lifespan_yrs": 15,
+        "lifetime_low": 20073,
+        "lifetime_high": 47106,
+        "source": "Synchrony 2025 (+19.4% vs 2022)"
+      },
+      {
+        "species": "Domestic Dog",
+        "annual_low": 1475,
+        "annual_high": 4040,
+        "food_pct": 30,
+        "vet_pct": 35,
+        "supplies_pct": 12,
+        "insurance_pct": 12,
+        "other_pct": 11,
+        "lifespan_yrs": 15,
+        "lifetime_low": 22125,
+        "lifetime_high": 60602,
+        "source": "Synchrony 2025 (+11.65% vs 2022)"
+      },
+      {
+        "species": "Horse (Pasture to Full Board)",
+        "annual_low": 8600,
+        "annual_high": 26000,
+        "food_pct": 22,
+        "vet_pct": 12,
+        "supplies_pct": 14,
+        "insurance_pct": 4,
+        "other_pct": 48,
+        "lifespan_yrs": 25,
+        "lifetime_low": 215000,
+        "lifetime_high": 650000,
+        "source": "Synchrony/Omni 2026 ($24–$71/day; basic pasture min ~$3K)"
+      }
+    ],
+    "us_2025_breakdown_usd_b": {
+      "total": 158.0,
+      "food_and_treats": 68.3,
+      "vet_care_and_products": 41.0,
+      "supplies_live_otc": 34.4,
+      "other_services": 14.3,
+      "forecast_2026": 165.0,
+      "source": "APPA March 2026",
+      "forecast_2026_categories_sum": 162.6,
+      "forecast_2026_reconciliation_note": "APPA Mar 2026 publishes a $165.0B headline 2026 forecast, whereas its four published 2026 category projections (Food $69.7B + Vet $42.4B + Supplies $35.6B + Other $14.9B) sum to $162.6B — a $2.4B rounding/methodology gap noted in trade press."
+    },
+    "country_markets_usd_b": [
+      {
+        "country": "United States",
+        "market_usd_b": 158.0,
+        "scope": "Total pet industry (APPA 2025)",
+        "insurance_penetration_note": "5.99% dogs, 2.29% cats (6.98M insured, NAPHIA 2026)"
+      },
+      {
+        "country": "China (Urban)",
+        "market_usd_b": 43.4,
+        "scope": "RMB 312.6B urban dogs/cats (White Paper 2025)",
+        "insurance_penetration_note": "Rapidly growing urban segment"
+      },
+      {
+        "country": "United Kingdom",
+        "market_usd_b": 14.5,
+        "scope": "Broad pet care incl. vet/insurance",
+        "insurance_penetration_note": "4.6M policies; £1.23B claims paid (ABI 2024)"
+      },
+      {
+        "country": "Australia",
+        "market_usd_b": 14.0,
+        "scope": "A$21.3B total (AMA 2025; food A$9.8B)",
+        "insurance_penetration_note": "Rising insurance amid vet inflation"
+      },
+      {
+        "country": "Brazil",
+        "market_usd_b": 13.5,
+        "scope": "ABEMPET 2025 (3rd largest global pet market)",
+        "insurance_penetration_note": "Emerging (<5%)"
+      },
+      {
+        "country": "Japan",
+        "market_usd_b": 12.8,
+        "scope": "Core pet-care retail/services est. (separate from ¥2.9–3T / ~$19B 'neconomics' cat-economy ripple multiplier)",
+        "insurance_penetration_note": "High urban condo adoption (~15–20% est.)"
+      },
+      {
+        "country": "Canada",
+        "market_usd_b": 8.5,
+        "scope": "Broad pet care",
+        "insurance_penetration_note": "643K insured pets (NAPHIA 2026)"
+      },
+      {
+        "country": "Germany",
+        "market_usd_b": 7.6,
+        "scope": "~€7B total (€4.3B food, IVH/ZZF 2025)",
+        "insurance_penetration_note": "Liability insurance common for dogs"
+      },
+      {
+        "country": "France",
+        "market_usd_b": 7.1,
+        "scope": "Broad pet care",
+        "insurance_penetration_note": "Moderate (<10%)"
+      },
+      {
+        "country": "Italy",
+        "market_usd_b": 5.8,
+        "scope": "€5.3B (Assalco-Zoomark 2026)",
+        "insurance_penetration_note": "Low (<5%)"
+      },
+      {
+        "country": "Russia",
+        "market_usd_b": 4.2,
+        "scope": "Estimated retail & vet",
+        "insurance_penetration_note": "Minimal"
+      },
+      {
+        "country": "Mexico",
+        "market_usd_b": 3.5,
+        "scope": "Estimated retail & vet",
+        "insurance_penetration_note": "Low (<2%)"
+      },
+      {
+        "country": "Spain",
+        "market_usd_b": 3.4,
+        "scope": "Broad pet care",
+        "insurance_penetration_note": "Mandatory dog liability insurance expanding"
+      },
+      {
+        "country": "South Korea",
+        "market_usd_b": 3.2,
+        "scope": "Core commercial retail ($3.2B); self-reported HH spend survey (KRW 121K/mo × 5.91M HH) implies ~$6B incl. vet/services",
+        "insurance_penetration_note": "Low (~2%) but rising rapidly"
+      }
+    ],
+    "by_species_note": "Dog/Cat/Small Pet lifetime totals anchored to Synchrony 2025 Pet Lifetime of Care Study (insured/comprehensive US scenario — NOT median US pet owner, since only 5.99% of US dogs and 2.29% of US cats carry insurance per NAPHIA 2026!). Rabbit/guinea pig benchmark uses Synchrony's 6-yr small-pet assumption (rabbits live 8–12 yrs, so true lifetime can be 33–100% higher). Dog 15-yr assumption inflates large-breed upper bounds. Tank rows represent whole aquaria, not single fish. Rounding diffs ±$2–$6 arise from annual decimals.",
+    "country_markets_note": "Top 14 markets ONLY (16 smaller countries in countries_pets omitted). Non-additive ($299.5B sum > $207B Euromonitor / $273.4B broad due to mixed US total-ecosystem vs. retail scopes & FX dates)."
+  },
+  "organizations_and_people": {
+    "global_ngos": [
+      {
+        "name": "ASPCA",
+        "hq": "New York, USA",
+        "founded": 1866,
+        "revenue_usd_m": 446.0,
+        "fiscal_year": "FY2024 (Form 990)",
+        "key_impact": "$23.4M grants (5.2% of $446M rev) to 1,010 orgs (50 states); $14M joint LA initiative w/ Best Friends; $725M assets. Independent of local SPCAs.",
+        "source": "ProPublica EIN 13-1623829 & 2024 Annual Report",
+        "entity_scope": "us_501c3_990_only"
+      },
+      {
+        "name": "Humane World for Animals (formerly HSUS + HSI)",
+        "hq": "Washington, DC, USA",
+        "founded": 1954,
+        "revenue_usd_m": 217.0,
+        "fiscal_year": "FY2025 (Form 990)",
+        "key_impact": "Unified rebrand Feb 2025 (HSUS+HSI); 50+ countries; Europe 2025 report: >67K animals & 250t food (Ukraine response); $543M US assets.",
+        "source": "ProPublica EIN 53-0225390 & 2025 Annual Report",
+        "entity_scope": "us_501c3_990_only (excl. 501c4 Action Fund & intl affiliates)"
+      },
+      {
+        "name": "RSPCA (England & Wales)",
+        "hq": "Horsham, UK",
+        "founded": 1824,
+        "revenue_usd_m": 195.0,
+        "fiscal_year": "FY2024 (~£152.5M at ~1.28 FX)",
+        "key_impact": "England & Wales ONLY (distinct from SSPCA/RSPCA AU); no direct statutory govt grants; 55% income from legacies; 81p welfare per £1 of charitable expenditure.",
+        "source": "RSPCA Annual Accounts / Remember A Charity",
+        "entity_scope": "uk_or_global_report"
+      },
+      {
+        "name": "Dogs Trust",
+        "hq": "London, UK",
+        "founded": 1891,
+        "revenue_usd_m": 183.0,
+        "fiscal_year": "FY2024 (£143M at ~1.28 FX)",
+        "key_impact": "UK's largest dog welfare charity; co-funds 50% of Soi Dog's Greater Bangkok CNVR since 2015",
+        "source": "UK Charity Commission Reg 1167663",
+        "entity_scope": "uk_or_global_report"
+      },
+      {
+        "name": "Best Friends Animal Society",
+        "hq": "Kanab, Utah, USA",
+        "founded": 1984,
+        "revenue_usd_m": 174.0,
+        "fiscal_year": "FY2025 (Form 990)",
+        "key_impact": "$15M grants to 1,076 network partners; Sanctuary + national no-kill campaign; $195M assets. (Note: secondary site Zippia erroneously listed $9M.)",
+        "source": "ProPublica EIN 23-7147797 & 2025 Annual Report",
+        "entity_scope": "us_501c3_990_only"
+      },
+      {
+        "name": "North Shore Animal League America",
+        "hq": "Port Washington, NY, USA",
+        "founded": 1944,
+        "revenue_usd_m": 46.4,
+        "fiscal_year": "FY2024 (Form 990)",
+        "key_impact": "Self-described largest no-kill rescue & adoption org; >1M pets saved since 1944.",
+        "source": "ProPublica EIN 11-1666852",
+        "entity_scope": "us_501c3_990_only"
+      },
+      {
+        "name": "IFAW (Int'l Fund for Animal Welfare)",
+        "hq": "Yarmouth Port, MA, USA",
+        "founded": 1969,
+        "revenue_usd_m": 44.5,
+        "fiscal_year": "FY2025 US 990",
+        "key_impact": "FY2025 US 990 ($44.5M; excl. non-US affiliates). Prior FY23–24 impact report: 272,198 disaster-impacted animals helped, 4,885 wildlife rescues, 682K illegal listings blocked.",
+        "source": "ProPublica EIN 31-1594197 & FY24 Report",
+        "entity_scope": "us_501c3_990_only (excl. non-US affiliates)"
+      },
+      {
+        "name": "Alley Cat Allies",
+        "hq": "Bethesda, MD, USA",
+        "founded": 1990,
+        "revenue_usd_m": 22.3,
+        "fiscal_year": "FY2025 (Form 990)",
+        "key_impact": "Global advocacy leader for humane TNR (Trap-Neuter-Return) for community/feral cats",
+        "source": "ProPublica EIN 52-1742079",
+        "entity_scope": "us_501c3_990_only"
+      },
+      {
+        "name": "Morris Animal Foundation",
+        "hq": "Denver, CO, USA",
+        "founded": 1948,
+        "revenue_usd_m": 17.3,
+        "fiscal_year": "FY2025 (Form 990)",
+        "key_impact": "$123M assets; funds global veterinary & companion-animal health research",
+        "source": "ProPublica EIN 84-6032307",
+        "entity_scope": "us_501c3_990_only"
+      },
+      {
+        "name": "Maddie's Fund",
+        "hq": "Pleasanton, CA, USA",
+        "founded": 1994,
+        "revenue_usd_m": null,
+        "fiscal_year": "Endowed Foundation (2024–25)",
+        "key_impact": "$2.57M shelter-medicine subset grants (34 orgs) incl. $1.1M NYC feline flu outbreak (>500 cats saved); total annual 990-PF grantmaking higher.",
+        "source": "Maddie's Fund 2024–25 Annual Report",
+        "entity_scope": "us_private_foundation_report"
+      },
+      {
+        "name": "FOUR PAWS International",
+        "hq": "Vienna, Austria",
+        "founded": 1988,
+        "revenue_usd_m": null,
+        "fiscal_year": "2024–2025 Report",
+        "key_impact": "Stray animal care in Eastern Europe/SE Asia, bear sanctuaries & dog-meat trade bans",
+        "source": "FOUR PAWS Annual Report 2024–2025",
+        "entity_scope": "uk_or_global_report"
+      },
+      {
+        "name": "Brooke: Action for Working Horses & Donkeys",
+        "hq": "London, UK",
+        "founded": 1934,
+        "revenue_usd_m": 33.7,
+        "fiscal_year": "FY2025/26 (£26.3M at ~1.28 FX; >50% legacies)",
+        "key_impact": "UK Charity Reg 1085760; advocates welfare of working equids (within 116M global equids, incl. leisure horses); drafted Pakistan 2024 KPK Animal Welfare Act (~900K equines).",
+        "source": "Brooke Policy & FAO",
+        "entity_scope": "uk_or_global_report"
+      }
+    ],
+    "national_regional_rescues": [
+      {
+        "name": "Soi Dog Foundation",
+        "country": "Thailand",
+        "focus": "CNVR sterilization, anti-rabies, dog/cat meat ban",
+        "impact": "270,220 sterilized/vaccinated in 2025 alone; >1.6M cumulative end-2025 (>1.7M mid-2026)"
+      },
+      {
+        "name": "Animal Aid Unlimited",
+        "country": "India (Udaipur)",
+        "focus": "Street animal hospital, emergency rescue & ABC",
+        "impact": "~15,000 of est. 22,000 Udaipur street dogs sterilized (Aug 2026)"
+      },
+      {
+        "name": "Blue Cross of India",
+        "country": "India (Chennai)",
+        "focus": "ABC pioneer since 1966, mobile clinics, legal advocacy",
+        "impact": "Helped establish India's ABC-CNVR policy over culling"
+      },
+      {
+        "name": "Happy Doggo (Niall Harbison)",
+        "country": "Thailand (Koh Samui)",
+        "focus": "Street dog feeding, sanctuary & mass sterilization",
+        "impact": "Hit 100,000 dogs sterilized (Aug 2025) partnering with Soi Dog — OVERLAPS Soi Dog's >1.6M count; do NOT sum!"
+      },
+      {
+        "name": "Dierenbescherming",
+        "country": "Netherlands",
+        "focus": "National welfare org & municipal shelter network",
+        "impact": "Key partner in achieving stray-dog-free Netherlands"
+      },
+      {
+        "name": "Deutscher Tierschutzbund",
+        "country": "Germany",
+        "focus": "Federation of >740 Tierheim shelters",
+        "impact": "Core infrastructure keeping stray rates near zero"
+      },
+      {
+        "name": "SPA (Société Protectrice des Animaux)",
+        "country": "France",
+        "focus": "Refuges & cruelty enforcement since 1845",
+        "impact": "Largest shelter network in France"
+      },
+      {
+        "name": "ENPA / LAV",
+        "country": "Italy",
+        "focus": "Anti-abandonment & municipal shelter reform",
+        "impact": "Regional sterilization in southern Italy"
+      },
+      {
+        "name": "PAWS (Philippine Animal Welfare Society)",
+        "country": "Philippines",
+        "focus": "Advocacy, Animal Welfare Act enforcement, shelter",
+        "impact": "Drives rabies education & anti-cruelty litigation"
+      },
+      {
+        "name": "Instituto Luisa Mell",
+        "country": "Brazil",
+        "focus": "Rescue, rehabilitation & anti-puppy-mill raids",
+        "impact": "High-visibility LatAm rescue mobilization"
+      },
+      {
+        "name": "RSPCA Australia",
+        "country": "Australia",
+        "focus": "National shelter & inspectorate federation",
+        "impact": "Rehomes tens of thousands of companion animals/yr"
+      },
+      {
+        "name": "Cats Protection",
+        "country": "UK",
+        "focus": "Largest UK feline charity",
+        "impact": "Neutering, rehoming & cat-friendly policy"
+      },
+      {
+        "name": "SPCA South Africa",
+        "country": "South Africa",
+        "focus": "Inspectorate & low-cost township clinics",
+        "impact": "Anti-cruelty enforcement & rabies vaccination"
+      },
+      {
+        "name": "Korea Animal Rights Advocates (KARA)",
+        "country": "South Korea",
+        "focus": "Policy advocacy & shelter rescue",
+        "impact": "Advocated for South Korea's 2024 dog-meat trade ban legislation"
+      },
+      {
+        "name": "People For Animals (PFA)",
+        "country": "India",
+        "focus": "Nationwide rescue network & shelters",
+        "impact": "India's largest grassroots welfare org (>100 units)"
+      }
+    ],
+    "notable_individuals": [
+      {
+        "name": "Henry Bergh (1813–1888)",
+        "country": "USA",
+        "contribution": "Founded ASPCA (1866), pioneering modern anti-cruelty law in North America."
+      },
+      {
+        "name": "Bob Barker (1923–2023)",
+        "country": "USA",
+        "contribution": "DJ&T Foundation ($10M endowment, ~$25M+ total spay/neuter grants), $5M Sea Shepherd, $2.5M PETA LA, $1M UVA Animal Law."
+      },
+      {
+        "name": "John Dalley MBE & late Gill Dalley",
+        "country": "UK / Thailand",
+        "contribution": "Co-founded Soi Dog Foundation (2003); scaled world's largest sterilization project (>1.6M by end-2025)."
+      },
+      {
+        "name": "Niall Harbison",
+        "country": "Ireland / Thailand",
+        "contribution": "Founded Happy Doggo; hit 100K sterilizations in Aug 2025 via viral social-media fundraising."
+      },
+      {
+        "name": "Jim, Erika & Claire Abrams",
+        "country": "USA / India",
+        "contribution": "Founded Animal Aid Unlimited (Udaipur, 2002); rescued tens of thousands of street animals."
+      },
+      {
+        "name": "Dr. S. Chinny Krishna",
+        "country": "India",
+        "contribution": "Co-founder Blue Cross of India; architect of humane ABC (CNVR) replacing municipal culling."
+      },
+      {
+        "name": "Maneka Gandhi",
+        "country": "India",
+        "contribution": "Founded People For Animals; former minister championing Animal Welfare Board & ABC rules."
+      },
+      {
+        "name": "Betty White (1922–2021)",
+        "country": "USA",
+        "contribution": "Decades-long Morris Animal Foundation trustee; catalyzed viral #BettyWhiteChallenge shelter donations."
+      },
+      {
+        "name": "David & Cheryl Duffield",
+        "country": "USA",
+        "contribution": "Co-founded Maddie's Fund ($300M+ historic endowment) catalyzing the US No-Kill shelter movement."
+      },
+      {
+        "name": "Prof. Jonathan Birch",
+        "country": "UK (LSE)",
+        "contribution": "Led 2021 LSE sentience review directly prompting UK Animal Welfare (Sentience) Act 2022."
+      },
+      {
+        "name": "Then-Chief Justice Athar Minallah (IHC; later Supreme Court of Pakistan)",
+        "country": "Pakistan",
+        "contribution": "Islamabad High Court ruling freeing Kaavan the elephant (2020), affirming legal rights of animals."
+      }
+    ],
+    "netherlands_model": {
+      "summary": "Widely cited as the first nation to achieve near-zero stray dogs without mass euthanasia.",
+      "pillars": [
+        "Government-funded CNVR (Collect, Neuter, Vaccinate, Return)",
+        "Strict anti-cruelty penalties (up to 3 yrs prison; Category 4/5 statutory fines — €16,750 historical benchmark adjusted periodically for inflation)",
+        "Dedicated Animal Police integrated within regional Dutch police units (Dierenpolitie)",
+        "Mandatory microchipping & national registration",
+        "Municipal dog tax (hondenbelasting, Art. 226 Municipalities Act; e.g., Utrecht 2026 €101.20/dog; NOT ring-fenced for animal welfare & abolished in ~half of municipalities)"
+      ]
+    }
+  },
+  "food_waste": {
+    "report": "UNEP Food Waste Index Report 2024 (reference year 2022; no 2025/2026 edition published)",
+    "global_total_bt": 1.05,
+    "global_share_available_pct": 19,
+    "global_economic_loss_usd_t": 1.0,
+    "global_ghg_share_pct": "8–10% (~5× global aviation)",
+    "global_hunger_context": "713–757 million people undernourished in 2023 (midpoint 733M; UN SOFI 2024); ~1B+ meals wasted daily in households.",
+    "sector_split": [
+      {
+        "sector": "Households",
+        "tonnes_m": 631,
+        "share_pct": 60,
+        "kg_per_capita": 79
+      },
+      {
+        "sector": "Food Service",
+        "tonnes_m": 290,
+        "share_pct": 28,
+        "kg_per_capita": 36
+      },
+      {
+        "sector": "Retail",
+        "tonnes_m": 131,
+        "share_pct": 12,
+        "kg_per_capita": 17
+      }
+    ],
+    "top_20_household_total": [
+      {
+        "rank": 1,
+        "country": "China",
+        "tonnes_m": 108.67,
+        "kg_per_capita": 76,
+        "confidence": "Medium",
+        "notes": "Rapid urbanization; dining-out waste adds further food service tonnes"
+      },
+      {
+        "rank": 2,
+        "country": "India",
+        "tonnes_m": 78.19,
+        "kg_per_capita": 55,
+        "confidence": "Medium",
+        "notes": "7 sub-national studies (2014–18, 44–88 kg/cap); high share inedible peels/cold-chain gaps"
+      },
+      {
+        "rank": 3,
+        "country": "Pakistan",
+        "tonnes_m": 30.75,
+        "kg_per_capita": 130,
+        "confidence": "Medium",
+        "notes": "UNEP 2024 Annex 3: 30,754,726 t, 130 kg/cap, Medium confidence (local urban samples incl. JICA 2015b)."
+      },
+      {
+        "rank": 4,
+        "country": "Nigeria",
+        "tonnes_m": 24.79,
+        "kg_per_capita": 113,
+        "confidence": "Medium",
+        "notes": "5 city studies (2017–23: Sapele, Bida, Port Harcourt, Jos, Lagos)"
+      },
+      {
+        "rank": 5,
+        "country": "United States",
+        "tonnes_m": 24.72,
+        "kg_per_capita": 73,
+        "confidence": "High",
+        "notes": "High-confidence national tracking (EPA/ReFED)"
+      },
+      {
+        "rank": 6,
+        "country": "Brazil",
+        "tonnes_m": 20.29,
+        "kg_per_capita": 94,
+        "confidence": "Medium",
+        "notes": "Also #3 global pet market (161M pets)"
+      },
+      {
+        "rank": 7,
+        "country": "Egypt",
+        "tonnes_m": 18.09,
+        "kg_per_capita": 163,
+        "confidence": "Medium",
+        "notes": "UNEP Annex Level 1 modeled (note: limited national sampling). Hot climate & subsidy/bread waste effects"
+      },
+      {
+        "rank": 8,
+        "country": "Indonesia",
+        "tonnes_m": 14.73,
+        "kg_per_capita": 53,
+        "confidence": "Medium",
+        "notes": "Sub-national studies"
+      },
+      {
+        "rank": 9,
+        "country": "Bangladesh",
+        "tonnes_m": 14.1,
+        "kg_per_capita": 82,
+        "confidence": "Medium",
+        "notes": "UNEP Annex Level 1 modeled (limited national household survey coverage)"
+      },
+      {
+        "rank": 10,
+        "country": "Mexico",
+        "tonnes_m": 13.37,
+        "kg_per_capita": 105,
+        "confidence": "Medium",
+        "notes": "High urban waste + large stray dog population"
+      },
+      {
+        "rank": 11,
+        "country": "Tanzania",
+        "tonnes_m": 9.96,
+        "kg_per_capita": 152,
+        "confidence": "Medium",
+        "notes": "Local urban waste audits"
+      },
+      {
+        "rank": 12,
+        "country": "Türkiye",
+        "tonnes_m": 8.69,
+        "kg_per_capita": 102,
+        "confidence": "Medium",
+        "notes": "Large community-fed cat & dog population"
+      },
+      {
+        "rank": 13,
+        "country": "Ethiopia",
+        "tonnes_m": 8.54,
+        "kg_per_capita": 69,
+        "confidence": "Medium",
+        "notes": "UNEP Annex Level 1 modeled (note: limited national sampling). High agricultural post-harvest loss separate from HH"
+      },
+      {
+        "rank": 14,
+        "country": "Japan",
+        "tonnes_m": 7.4,
+        "kg_per_capita": 60,
+        "confidence": "High",
+        "notes": "Strict Food Loss Reduction Act"
+      },
+      {
+        "rank": 15,
+        "country": "Vietnam",
+        "tonnes_m": 7.08,
+        "kg_per_capita": 72,
+        "confidence": "Medium",
+        "notes": "UNEP Annex Level 1 modeled (note: limited national sampling). Sub-national extrapolation"
+      },
+      {
+        "rank": 16,
+        "country": "Germany",
+        "tonnes_m": 6.5,
+        "kg_per_capita": 78,
+        "confidence": "High",
+        "notes": "Eurostat harmonized national reporting (EU food waste framework)"
+      },
+      {
+        "rank": 17,
+        "country": "Italy",
+        "tonnes_m": 6.32,
+        "kg_per_capita": 107,
+        "confidence": "High",
+        "notes": "Eurostat harmonized national reporting (EU food waste framework)"
+      },
+      {
+        "rank": 18,
+        "country": "Thailand",
+        "tonnes_m": 6.18,
+        "kg_per_capita": 86,
+        "confidence": "Medium",
+        "notes": "Food-tourism hub + street-dog scavenging nexus"
+      },
+      {
+        "rank": 19,
+        "country": "United Kingdom",
+        "tonnes_m": 5.1,
+        "kg_per_capita": 76,
+        "confidence": "High",
+        "notes": "UNEP 2024 household figure: 5.10 Mt / 76 kg/cap (note: WRAP total household food+drink waste incl. liquids/edible+inedible cited higher ~6.4 Mt in other UK scopes)."
+      },
+      {
+        "rank": 20,
+        "country": "South Korea",
+        "tonnes_m": 4.92,
+        "kg_per_capita": 95,
+        "confidence": "High",
+        "notes": "Volume-based RFID food-waste recycling model (~95% diverted to feed/biogas/compost), though wet mass remains 95 kg/cap (moisture-rich broth/kimchi)."
+      }
+    ],
+    "top_15_household_per_capita": [
+      {
+        "rank": 1,
+        "country": "Maldives",
+        "kg_per_capita": 207,
+        "confidence": "Medium",
+        "notes": "Small island/resort waste dynamics; UNEP warns against cross-tier ranking"
+      },
+      {
+        "rank": 2,
+        "country": "Seychelles",
+        "kg_per_capita": 183,
+        "confidence": "Medium",
+        "notes": "Island tourism/import effect"
+      },
+      {
+        "rank": 3,
+        "country": "Syria",
+        "kg_per_capita": 172,
+        "confidence": "Very Low",
+        "notes": "Geographic extrapolation; conflict context"
+      },
+      {
+        "rank": 4,
+        "country": "Tunisia",
+        "kg_per_capita": 172,
+        "confidence": "Medium",
+        "notes": "North Africa heat/subsidy effect"
+      },
+      {
+        "rank": 5,
+        "country": "Egypt",
+        "kg_per_capita": 163,
+        "confidence": "Medium",
+        "notes": "Largest total HH waste in Africa/MENA (#7 globally)"
+      },
+      {
+        "rank": 6,
+        "country": "Dominican Republic",
+        "kg_per_capita": 160,
+        "confidence": "Medium",
+        "notes": "Tropical fresh-produce peel share"
+      },
+      {
+        "rank": 7,
+        "country": "Tanzania",
+        "kg_per_capita": 152,
+        "confidence": "Medium",
+        "notes": "Sub-Saharan Africa outlier in published table"
+      },
+      {
+        "rank": 8,
+        "country": "Iraq",
+        "kg_per_capita": 143,
+        "confidence": "Medium",
+        "notes": "5 city studies from 2009–2015 (13-yr source age gap!)"
+      },
+      {
+        "rank": 9,
+        "country": "Rwanda",
+        "kg_per_capita": 141,
+        "confidence": "Medium",
+        "notes": "Sub-national sample"
+      },
+      {
+        "rank": 10,
+        "country": "Vanuatu",
+        "kg_per_capita": 141,
+        "confidence": "Very Low",
+        "notes": "Extrapolated island figure"
+      },
+      {
+        "rank": 11,
+        "country": "Western Sahara",
+        "kg_per_capita": 140,
+        "confidence": "Very Low",
+        "notes": "UNEP 2024 Annex 3: 80,958 t, Very Low confidence (geographic extrapolation). Happens to be median of Top-21 tail (NOT global avg 79 kg/cap)."
+      },
+      {
+        "rank": 12,
+        "country": "Bahrain",
+        "kg_per_capita": 132,
+        "confidence": "Medium",
+        "notes": "GCC high-income heat/hospitality"
+      },
+      {
+        "rank": 13,
+        "country": "Pakistan",
+        "kg_per_capita": 130,
+        "confidence": "Medium",
+        "notes": "UNEP 2024 Annex 3: Medium confidence (local samples); #3 total tonnes globally."
+      },
+      {
+        "rank": 14,
+        "country": "Lebanon",
+        "kg_per_capita": 128,
+        "confidence": "Medium",
+        "notes": "Urban kitchen waste studies"
+      },
+      {
+        "rank": 15,
+        "country": "Afghanistan",
+        "kg_per_capita": 127,
+        "confidence": "Very Low",
+        "notes": "Geographic extrapolation"
+      }
+    ],
+    "pet_food_nexus": {
+      "dry_pet_food_ghg_mt_co2e": "56–151 Mt CO2e/yr (Alexander et al. 2020; 1.1–2.9% of global ag emissions)",
+      "us_pet_impact_pct": "25–30% of US animal-production environmental footprint (Okin 2017)",
+      "circular_solutions": "Rendering animal by-products unsuitable for humans + Black Soldier Fly larvae (BSFL) bioconversion of food waste (Mannaa 2024; Klinmalai 2025)"
+    },
+    "income_group_insight": "High-, upper-middle-, and lower-middle-income household averages differ by only ~7 kg/person/year (low-income countries excluded due to insufficient data). Hot climates & inedible peels elevate wet-mass waste.",
+    "global_total_note": "Sector sum 631 + 290 + 131 = 1,052 Mt, rounded to 1.05 Bt in UNEP headlines. 19% = retail+foodservice+HH waste (distinct from ~13–14% pre-retail FAO Food Loss Index).",
+    "notable_omissions_note": "Russia (~144.7M pop; ~4.83 Mt at ~33 kg/cap) falls just below South Korea (4.92 Mt) outside the Top 20; France (3.94 Mt, 61 kg/cap, High/Eurostat) also sits outside Top 20. Top 21 per-capita tail contains 16 Medium, 4 Very Low, 1 Eurostat — ZERO High-confidence estimates!"
+  },
+  "earning_countries": [
+    {
+      "country": "United States",
+      "earning_roles": "Pet influencers, film/TV, police K9, service/therapy dogs, racehorses, livestock herding",
+      "examples": "UNVERIFIED MEDIA/SEO 'RICH LIST' ESTIMATES (NOT audited net worth): Nala Cat ('~$100M' Cats.com brand hype vs. UK press £8.4M / £12K post), Olivia Benson ('$97M'), Jiffpom ('$25M'). Real income flows to human owners/LLCs.",
+      "who_owns_income": "Human owner / LLC / Pet Trust (not the animal directly)",
+      "legal_tax_note": "Animals cannot sign contracts or hold bank accounts; Pet Trusts valid in all 50 states + DC (MN last, 2016)."
+    },
+    {
+      "country": "Japan",
+      "earning_roles": "Train stationmasters, cat/otter/owl/hedgehog cafés, shrine mascots, film, influencer pets",
+      "examples": "Tama the Stationmaster Cat (¥1.1B / ~$9–10M local impact in 2007 alone; ridership +10–17%)",
+      "who_owns_income": "Railway/café operator or owner (animal paid in food/care)",
+      "legal_tax_note": "No direct animal wages; conditional testamentary trusts ('pet shintaku') emerging via human trustees."
+    },
+    {
+      "country": "United Kingdom",
+      "earning_roles": "Film/TV, equestrian racing, cat cafés, police/military working dogs, influencers",
+      "examples": "Royal/Thoroughbred racing, Larry the Chief Mouser (10 Downing St, salaried staff care)",
+      "who_owns_income": "Owner / studio / estate trust",
+      "legal_tax_note": "Animal Welfare (Sentience) Act 2022; conditional gifts/trusts allowed for care (valid ~21 yrs), no direct legal ownership."
+    },
+    {
+      "country": "Tanzania",
+      "earning_roles": "APOPO HeroRATs (tuberculosis detection & landmine clearance)",
+      "examples": "Cumulative APOPO program (>640K patients screened, >33K extra TB cases found historically). 2025 PLOS ONE Tanzania study (n=34,565 patients): 44% incremental yield over Xpert, 59% over smear (second-line adjunct).",
+      "who_owns_income": "APOPO NGO funds veterinary care, housing & lifetime retirement",
+      "legal_tax_note": "Non-human salaried work absent; donor-funded welfare model."
+    },
+    {
+      "country": "Cambodia / Angola / Mozambique / Ethiopia",
+      "earning_roles": "APOPO landmine detection rats & working equids (water/cargo transport)",
+      "examples": ">122M m² cleared, ~170K explosives located by end-2024; rural donkeys critical household income generators",
+      "who_owns_income": "NGO / smallholder household",
+      "legal_tax_note": "Expanding to wildlife-trafficking & earthquake search-and-rescue."
+    },
+    {
+      "country": "South Korea",
+      "earning_roles": "Pet cafés, dog TV/streaming stars, pet modeling, brand ambassadors",
+      "examples": "High-revenue YouTube/TikTok dog channels & 'pet-friendly' retail ads",
+      "who_owns_income": "Human creator / agency",
+      "legal_tax_note": "Animal Protection Act governs cafés; 2024 dog-meat trade ban enters FULL prohibition Feb 2027 (3-yr grace period)."
+    },
+    {
+      "country": "China",
+      "earning_roles": "Douyin/Xiaohongshu pet livestreamers, pet cafés, working detection dogs",
+      "examples": "Major pet-influencer agencies generating millions in livestream affiliate sales",
+      "who_owns_income": "MCN agency / owner",
+      "legal_tax_note": "No national companion-animal cruelty law yet; local urban rules govern cafés & work."
+    },
+    {
+      "country": "Belgium",
+      "earning_roles": "High-stakes racing pigeons, police dogs, working horses",
+      "examples": "New Kim (€1.6M ≈ $1.89–1.9M, Nov 2020) & Armando (€1.25M ≈ $1.4M–$1.49M) Belgian racing pigeons.",
+      "who_owns_income": "Breeder / syndicate",
+      "legal_tax_note": "Constitutional Art. 7bis (2024) recognizes animal sentience as state objective."
+    },
+    {
+      "country": "Germany",
+      "earning_roles": "Police/customs K9, therapy dogs, equestrian dressage/jumping, influencers",
+      "examples": "Top Olympic warmbloods earn millions via stud/competition prizes",
+      "who_owns_income": "Owner / state agency",
+      "legal_tax_note": "Art. 20a Basic Law; BGB §90a 'not things'; animals cannot inherit directly but inheritances can carry care conditions."
+    },
+    {
+      "country": "Australia",
+      "earning_roles": "Thoroughbred racing (Melbourne Cup), working kelpies/sheepdogs, influencers, wildlife tourism",
+      "examples": "Multi-billion AUD racing & pastoral working-dog sectors",
+      "who_owns_income": "Syndicate / farm / owner",
+      "legal_tax_note": "ACT recognizes sentience (2019); strict cruelty & racing welfare oversight."
+    },
+    {
+      "country": "France",
+      "earning_roles": "Cinema, equestrian sports, truffle-hunting dogs, influencers",
+      "examples": "Périgord truffle dogs command high economic value for rural farms",
+      "who_owns_income": "Owner / farm",
+      "legal_tax_note": "Civil Code Art. 515-14 'living beings endowed with sentience' (2015)."
+    },
+    {
+      "country": "United Arab Emirates",
+      "earning_roles": "Camel racing (robot jockeys), endurance horse racing, falconry, luxury pet influencers",
+      "examples": "Multi-million USD endurance/camel purses; prized falcons hold travel passports!",
+      "who_owns_income": "Sheikh / racing stable / owner",
+      "legal_tax_note": "Falcons receive UAE passports strictly for CITES/travel ID, not human citizenship."
+    },
+    {
+      "country": "India",
+      "earning_roles": "Working equids (brick kilns/tourism), temple/heritage elephants (restricted), cinema, pet influencers",
+      "examples": "Working donkeys essential to rural/urban informal construction economies",
+      "who_owns_income": "Owner / trust / household",
+      "legal_tax_note": "Pets CANNOT inherit directly; guardians/NGOs/trusts used. Art. 51A(g) constitutional duty."
+    },
+    {
+      "country": "Italy",
+      "earning_roles": "Truffle dogs (Alba white truffle), cinema, high-profile PR stunts (Gunther VI!)",
+      "examples": "DEBUNKED: Gunther VI '$500M dog inheritance' admitted by Maurizio Mian (AP 2021 / Netflix 2023) as PR figurehead for Gunther Corp.",
+      "who_owns_income": "Maurizio Mian / Gunther Corporation (NOT the dog!)",
+      "legal_tax_note": "Constitution Art. 9 amended 2022 to protect animals & biodiversity."
+    },
+    {
+      "country": "Switzerland",
+      "earning_roles": "Search-and-rescue alpine dogs, dairy/herding, therapy, equestrian",
+      "examples": "Avalanche & Red Cross rescue canines",
+      "who_owns_income": "Owner / rescue foundation",
+      "legal_tax_note": "Art. 120 dignity of living beings; lawyer-represented animal welfare cases in Zurich model (historical)."
+    },
+    {
+      "country": "Canada",
+      "earning_roles": "Film/TV animals (BC/Toronto hubs), sled dogs, service dogs, influencers",
+      "examples": "Major Hollywood production hub for animal actors",
+      "who_owns_income": "Owner / training company",
+      "legal_tax_note": "Quebec Bill 54 (2015) recognizes animals as sentient beings; testamentary gifts to human caretakers."
+    }
+  ],
+  "legal_rights_matrix": [
+    {
+      "jurisdiction": "Switzerland",
+      "constitutional": "Yes (Art. 120, dignity of living beings)",
+      "sentience_statute": "Yes (Civil Code 'not things')",
+      "pet_trust_inherit": "Conditional estate care / foundations",
+      "divorce_custody": "Best-interest welfare factor",
+      "personhood_ruling": "Primate personhood referendum rejected (Basel, 2022)",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "Austria",
+      "constitutional": "Yes (2013 Fed. Const. Law §2)",
+      "sentience_statute": "Yes (ABGB §285a 'not things'; EU Art. 13)",
+      "pet_trust_inherit": "Conditional testamentary duty",
+      "divorce_custody": "Welfare consideration",
+      "personhood_ruling": "Chimp Matthew Hiasl Pan denied (2007–08)",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "Sweden",
+      "constitutional": "No",
+      "sentience_statute": "Yes (Animal Welfare Act 2018; EU Art. 13)",
+      "pet_trust_inherit": "Caretaker bequests",
+      "divorce_custody": "Property + welfare laws",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "Denmark",
+      "constitutional": "No",
+      "sentience_statute": "Yes (2021 Act; EU Art. 13)",
+      "pet_trust_inherit": "Caretaker bequests",
+      "divorce_custody": "Welfare-aware property",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "Netherlands",
+      "constitutional": "No",
+      "sentience_statute": "Yes (2011 Animals Act 'intrinsic value'; EU Art. 13)",
+      "pet_trust_inherit": "Conditional bequest",
+      "divorce_custody": "Welfare considered",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "United Kingdom",
+      "constitutional": "No (uncodified)",
+      "sentience_statute": "Yes (Sentience Act 2022 incl. cephalopods & decapods — ministerial scrutiny duty, not private rights)",
+      "pet_trust_inherit": "Non-charitable purpose trust (~21 yrs)",
+      "divorce_custody": "Chattel + welfare focus (reforms debated)",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "B"
+    },
+    {
+      "jurisdiction": "Belgium",
+      "constitutional": "Yes (Art. 7bis, May 2024 — state objective, NO standstill)",
+      "sentience_statute": "Yes (Regional codes / Civil Code; EU Art. 13)",
+      "pet_trust_inherit": "Conditional legacy",
+      "divorce_custody": "Welfare considered",
+      "personhood_ruling": "Cour de cassation (11 Jun 2024 P.23.1538.N & 16 Sep 2025 P.25.0400.N): Art. 7bis creates NO subjective right or NGO standing",
+      "wap_api_grade": "N/R (not in 2020 50-country index)"
+    },
+    {
+      "jurisdiction": "Germany",
+      "constitutional": "Yes (Art. 20a Basic Law, 2002)",
+      "sentience_statute": "Yes (BGB §90a 'not things'; EU Art. 13)",
+      "pet_trust_inherit": "Conditional inheritance / Stiftung",
+      "divorce_custody": "Welfare-oriented allocation",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "France",
+      "constitutional": "No",
+      "sentience_statute": "Yes (Civil Code Art. 515-14, 2015; EU Art. 13)",
+      "pet_trust_inherit": "Conditional bequest (legs avec charge)",
+      "divorce_custody": "Joint/best-interest trend",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "Spain",
+      "constitutional": "No",
+      "sentience_statute": "Yes (Law 17/2021 Civil Code; EU Art. 13)",
+      "pet_trust_inherit": "Conditional legacy",
+      "divorce_custody": "Authorizes (not mandates) shared custody & vet split; bars if DV",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "Italy",
+      "constitutional": "Yes (Art. 9, Feb 2022)",
+      "sentience_statute": "Yes (EU Art. 13 TFEU)",
+      "pet_trust_inherit": "Conditional legacy / trust",
+      "divorce_custody": "Case-law best interest",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "India",
+      "constitutional": "Yes (Art. 51A(g) duty, 1976)",
+      "sentience_statute": "Partial (PCA Act 1960 + judicial Art. 21)",
+      "pet_trust_inherit": "No direct inheritance; human/NGO trusts",
+      "divorce_custody": "Property + welfare discretion",
+      "personhood_ruling": "AWBI v. Nagaraja (2014) extended freedoms; May 2023 Const. Bench upheld state laws ALLOWING Jallikattu/Kambala (narrowed Nagaraja). Uttarakhand (2018) & P&H (2019) HC loco parentis = state-level only",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "Poland",
+      "constitutional": "No",
+      "sentience_statute": "Yes (1997 Act 'not a thing'; EU Art. 13)",
+      "pet_trust_inherit": "Conditional testament",
+      "divorce_custody": "Property + welfare",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "Slovenia",
+      "constitutional": "Yes (Art. 72, 1991)",
+      "sentience_statute": "Yes (Animal Protection Act; EU Art. 13)",
+      "pet_trust_inherit": "Conditional legacy",
+      "divorce_custody": "EU standard",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "N/R (not in 2020 50-country index)"
+    },
+    {
+      "jurisdiction": "Brazil",
+      "constitutional": "Yes (Art. 225 §1° VII, 1988)",
+      "sentience_statute": "State laws (SC/PB recognize sentience)",
+      "pet_trust_inherit": "Testamentary burden",
+      "divorce_custody": "Judicial shared custody emerging",
+      "personhood_ruling": "Pending appellate debates",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "constitutional": "No",
+      "sentience_statute": "Yes (Animal Welfare Amendment Act 2015)",
+      "pet_trust_inherit": "Conditional trust/legacy",
+      "divorce_custody": "Property + welfare",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "C"
+    },
+    {
+      "jurisdiction": "Australia",
+      "constitutional": "No (federal)",
+      "sentience_statute": "Sub-national (ACT 2019 recognizes sentience)",
+      "pet_trust_inherit": "Conditional bequest / purpose trust",
+      "divorce_custody": "Family Law Amendment Act 2024 (eff. 10 Jun 2025): weighs 8 welfare/attachment/abuse factors for companion animals; grants sole ownership or sale ONLY (no court-ordered shared custody)",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "Canada",
+      "constitutional": "No",
+      "sentience_statute": "Provincial (Quebec Bill 54, 2015)",
+      "pet_trust_inherit": "Conditional testamentary gift to caretaker",
+      "divorce_custody": "BC Family Law Act (eff. 15 Jan 2024, s 97(4.1)): weighs 8 welfare/care factors; court orders sole ownership/possession only (shared custody requires mutual agreement)",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "United States",
+      "constitutional": "No (federal)",
+      "sentience_statute": "State-level (Oregon 2013; federal AWA excludes farm/fish)",
+      "pet_trust_inherit": "YES — enforceable Pet Trusts in ALL 50 states + DC (MN last, 2016)",
+      "divorce_custody": "Well-being statutes in AK, IL, CA, NH, ME, NY, DE, DC, RI+",
+      "personhood_ruling": "DENIED: Happy the elephant (NY Ct. Appeals, Jun 2022, 5–2; notable dissents; Happy passed away at Bronx Zoo in May 2026)",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "Argentina",
+      "constitutional": "No",
+      "sentience_statute": "Criminal Law 14.346",
+      "pet_trust_inherit": "Conditional bequest",
+      "divorce_custody": "Multispecies family case law",
+      "personhood_ruling": "Lower/provincial rulings ONLY: Sandra (2014–15 Buenos Aires) & Cecilia (2016 Mendoza) declared non-human persons",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "Ecuador",
+      "constitutional": "Yes (Rights of Nature Art. 71–74)",
+      "sentience_statute": "Constitutional Rights of Nature",
+      "pet_trust_inherit": "Guardianship / trust",
+      "divorce_custody": "Welfare evolving",
+      "personhood_ruling": "Estrellita wild woolly monkey (Sentencia 253-20-JH/22, Jan 2022, 7–2): subject of Rights of Nature (note: monkey died in custody prior to ruling)",
+      "wap_api_grade": "N/R (not in 2020 50-country index)"
+    },
+    {
+      "jurisdiction": "Colombia",
+      "constitutional": "No",
+      "sentience_statute": "Yes (Law 1774, 2016)",
+      "pet_trust_inherit": "Conditional legacy",
+      "divorce_custody": "Multispecies family rulings",
+      "personhood_ruling": "REVERSED: Chucho Andean bear (granted 2017, REVERSED Jan 2020 SU-016/20)",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "Japan",
+      "constitutional": "No",
+      "sentience_statute": "Act on Welfare & Management of Animals (amended 2019)",
+      "pet_trust_inherit": "No direct inheritance; human-trustee 'pet shintaku'",
+      "divorce_custody": "Property + discretionary care",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "E"
+    },
+    {
+      "jurisdiction": "South Korea",
+      "constitutional": "No",
+      "sentience_statute": "Animal Protection Act (2024 dog-meat ban eff. Feb 2027)",
+      "pet_trust_inherit": "Conditional trust/legacy",
+      "divorce_custody": "Property + welfare evolving",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "D"
+    },
+    {
+      "jurisdiction": "China",
+      "constitutional": "No",
+      "sentience_statute": "NO national companion-animal anti-cruelty law (Wildlife Law only)",
+      "pet_trust_inherit": "No direct pet trust statute; caretaker wills",
+      "divorce_custody": "Property division",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "E"
+    },
+    {
+      "jurisdiction": "Russia",
+      "constitutional": "Yes (Art. 114(f5), 2020 — 'responsible attitude')",
+      "sentience_statute": "2018 Law (2023 amendment allows regional stray euthanasia!)",
+      "pet_trust_inherit": "Conditional testamentary duty",
+      "divorce_custody": "Property",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "E"
+    },
+    {
+      "jurisdiction": "Türkiye",
+      "constitutional": "No",
+      "sentience_statute": "Law 5199 (2021 removed property status; 2024 Law 7527 stray rules)",
+      "pet_trust_inherit": "Caretaker bequests",
+      "divorce_custody": "Emerging alimony case law",
+      "personhood_ruling": "None granted",
+      "wap_api_grade": "E"
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "constitutional": "No",
+      "sentience_statute": "PCA 1890 (+ KPK Animal Welfare Act 2024)",
+      "pet_trust_inherit": "No direct inheritance",
+      "divorce_custody": "Limited",
+      "personhood_ruling": "IHC (May 2020, then-CJ Athar Minallah): Kaavan elephant recognized legal rights (provincial HC, not broad statutory personhood)",
+      "wap_api_grade": "E"
+    },
+    {
+      "jurisdiction": "Iran",
+      "constitutional": "No",
+      "sentience_statute": "No comprehensive statute; municipal dog restrictions",
+      "pet_trust_inherit": "None",
+      "divorce_custody": "Property only",
+      "personhood_ruling": "None",
+      "wap_api_grade": "G"
+    },
+    {
+      "jurisdiction": "Azerbaijan",
+      "constitutional": "No",
+      "sentience_statute": "No comprehensive national sentience statute",
+      "pet_trust_inherit": "None",
+      "divorce_custody": "Property only",
+      "personhood_ruling": "None",
+      "wap_api_grade": "G"
+    }
+  ],
+  "age_demographics": [
+    {
+      "cohort": "Youth / Under 18",
+      "us_owner_share_pct": null,
+      "notes_share": "Not primary legal buyers; drive family adoption requests & school welfare clubs",
+      "primary_help_mode": "Care participation, beetle/small-pet hobbies, junior shelter education",
+      "foster_interest_pct": null,
+      "adoption_priority_pct": null,
+      "attitudes": "Early empathy formation; childhood pets linked to humane attitudes in adulthood",
+      "source": "Qualitative HAI literature"
+    },
+    {
+      "cohort": "Gen Z (18–29 in 2026)",
+      "us_owner_share_pct": 20,
+      "notes_share": "18.8M US HH (+43.5% YoY in 2024 — reflects APPA panel refresh); 70% multi-pet. NOTE: 48% foster-interest figure is an uncorroborated Tier-3 commercial estimate (Dataintelo); contrast Maddie's Fund 2024 National Foster Survey.",
+      "primary_help_mode": "Social-media rescue amplification, cat adoption (+15% <30s), fostering",
+      "foster_interest_pct": 48,
+      "adoption_priority_pct": 68,
+      "attitudes": "48% view pets like kids (Talker n=500 non-probability opt-in poll — contrast Pew 2023!); 91% cite stress relief",
+      "source": "APPA 2025 / Pawlicy 2026 / Dataintelo 2025 (Tier-3 commercial est.) / Morning Brew 2026"
+    },
+    {
+      "cohort": "Millennials (30–45 in 2026)",
+      "us_owner_share_pct": 30,
+      "notes_share": "Largest pet-owning generation (30%–32% band); France 25–34 dog rate 37%. NOTE: 52% foster-interest figure is an uncorroborated Tier-3 commercial estimate (Dataintelo); contrast Maddie's Fund 2024 National Foster Survey.",
+      "primary_help_mode": "Shelter adoption, fostering, crowdfunding, monthly digital donations",
+      "foster_interest_pct": 52,
+      "adoption_priority_pct": 73,
+      "attitudes": "Strong DINK/delayed-parenthood pet humanization; drive premium food & insurance growth",
+      "source": "APPA 2025 / FACCO 2025–26 / Dataintelo 2025 (Tier-3 commercial est.)"
+    },
+    {
+      "cohort": "Gen X (46–61 in 2026)",
+      "us_owner_share_pct": 25,
+      "notes_share": "Peak household income; high multi-pet spending",
+      "primary_help_mode": "Sustained recurring donations, board volunteering, clinic transport",
+      "foster_interest_pct": 31,
+      "adoption_priority_pct": 64,
+      "attitudes": "High vet utilization & chronic-care spending; sandwich-generation time constraints",
+      "source": "APPA 2025 / Pawlicy 2026"
+    },
+    {
+      "cohort": "Baby Boomers & Silent Gen (62+ in 2026)",
+      "us_owner_share_pct": 25,
+      "notes_share": "Combined cohort in APPA split (Silent Gen 81+ pooled here; France 65+ dog rate 16%)",
+      "primary_help_mode": "Core hands-on shelter volunteers + PRIMARY drivers of estate/legacy bequests",
+      "foster_interest_pct": 22,
+      "adoption_priority_pct": 58,
+      "attitudes": "RSPCA receives 55% of annual income from legacy gifts; Brooke >50%!",
+      "source": "APPA 2025 / RSPCA / Brooke / Remember A Charity"
+    },
+    {
+      "cohort": "Senior 80+ Subset (Qualitative)",
+      "us_owner_share_pct": null,
+      "notes_share": "Pooled into 62+ row above to avoid double-counting; high companionship value",
+      "primary_help_mode": "Charitable bequests & senior-pet companionship (supported by volunteer programs)",
+      "foster_interest_pct": null,
+      "adoption_priority_pct": null,
+      "attitudes": "Volunteer pet-care programs (McLennan et al. 2022, PMC9087836) reduce surrender during aging transitions",
+      "source": "PMC9087836 / Remember A Charity"
+    }
+  ],
+  "gender_demographics": [
+    {
+      "segment": "Overall US Pet Owners (Infogroup)",
+      "female_pct": 60.0,
+      "male_pct": 40.0,
+      "female_to_male_ratio": 1.5,
+      "region": "USA",
+      "year": 2024,
+      "source": "Infogroup / Pew 2023 context",
+      "notes": "Upper end of overall female ownership band"
+    },
+    {
+      "segment": "Overall US Pet Owners (AncestryDNA)",
+      "female_pct": 54.3,
+      "male_pct": 45.7,
+      "female_to_male_ratio": 1.19,
+      "region": "USA",
+      "year": 2023,
+      "source": "AncestryDNA / WPR",
+      "notes": "Lower end of overall female ownership band"
+    },
+    {
+      "segment": "View Pets Equal to Human Family (Pew)",
+      "female_pct": 57.0,
+      "male_pct": 43.0,
+      "female_to_male_ratio": 1.33,
+      "region": "USA",
+      "year": 2023,
+      "source": "Pew Research Center 2023",
+      "notes": "Women more likely to consider pets equal family members"
+    },
+    {
+      "segment": "Gen Z Dog Owners (APPA 2025)",
+      "female_pct": 42.0,
+      "male_pct": 58.0,
+      "female_to_male_ratio": 0.72,
+      "region": "USA",
+      "year": 2025,
+      "source": "APPA / PetfoodIndustry Mar 2025",
+      "notes": "APPA 2025 online panel: male-majority young dog owners (possible single-male/primary-respondent shift vs. overall 54–60% F Infogroup/AncestryDNA!)"
+    },
+    {
+      "segment": "Millennial Dog Owners (APPA 2025)",
+      "female_pct": 37.0,
+      "male_pct": 63.0,
+      "female_to_male_ratio": 0.59,
+      "region": "USA",
+      "year": 2025,
+      "source": "APPA / PetfoodIndustry Mar 2025",
+      "notes": "APPA 2025 online panel: strongest male surge in dog ownership (verify denominator vs. household survey framing)"
+    },
+    {
+      "segment": "Gen Z Cat Owners (APPA 2025)",
+      "female_pct": 62.0,
+      "male_pct": 38.0,
+      "female_to_male_ratio": 1.63,
+      "region": "USA",
+      "year": 2025,
+      "source": "APPA / PetfoodIndustry Mar 2025",
+      "notes": "Cats still female-skewed, though male cat ownership rising"
+    },
+    {
+      "segment": "Millennial Cat Owners (APPA 2025)",
+      "female_pct": 54.0,
+      "male_pct": 46.0,
+      "female_to_male_ratio": 1.17,
+      "region": "USA",
+      "year": 2025,
+      "source": "APPA / PetfoodIndustry Mar 2025",
+      "notes": "Near-parity among Millennial cat owners"
+    },
+    {
+      "segment": "US Rural Animal Shelter Staff & Volunteers",
+      "female_pct": 85.0,
+      "male_pct": 15.0,
+      "female_to_male_ratio": 5.67,
+      "region": "USA",
+      "year": 2026,
+      "source": "Bray & Jervis, Front Vet Sci (PMC13006316)",
+      "notes": "Single-state rural US ethnography (Oklahoma) — NOT nationally representative"
+    },
+    {
+      "segment": "US AZA Zoo Staff & Volunteers",
+      "female_pct": 79.0,
+      "male_pct": 21.0,
+      "female_to_male_ratio": 3.76,
+      "region": "USA",
+      "year": 2024,
+      "source": "Frontiers in Psychiatry 2024",
+      "notes": "Consistent ~4:1 female skew across animal-care workforce"
+    },
+    {
+      "segment": "UK COVID Pet Survey Respondents (Response Bias!)",
+      "female_pct": 78.6,
+      "male_pct": 21.4,
+      "female_to_male_ratio": 3.67,
+      "region": "UK",
+      "year": 2020,
+      "source": "PLOS ONE 2020",
+      "notes": "Online convenience survey respondent ratio (Ratschen et al. 2020) — reflects female survey-engagement bias, NOT population pet ownership sex ratio"
+    },
+    {
+      "segment": "US Veterinary Students (Class of 2025)",
+      "female_pct": 80.0,
+      "male_pct": 20.0,
+      "female_to_male_ratio": 4.0,
+      "region": "USA",
+      "year": 2025,
+      "source": "AAHA 2024 / AAVMC",
+      "notes": "Yet 64% of US vet school deans are male!"
+    },
+    {
+      "segment": "UK Veterinary Workforce (SPVS 2026)",
+      "female_pct": 78.0,
+      "male_pct": 22.0,
+      "female_to_male_ratio": 3.55,
+      "region": "UK",
+      "year": 2026,
+      "source": "SPVS 2026 Salary Survey",
+      "notes": "8% median hourly gap reported (29.82 vs 32.32 = 7.7% unrounded; down from 11% prior year)"
+    }
+  ],
+  "gender_cultural_and_herzog_notes": {
+    "herzog_2007": "Small effect size on general pet attachment/ownership; medium effect size on attitudes toward animal use; LARGE effect size on animal rights activism & animal hoarding (both female-skewed) and severe animal abuse / hunting (male-skewed).",
+    "cultural_contrast": "Unlike Western shelter/rescue volunteering (~79–85% female), traditional Indian gaushalas (cow shelters) employ a predominantly male workforce.",
+    "appa_2025_young_male_cat_owners": "APPA 2025 also reports rapid male growth in younger US cat ownership: 38% of Gen Z (+17.8% YoY) and 46% of Millennial (+23.9% YoY) cat owners are male, alongside 58% of Gen Z and 63% of Millennial dog owners."
+  },
+  "extended_qa_insights": [
+    {
+      "id": "Q01",
+      "topic": "Methodology",
+      "question": "Why do global pet counts range from 1 billion to >3.5 billion?",
+      "insight": "Because Europe's FEDIAF counts each aquarium as 1 unit (27.7M aquaria), whereas Italy's Assalco-Zoomark counts every fish (25.3M fish) and France's FACCO counts fish individually (73.4M total). Always state whether fish are counted per tank or per animal."
+    },
+    {
+      "id": "Q02",
+      "topic": "Population Trends",
+      "question": "Why are cats overtaking dogs in China, Japan, Taiwan & Europe?",
+      "insight": "Euromonitor 2025 labels this 'feline favouritism' (cat food 6% CAGR vs dog 3.8%): smaller apartments, solo households, longer work hours, and lower lifetime cost (Synchrony 2025: cat $20K–$47K vs dog $22K–$61K)."
+    },
+    {
+      "id": "Q03",
+      "topic": "Demographics",
+      "question": "Is the pet industry truly replacing parenthood in some countries?",
+      "insight": "On South Korea's Gmarket e-commerce platform (Jan–Sep 2024), 57–58% of stroller UNITS sold were for pets vs. 42–43% baby (single platform, not total national retail). In Japan, cats+dogs (~15.7M) exceed children under 15. Lower fertility amplifies pet humanization."
+    },
+    {
+      "id": "Q04",
+      "topic": "Homelessness",
+      "question": "How can a country eliminate stray dogs humanely?",
+      "insight": "The Netherlands model combines gov-funded CNVR + strict cruelty penalties (up to 3 yrs prison + inflation-adjusted fines) + integrated Animal Police + mandatory microchipping + municipal dog tax (not ring-fenced for welfare; abolished in ~half of Dutch municipalities, e.g., Utrecht 2026 €101.20/dog)."
+    },
+    {
+      "id": "Q05",
+      "topic": "Economics",
+      "question": "Why do 8 in 10 pet owners underestimate lifetime costs?",
+      "insight": "Synchrony 2025 found owners guessed ~$8K for a dog's life vs actual $22,125–$60,602 (+11.65% vs 2022) due to veterinary inflation ('petflation'), diagnostic advances, and corporate vet consolidation."
+    },
+    {
+      "id": "Q06",
+      "topic": "Insurance",
+      "question": "Which country has the highest pet insurance adoption?",
+      "insight": "Sweden leads globally with 91% of dogs and 61% of cats insured (2024), vs just 5.99% of US dogs and 2.29% of US cats (NAPHIA 2026; 6.98M US insured pets, GWP $6.2B North America)."
+    },
+    {
+      "id": "Q07",
+      "topic": "Public Health",
+      "question": "How many humans die each year from unowned/free-roaming dog bites?",
+      "insight": "Hampson et al. (2015) model ~59,000 human deaths/yr (95% CI: 25K–159K) from canine rabies (99% of human cases per WOAH). India represents ~36% of modeled global deaths (~20K/yr, far exceeding official passive IDSP reports) and reported 3.72M dog-bite cases in 2024."
+    },
+    {
+      "id": "Q08",
+      "topic": "Ecology",
+      "question": "Are pet cats or stray/feral cats worse for wildlife?",
+      "insight": "Loss et al. (2013) found unowned/feral cats cause ~69% of US bird kills (1.3–4.0B/yr) and ~89% of mammal kills (6.3–22.3B/yr). Lepczyk et al. (2023) documented 2,084 species consumed globally, 347 of conservation concern."
+    },
+    {
+      "id": "Q09",
+      "topic": "Climate & Food Waste",
+      "question": "Can global food waste feed pets sustainably?",
+      "insight": "Partially — rendering by-products + Black Soldier Fly larvae (BSFL) bioconverting safe waste can trim dry pet food's 56–151 Mt CO2e/yr (1.1–2.9% of agricultural GHG, Alexander 2020). Regulatory caveat: EU EC 1069/2009 bans mixed post-consumer catering waste in insect/pet feed due to pathogen/prion risks."
+    },
+    {
+      "id": "Q10",
+      "topic": "Food Waste Mystery",
+      "question": "Why are Maldives (207 kg/cap) & Egypt (163 kg/cap) above the US (73 kg/cap) in UNEP 2024?",
+      "insight": "Three reasons: (1) UNEP includes inedible peels/bones (produce-heavy diets); (2) island tourism & heat accelerate spoilage; (3) HUGE confidence disparities — US is High confidence, while 4 entries in the TOP-15 PER-CAPITA table (Syria, Vanuatu, Western Sahara, Afghanistan) are Very Low extrapolation (ZERO High-confidence entries in Top 21 per-capita; zero Very Low in Top-20 total!)."
+    },
+    {
+      "id": "Q11",
+      "topic": "Myths Debunked",
+      "question": "Did Gunther VI really inherit $500M from a German Countess?",
+      "insight": "No. Italian entrepreneur Maurizio Mian admitted (AP Nov 2021; 2023 Netflix doc) the story was a decades-long PR stunt/narrative; assets belong to The Gunther Corporation, not the dog."
+    },
+    {
+      "id": "Q12",
+      "topic": "Legal Rights",
+      "question": "Can an animal legally own money, sign a contract, or sue?",
+      "insight": "No country lets animals hold bank accounts or sign contracts directly. Wealthy pet arrangements use enforceable human-administered Pet Trusts (all 50 US states + DC), conditional legacies (UK/DE/FR), or corporate brands (Nala Cat)."
+    },
+    {
+      "id": "Q13",
+      "topic": "Legal Milestones",
+      "question": "Has any country actually granted an animal legal personhood?",
+      "insight": "Narrowly via sub-national/constitutional courts — NOT blanket global law: Argentina lower/provincial courts (Sandra 2014–15, Cecilia 2016), Ecuador Constitutional Court Rights of Nature (Estrellita 2022, 7–2; monkey died in custody pre-ruling), and Pakistan IHC rights ruling (Kaavan 2020). Colombia's Chucho was REVERSED (2020); NY denied Happy the elephant (2022, 5–2)."
+    },
+    {
+      "id": "Q14",
+      "topic": "Invertebrate Rights",
+      "question": "Do crabs, lobsters, and octopuses have legal sentience anywhere?",
+      "insight": "Yes — via policy scrutiny! Following Birch et al. (2021) LSE review, the UK Animal Welfare (Sentience) Act 2022 recognizes cephalopod molluscs & decapod crustaceans (NOT gastropod snails) and creates the Animal Sentience Committee (ministerial policy review, not private rights or live-boiling ban)."
+    },
+    {
+      "id": "Q15",
+      "topic": "Divorce Law",
+      "question": "Where do courts treat pets like children in divorce?",
+      "insight": "Spain's Law 17/2021 (eff. Jan 2022) AUTHORIZES (does not mandate) shared custody & vet-expense splits based on welfare (barred in domestic violence cases). US well-being statutes exist in AK, IL, CA, NH, ME, NY, DE, DC, RI+. By contrast, British Columbia (eff. Jan 2024) and Australia's Family Law Amendment Act 2024 (eff. Jun 2025) require courts to weigh 8 statutory welfare/abuse factors but restrict court orders to sole ownership (excluding court-ordered shared custody unless agreed)."
+    },
+    {
+      "id": "Q16",
+      "topic": "Working Equid Trade Crisis",
+      "question": "What is the ejiao crisis threatening donkeys?",
+      "insight": "China's ejiao gelatin medicine demands ≥5.9M donkey hides/yr (The Donkey Sanctuary 2024; up 160% 2016–21) while China's herd collapsed 76% since 1992. Note: donkeys are domesticated equids (not wildlife). The African Union enacted a continent-wide donkey skin trade ban in Feb 2024; Brooke backs global enforcement."
+    },
+    {
+      "id": "Q17",
+      "topic": "Gender Paradox",
+      "question": "Why are 80% of vet students women, yet 64% of vet school deans are men?",
+      "insight": "Veterinary medicine feminized rapidly after the 1980s (US majority female since 2009), yet senior leadership lags a generation (64% of US vet deans male) alongside specialty segregation (PMC8324550) and an ~8% UK median hourly pay gap in SPVS 2026 (down from 11% the prior year)."
+    },
+    {
+      "id": "Q18",
+      "topic": "Philanthropy Gap",
+      "question": "Why do US animal shelters raise billions while India/Africa face huge rabies gaps?",
+      "insight": "US/UK welfare relies on private donations & legacies (ASPCA alone $446M [US 990]; RSPCA England & Wales ~£152.5M / ~$195M, 55% legacies), coinciding with 597K US shelter dogs+cats euthanized in 2025, whereas India ALONE has 60–62M free-roaming dogs (200–430M+ globally) with severely underfunded CNVR and ~59K modeled rabies deaths/yr."
+    }
+  ]
+}

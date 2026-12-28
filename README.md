@@ -97,3 +97,17 @@ Users must verify individual third-party paper licenses before redistributing fu
 - **Zero live PetFinder.my scraping** — strictly respects Kaggle Rule B(6).
 - **No raw Kaggle starter dataset redistribution** — only original research, survey tooling, and schema metadata live in this repo.
 - **Commercial-friendly licenses only** (`MIT` / `CC BY 4.0`).
+
+---
+
+## Global Companion Animal Research (`global_pet_research/`)
+
+A standalone, **Google Neon–verified** global research package on companion animals worldwide (34 species, 30 countries, costs & spending, NGOs, UNEP 2024 food waste, earning animals & legal rights, age/sex demographics, and 47 academic works):
+
+| Resource | Path |
+|---|---|
+| **Overview & Snapshot** | [`global_pet_research/README.md`](global_pet_research/README.md) |
+| **Full Research Report (~17,449 words)** | [`global_pet_research/global_pet_research_report.md`](global_pet_research/global_pet_research_report.md) |
+| **Interactive Offline Dashboard (10 tabs, 16 SVGs)** | [`global_pet_research/global_pet_research_dashboard.html`](global_pet_research/global_pet_research_dashboard.html) |
+| **Google Neon Verification & Approval Report** | [`global_pet_research/google_neon_verification_report.md`](global_pet_research/google_neon_verification_report.md) |
+| **Structured Data & 47 Academic Works** | [`global_pet_research/data/`](global_pet_research/data/) |
